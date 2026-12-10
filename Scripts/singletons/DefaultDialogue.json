@@ -6,7 +6,7 @@
 			"[wave]I like this!",
 			"[wave]I'm enjoying myself...",
 			"[wave]I like this test!",
-			"[wave]Hello!",
+			"[wave]I wish all tests were like this...",
 			"[wave]Yay!",
 			"[wave]I feel great!",
 			"[wave]Waow!"
@@ -15,8 +15,7 @@
 			"I feel alright...",
 			"... Nothing",
 			"Uhhh......",
-			"This test is weird...",
-			"Hello?"
+			"Im bored"
 		],
 		"LowPassive": [
 			"When will this test end?...",
@@ -68,6 +67,14 @@
 		"VeryLowPassive": [
 			"[shake]I want to go back!",
 			"[shake]I- I hate this!...",
+			"[shake]This cant be happening..",
+			"[shake]No more!",
+			"[shake][stutter]Hello? Are you listening? I want to leave!",
+			"[shake][stutter]I can't do this anymore!",
+			"[shake]I want my parent...",
+			"[shake]No, no no no NO!",
+			"[shake]I hate you!",
+
 			"[shake]Please!",
 			"[shake]I want to leave!",
 			"[shake]I- I don't want to be here!"
@@ -76,7 +83,14 @@
 			"[shake]WAHHHAHHHHHHHHHHHHHHH!!!!!!",
 			"[shake]HEY!!!!!!",
 			"[shake]AAAAAAAAAAHHHHHHHH!!!!!!",
-			"[shake]WOAHHHHHH!!"
+			"[shake]WAIT!",
+			"[shake]AAAAAAAA!",
+			"[shake]AAAA!! FUCK!!!",
+			"[shake]STOP!!! AAAAAAA!",
+			"[shake]WOAHHHHHH!!",
+			"[shake]AAA! I DIDN'T DO ANYTHING!",
+			"[shake]WAAAAAH!",
+			"[shake]YAAAAH!"
 		],
 		"beingDragged": [
 			"[shake]Put me down! Please...",
@@ -87,7 +101,17 @@
 			"[wave]Ugh... no more please!",
 			"[wave]Ow!",
 			"[wave]Please never do that again!",
-			"[wave]Stop that!"
+			"[wave]Stop that!",
+			"[wave]What did I miss...?",
+			"[wave]There we go...",
+			"[wave]Mmmmghmmm...",
+			"[wave]Uuuooogh...",
+			"[wave]Back to business...",
+
+			"[wave]Here we go again...",
+
+			"[wave]Okay... I'm getting up.",
+			"[wave]Phew. Alive."
 		],
 		"getUpPet": [
 			"[wave]That was a bit too much... but I liked it.",
@@ -141,7 +165,11 @@
 			"I want to eat!",
 			"I feel peckish.",
 			"Stomach's buggin' me.",
-			"My tummy's all rumbly."
+			"My tummy's all rumbly.",
+			"I could go for a snack.",
+			"I'm hungry.",
+			"I've gotten hungry.",
+			"I want to eat!"
 		],
 		"petOverload": [
 			"Chill out!",

@@ -270,12 +270,27 @@ func randomRest() -> void:
 
 	var wutAnim = randi_range(1, 2)
 
+
+
+
+	"""
+	why WHY WHY WHY HWY WHYW WHUHHFEWFHWEHFWEFHWEFHWEIJFOIEWJEW[PJFWEOJFEWIJOFEWIOJWEFIOJFEOIJFEWIJEFWIOJWEFOIFEWJ]
+
+	"""
 	anima = ("sit" if wutAnim == 1 else "laydown")
 	
 	if anima == "sit":
 		anima = anima + str(randi_range(1, sitAnims))
 		switch_hitbox(2)
 	elif anima == "laydown":
+
+		#initially sit down then play the lay down  animation
+
+
+		anima = anima + str(randi_range(1, sitAnims))
+		switch_hitbox(2)
+
+		await get_tree().create_timer(1).timeout
 		anima = anima + str(randi_range(1, layDownAnims))
 		switch_hitbox(3)
 
@@ -283,7 +298,7 @@ func randomRest() -> void:
 	animplay.play_eased(anima)
 
 	await get_tree().process_frame
-	print(anima, " -> ", animplay.current_animation, " playing: ", animplay.is_playing())
+	#print(anima, " -> ", animplay.current_animation, " playing: ", animplay.is_playing())
 
 
 func checkIfBored() -> bool:
