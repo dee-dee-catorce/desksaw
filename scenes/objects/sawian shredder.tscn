@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://baups1vmb5573" path="res://assets/wallblood.png" id="9_ker6t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0vd41"]
-size = Vector2(19, 82)
+size = Vector2(7, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sc86d"]
 size = Vector2(316, 256)
@@ -60,7 +60,7 @@ scale_amount_max = 7.06
 [node name="ShredDetector" type="Area2D" parent="." unique_id=1688927773]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ShredDetector" unique_id=248826329]
-position = Vector2(12.5, -79)
+position = Vector2(18.5, -59)
 shape = SubResource("RectangleShape2D_0vd41")
 
 [node name="Detector" type="Area2D" parent="." unique_id=1866926148]
@@ -98,7 +98,7 @@ propertyTable = {
 polygon = PackedVector2Array(-56, -32, -56, 0, -32, 0, -32, -32, 40, -32, 40, 0, 64, 0, 64, -32, 72, -32, 72, -40, -56, -40)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="." unique_id=1544513715]
-polygon = PackedVector2Array(-60, -124, 72, -124, 71, -78, 62, -76, 63, -76, 2, -72, -52, -97, -60, -96)
+polygon = PackedVector2Array(-60, -124, 72, -124, 71, -78, 62, -76, 63, -76, 0, -87, -52, -97, -60, -96)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1857680751]
 

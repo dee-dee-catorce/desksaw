@@ -283,6 +283,10 @@ func randomRest() -> void:
 		anima = anima + str(randi_range(1, sitAnims))
 		switch_hitbox(2)
 	elif anima == "laydown":
+		anima = anima + str(randi_range(1, sitAnims))
+		switch_hitbox(2)
+
+		await get_tree().create_timer(2).timeout
 
 		#initially sit down then play the lay down  animation
 
