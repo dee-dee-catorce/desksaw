@@ -2121,175 +2121,9 @@ lock_rotation = true
 script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
-[node name="PinJoints" type="Node2D" parent="RigidBodies" unique_id=1224169096]
-visible = false
-
-[node name="Back" type="PinJoint2D" parent="RigidBodies/PinJoints" unique_id=1049038305]
-position = Vector2(-4.001225, -103.99989)
-node_a = NodePath("../../UpTorso")
-node_b = NodePath("../../LowTorso")
-angular_limit_enabled = true
-angular_limit_lower = -0.34906584
-angular_limit_upper = 0.34906584
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="FArm" type="PinJoint2D" parent="RigidBodies/PinJoints/Back" unique_id=1656935948]
-position = Vector2(0.0012245178, -28.000107)
-node_a = NodePath("../../../FUpArmSprite")
-node_b = NodePath("../../../UpTorso")
-angular_limit_enabled = true
-angular_limit_lower = -3.1415927
-angular_limit_upper = 3.1415927
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="LFArm" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/FArm" unique_id=1949600987]
-position = Vector2(-4.9999995, 39)
-node_a = NodePath("../../../../FUpArmSprite")
-node_b = NodePath("../../../../FDownArm")
-angular_limit_enabled = true
-angular_limit_lower = -3.1415927
-angular_limit_upper = 3.1415927
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="HAND" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/FArm/LFArm" unique_id=932216739]
-position = Vector2(4.7683716e-07, 25)
-node_a = NodePath("../../../../../FDownArm")
-node_b = NodePath("../../../../../FFHand")
-angular_limit_enabled = true
-angular_limit_lower = -0.17453292
-angular_limit_upper = 0.17453292
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="BArm" type="PinJoint2D" parent="RigidBodies/PinJoints/Back" unique_id=335876838]
-position = Vector2(0.0012245178, -28.000107)
-node_a = NodePath("../../../BUpArmSprite")
-node_b = NodePath("../../../UpTorso")
-angular_limit_enabled = true
-angular_limit_lower = -3.1415927
-angular_limit_upper = 3.1415927
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="BDArm" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/BArm" unique_id=408162910]
-position = Vector2(-4.9999995, 39)
-node_a = NodePath("../../../../BDownArm")
-node_b = NodePath("../../../../BUpArmSprite")
-angular_limit_enabled = true
-angular_limit_lower = -3.1415927
-angular_limit_upper = 3.1415927
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="HAND" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/BArm/BDArm" unique_id=1162834353]
-position = Vector2(4.7683716e-07, 25)
-node_a = NodePath("../../../../../BDownArm")
-node_b = NodePath("../../../../../BHand")
-angular_limit_enabled = true
-angular_limit_lower = -0.17453292
-angular_limit_upper = 0.17453292
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="FThigh" type="PinJoint2D" parent="RigidBodies/PinJoints/Back" unique_id=260646430]
-position = Vector2(0.0012249947, 23.999893)
-node_a = NodePath("../../../LowTorso")
-node_b = NodePath("../../../FThigh")
-angular_limit_enabled = true
-angular_limit_lower = -1.134464
-angular_limit_upper = 1.5707963
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="FCrus" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/FThigh" unique_id=1807491599]
-position = Vector2(15, 29)
-node_a = NodePath("../../../../FThigh")
-node_b = NodePath("../../../../FCrus")
-angular_limit_enabled = true
-angular_limit_lower = -1.5707963
-angular_limit_upper = 1.5707963
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="FFoot" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/FThigh/FCrus" unique_id=2131643543]
-position = Vector2(-27, 15)
-node_a = NodePath("../../../../../FCrus")
-node_b = NodePath("../../../../../FFoot")
-angular_limit_enabled = true
-angular_limit_lower = -1.0471976
-angular_limit_upper = 1.0471976
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="BThigh" type="PinJoint2D" parent="RigidBodies/PinJoints/Back" unique_id=404535524]
-position = Vector2(0.0012249947, 23.999893)
-node_a = NodePath("../../../LowTorso")
-node_b = NodePath("../../../BThigh")
-angular_limit_enabled = true
-angular_limit_lower = -1.134464
-angular_limit_upper = 1.5707963
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="BCrus" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/BThigh" unique_id=992533424]
-position = Vector2(15, 29)
-node_a = NodePath("../../../../BThigh")
-node_b = NodePath("../../../../BCrus")
-angular_limit_enabled = true
-angular_limit_lower = -1.5707963
-angular_limit_upper = 1.5707963
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="BFoot" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/BThigh/BCrus" unique_id=1838182022]
-position = Vector2(-27, 15)
-node_a = NodePath("../../../../../BCrus")
-node_b = NodePath("../../../../../BFoot")
-angular_limit_enabled = true
-angular_limit_lower = -1.0471976
-angular_limit_upper = 1.0471976
-script = ExtResource("13_re48v")
-ik_damping = 0.0
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="Head" type="PinJoint2D" parent="RigidBodies/PinJoints" unique_id=484328833]
-position = Vector2(-4.001649, -139.99979)
-node_a = NodePath("../../Head")
-node_b = NodePath("../../UpTorso")
-angular_limit_enabled = true
-angular_limit_lower = -1.0471976
-angular_limit_upper = 1.0471976
-script = ExtResource("13_re48v")
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="Tail" type="PinJoint2D" parent="RigidBodies/PinJoints" unique_id=2138702591]
-position = Vector2(-4, -80)
-node_a = NodePath("../../Tail")
-node_b = NodePath("../../LowTorso")
-angular_limit_enabled = true
-angular_limit_lower = -1.3089969
-angular_limit_upper = 1.3089969
-script = ExtResource("13_re48v")
-metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
 [node name="BThigh" type="RigidBody2D" parent="RigidBodies" unique_id=2126889720]
-position = Vector2(5.0288343, -64.55745)
-rotation = -0.065437116
+position = Vector2(5.0288353, -64.55745)
+rotation = -0.065437175
 scale = Vector2(0.99998796, 0.99998796)
 collision_layer = 8
 mass = 0.5
@@ -2312,9 +2146,9 @@ rotation = -0.1972222
 shape = SubResource("CapsuleShape2D_xrsx0")
 
 [node name="BFoot" type="RigidBody2D" parent="RigidBodies" unique_id=638804334]
-position = Vector2(-12.956741, -27.509396)
-rotation = 0.49141034
-scale = Vector2(0.9999799, 0.9999799)
+position = Vector2(-12.956743, -27.5094)
+rotation = 0.49141055
+scale = Vector2(0.99997985, 0.99997985)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2336,9 +2170,9 @@ rotation = -0.42937642
 shape = SubResource("CapsuleShape2D_5ljcd")
 
 [node name="BCrus" type="RigidBody2D" parent="RigidBodies" unique_id=823988093]
-position = Vector2(-9.439512, -43.87419)
-rotation = 0.050563578
-scale = Vector2(0.9999799, 0.9999799)
+position = Vector2(-9.43951, -43.874195)
+rotation = 0.050563812
+scale = Vector2(0.99997985, 0.99997985)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2711,6 +2545,171 @@ texture = ExtResource("8_garej")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/FFHand" unique_id=390009097]
 position = Vector2(-0.59991753, -14.5600605)
 shape = SubResource("CapsuleShape2D_1mc2w")
+
+[node name="PinJoints" type="Node2D" parent="RigidBodies" unique_id=1224169096]
+
+[node name="Back" type="PinJoint2D" parent="RigidBodies/PinJoints" unique_id=1049038305]
+position = Vector2(-4.001225, -103.99989)
+node_a = NodePath("../../UpTorso")
+node_b = NodePath("../../LowTorso")
+angular_limit_enabled = true
+angular_limit_lower = -0.34906584
+angular_limit_upper = 0.34906584
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="FArm" type="PinJoint2D" parent="RigidBodies/PinJoints/Back" unique_id=1656935948]
+position = Vector2(0.0012245178, -28.000107)
+node_a = NodePath("../../../FUpArmSprite")
+node_b = NodePath("../../../UpTorso")
+angular_limit_enabled = true
+angular_limit_lower = -3.1415927
+angular_limit_upper = 3.1415927
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="LFArm" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/FArm" unique_id=1949600987]
+position = Vector2(-4.9999995, 39)
+node_a = NodePath("../../../../FUpArmSprite")
+node_b = NodePath("../../../../FDownArm")
+angular_limit_enabled = true
+angular_limit_lower = -3.1415927
+angular_limit_upper = 3.1415927
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="HAND" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/FArm/LFArm" unique_id=932216739]
+position = Vector2(4.7683716e-07, 25)
+node_a = NodePath("../../../../../FDownArm")
+node_b = NodePath("../../../../../FFHand")
+angular_limit_enabled = true
+angular_limit_lower = -0.17453292
+angular_limit_upper = 0.17453292
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="BArm" type="PinJoint2D" parent="RigidBodies/PinJoints/Back" unique_id=335876838]
+position = Vector2(0.0012245178, -28.000107)
+node_a = NodePath("../../../BUpArmSprite")
+node_b = NodePath("../../../UpTorso")
+angular_limit_enabled = true
+angular_limit_lower = -3.1415927
+angular_limit_upper = 3.1415927
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="BDArm" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/BArm" unique_id=408162910]
+position = Vector2(-4.9999995, 39)
+node_a = NodePath("../../../../BDownArm")
+node_b = NodePath("../../../../BUpArmSprite")
+angular_limit_enabled = true
+angular_limit_lower = -3.1415927
+angular_limit_upper = 3.1415927
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="HAND" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/BArm/BDArm" unique_id=1162834353]
+position = Vector2(4.7683716e-07, 25)
+node_a = NodePath("../../../../../BDownArm")
+node_b = NodePath("../../../../../BHand")
+angular_limit_enabled = true
+angular_limit_lower = -0.17453292
+angular_limit_upper = 0.17453292
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="FThigh" type="PinJoint2D" parent="RigidBodies/PinJoints/Back" unique_id=260646430]
+position = Vector2(0.0012249947, 23.999893)
+node_a = NodePath("../../../LowTorso")
+node_b = NodePath("../../../FThigh")
+angular_limit_enabled = true
+angular_limit_lower = -1.134464
+angular_limit_upper = 1.5707963
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="FCrus" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/FThigh" unique_id=1807491599]
+position = Vector2(15, 29)
+node_a = NodePath("../../../../FThigh")
+node_b = NodePath("../../../../FCrus")
+angular_limit_enabled = true
+angular_limit_lower = -1.5707963
+angular_limit_upper = 1.5707963
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="FFoot" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/FThigh/FCrus" unique_id=2131643543]
+position = Vector2(-27, 15)
+node_a = NodePath("../../../../../FCrus")
+node_b = NodePath("../../../../../FFoot")
+angular_limit_enabled = true
+angular_limit_lower = -1.0471976
+angular_limit_upper = 1.0471976
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="BThigh" type="PinJoint2D" parent="RigidBodies/PinJoints/Back" unique_id=404535524]
+position = Vector2(0.0012249947, 23.999893)
+node_a = NodePath("../../../LowTorso")
+node_b = NodePath("../../../BThigh")
+angular_limit_enabled = true
+angular_limit_lower = -1.134464
+angular_limit_upper = 1.5707963
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="BCrus" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/BThigh" unique_id=992533424]
+position = Vector2(15, 29)
+node_a = NodePath("../../../../BThigh")
+node_b = NodePath("../../../../BCrus")
+angular_limit_enabled = true
+angular_limit_lower = -1.5707963
+angular_limit_upper = 1.5707963
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="BFoot" type="PinJoint2D" parent="RigidBodies/PinJoints/Back/BThigh/BCrus" unique_id=1838182022]
+position = Vector2(-27, 15)
+node_a = NodePath("../../../../../BCrus")
+node_b = NodePath("../../../../../BFoot")
+angular_limit_enabled = true
+angular_limit_lower = -1.0471976
+angular_limit_upper = 1.0471976
+script = ExtResource("13_re48v")
+ik_damping = 0.0
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="Head" type="PinJoint2D" parent="RigidBodies/PinJoints" unique_id=484328833]
+position = Vector2(-4.001649, -139.99979)
+node_a = NodePath("../../Head")
+node_b = NodePath("../../UpTorso")
+angular_limit_enabled = true
+angular_limit_lower = -1.0471976
+angular_limit_upper = 1.0471976
+script = ExtResource("13_re48v")
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="Tail" type="PinJoint2D" parent="RigidBodies/PinJoints" unique_id=2138702591]
+position = Vector2(-4, -80)
+node_a = NodePath("../../Tail")
+node_b = NodePath("../../LowTorso")
+angular_limit_enabled = true
+angular_limit_lower = -1.3089969
+angular_limit_upper = 1.3089969
+script = ExtResource("13_re48v")
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
 
 [node name="normal" type="CollisionShape2D" parent="RigidBodies" unique_id=1971455457]
 visible = false

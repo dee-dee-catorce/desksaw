@@ -348,7 +348,6 @@ func phystate(_delta: float):
 			
 			pass
 
-
 func detFlip():
 	if currstate == states.ragdoll:
 		return
@@ -566,6 +565,8 @@ func ragdoll(val: bool):
 			rtt.update_position = val and not blend_limb
 			rtt.update_rotation = val and not blend_limb
 			rtt.update_scale = val and not blend_limb
+			if !val:
+				flipSpr()
 
 	for child in moredesc:
 		if child is RigidBody2D:
@@ -594,6 +595,39 @@ func ragdoll(val: bool):
 			rigid.global_position.x = rigidtorso.global_position.x
 			rigid.global_position.y = rigidtorso.global_position.y
 
+func flipSpr():
+
+
+	var moredesc = rigid.find_children("*", "", true, false)
+	for i in moredesc:
+		if i is Sprite2D:
+
+			if flip:
+				i.flip_v = true
+				i.rotation=180
+				flipPoints(flip)
+			else:
+
+				i.flip_v = false
+				i.rotation=0
+
+
+func flipPoints(val: bool):
+	"""
+
+	wbigpgb
+	true = yes they are flipped
+	false = no they are normal
+
+	"""
+	#print(pinNode)
+	var descendants = pinNode.find_children("*", "", true, false)
+
+	#wiait
+
+	# Make sure pinNode is a child of rigid, located at (0, 0)
+
+	pinNode.scale.x = -1.0 if val else 1.0
 
 ## Place the standing capsule on the surface below the resting torso.
 ## Keep all pose changes in SmoothGetup; this only chooses the controller position.

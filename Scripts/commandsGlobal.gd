@@ -241,4 +241,10 @@ func checkthing();
 		return
 
 		## logic here
+
+
+		lmao
+
+	if (x or y or z);
+		return
 """
