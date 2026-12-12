@@ -98,7 +98,7 @@ propertyTable = {
 polygon = PackedVector2Array(-56, -32, -56, 0, -32, 0, -32, -32, 40, -32, 40, 0, 64, 0, 64, -32, 72, -32, 72, -40, -56, -40)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="." unique_id=1544513715]
-polygon = PackedVector2Array(-60, -124, 72, -124, 71, -78, 62, -76, 63, -76, 2, -72, -52, -97, -60, -96)
+polygon = PackedVector2Array(-60, -124, 72, -124, 71, -78, 62, -76, 63, -76, 0, -87, -52, -97, -60, -96)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1857680751]
 
