@@ -3080,9 +3080,11 @@ rotation = -1.5707964
 target_position = Vector2(-0.0022736, 192)
 hit_from_inside = true
 
-[node name="detection" type="Node" parent="RigidBodies" unique_id=1792843160 node_paths=PackedStringArray("behaviornode")]
+[node name="detection" type="Node" parent="RigidBodies" unique_id=1792843160 node_paths=PackedStringArray("behaviornode", "windowNode")]
 script = ExtResource("17_6mwry")
+outlineWidth = 0
 behaviornode = NodePath("../../behavior")
+windowNode = NodePath("../../behavior/statWatcher")
 
 [node name="behavior" type="Node" parent="." unique_id=114253932 node_paths=PackedStringArray("sleepParticle")]
 script = ExtResource("18_8de8m")

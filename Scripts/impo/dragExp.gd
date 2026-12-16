@@ -8,7 +8,7 @@ extends Node
 @export var outlineWidth: int = 4
 @export var behaviornode: Node
 @export var audio_player: AudioStreamPlayer2D
-
+@export var windowNode: Node
 var _hovered_bodies: Array[RigidBody2D] = []
 
 var _dragging := false
@@ -50,7 +50,9 @@ func _process(_delta: float) -> void:
 		## ++ adding this to make it to where wrjbgpijkdfgjndfnj the little stat window show
 		#hey whoever chose to hardcode this path fuck you
 		#there is a none zero chance that it was me and i dont remember but who gaf
-	#owner.get_node("uiAndDialogue/statMenu").visible = not _hovered_bodies.is_empty() and Input.is_action_pressed("ctrl")
+	if windowNode.window:
+
+		windowNode.window.visible = not _hovered_bodies.is_empty() and Input.is_action_pressed("ctrl")
 	if _use_x11_input_regions:
 		_update_x11_input_regions()
 

@@ -101,7 +101,10 @@ func _additem(item: String = "containercrate"):
 
 
 func clearObj(category: String = "object"):
-	var exclude = [
+
+	#DO NOT EDIT THIS DO NOT EDIT THIS DO NOT EDIT THIS DO NOT EDIT THIS
+	#  \/\/\/\//\/
+	const exclude = [
 		"Floor",
 		"SideR",
 		"SideL",

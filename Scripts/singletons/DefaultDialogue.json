@@ -95,7 +95,8 @@
 		"beingDragged": [
 			"[shake]Put me down! Please...",
 			"I don't like this...",
-			"Can you put me down? Please?!"
+			"Can you put me down? Please?!",
+			"[shake]I can walk on my own!"
 		],
 		"getUp": [
 			"[wave]Ugh... no more please!",
@@ -112,6 +113,8 @@
 
 			"[wave]Okay... I'm getting up.",
 			"[wave]Phew. Alive."
+
+
 		],
 		"getUpPet": [
 			"[wave]That was a bit too much... but I liked it.",
@@ -205,6 +208,12 @@
 			"Hm? What's up?",
 			"Huh? Did you call me?",
 			"...Did we met before?"
+		],
+		"wakeUpSudden":[
+			"5 more minutes....",
+			"What gives?...",
+			"Why?.."
+
 		],
 		"yapEnd": [
 			"[wave]See you later!",
