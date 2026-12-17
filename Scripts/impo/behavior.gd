@@ -458,8 +458,9 @@ func passivetalk() -> void:
 						#oops
 						dialogueSys.pool = dialogueSys.data.LowPassive
 
-						if moodSys.mood < -30.0:
+						if moodSys.mood < -50.0:
 							dialogueSys.pool = dialogueSys.data.VeryLowPassive
+
 
 				dialogueSys.speedMod = 1.0
 
@@ -471,7 +472,7 @@ func passivetalk() -> void:
 func wandering() -> void:
 	while get_tree():
 		if wander:
-			var restChance = randi_range(1, 5)
+			var restChance = randi_range(1, 7)
 			await get_tree().create_timer(1).timeout
 			if restChance == 1: moveSys.initswithc(moveSys.states.resting)
 
