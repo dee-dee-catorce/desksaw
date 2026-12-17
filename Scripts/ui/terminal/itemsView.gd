@@ -7,6 +7,10 @@ extends Panel
 @export var wikiButton: Button
 @export var wikiButtonClose: Button
 
+
+var placemode: bool = false
+var legacyPlacing: bool = false ## #### #OJjon3nw4gneojgno fiXXX
+
 class ItemEntry:
 	var name: String
 	var icon: Texture
@@ -15,7 +19,7 @@ var itemList: Array[ItemEntry] = []
 
 var _itemsPath = "res://scenes/objects/"
 
-func  _ready() -> void:
+func _ready() -> void:
 	root.resized.connect(_recalculate_columns)
 	if wikiButton:
 		wikiButton.pressed.connect(_on_wiki_button_press)
@@ -24,6 +28,9 @@ func  _ready() -> void:
 	_recalculate_columns()
 	_refresh()
 
+
+func _process(delta: float) -> void:
+	pass
 func _refresh() -> void:
 	_generate_item_list()
 	_generate_buttons()
@@ -75,13 +82,100 @@ func _generate_buttons() -> void:
 		btn.find_child("Button").pressed.connect(_on_item_button_press.bind(item_entry))
 
 func _on_item_button_press(item: ItemEntry) -> void:
-	# TODO: directly connect this to the command, maybe?
+	if placemode:
+		return
+
 	var scene = load(item.scene_path)
 	var instance = scene.instantiate()
-	get_tree().current_scene.add_child(instance)
-	instance.global_position = instance.get_global_mouse_position()
-	instance.owner = get_tree().current_scene
-	instance.set_meta("itemName", item)
+
+##i havent touched this SHIT in MONTHS but i still got an idea lets do this.
+	
+	"""
+		pregame planning
+
+		get image from selected button
+
+		make it green asf
+		image.r and b = 0 and a =0.5
+
+		clone the image put it into the UI and lock it to the users mouse
+
+		using the item entry thing
+
+		wait until user CLICKS using LMB
+
+		but ALSO
+
+		shift plus moveing mouse = resize
+
+		q and e rotate left and right
+
+
+	"""
+
+	var image = Sprite2D.new()
+	var inputBlock = Control.new()
+
+	# Inputs
+	var shift = Input.is_action_pressed("shift")
+	
+
+	var pos: Vector2
+	var rotate: float
+	var orginScale: float
+	var scale: float
+
+	var current_scene = get_tree().current_scene
+
+	if current_scene == null:
+		instance.queue_free()
+		image.queue_free()
+		return
+
+	current_scene.add_child(image)
+
+	image.texture = item.icon
+	image.owner = current_scene
+
+	placemode = true
+
+	for i in instance.get_children():
+		if i is Sprite2D:
+			image.scale = i.scale
+			orginScale = i.scale.x
+			break
+	#green mode
+	image.modulate.r = 0
+	image.modulate.b = 0
+	image.modulate.a = 0.5
+
+	while placemode:
+		var rotateInput = Input.get_axis("q", "e")
+		
+
+		image.global_position = current_scene.get_global_mouse_position()
+
+		pos = image.global_position
+		rotate = image.rotation
+		scale = image.scale.x
+		image.rotation += rotateInput / 10 # this shit dont work
+		
+		await get_tree().process_frame
+		print(rotateInput)
+
+		#nvm it was just linux LMAO
+		if Input.is_action_just_pressed("click"):
+			placemode = false
+			continue
+
+	image.queue_free()
+
+	current_scene.add_child(instance)
+
+	instance.global_position = pos
+	instance.rotation = rotate
+	instance.owner = current_scene
+	instance.set_meta("itemName", item.name)
 
 ## Recalculate item list columns using our root width
 func _recalculate_columns() -> void:
