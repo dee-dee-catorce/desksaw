@@ -1,3 +1,5 @@
+#looks like SOMEONE messed up while resolving merging conflicts
+
 extends Node
 @export var skeleton: Skeleton2D
 @export var rigid: RigidBody2D
@@ -37,6 +39,14 @@ signal sigragdoll()
 #debugging
 var isControlled = false
 
+
+#pinjoins
+var jointsArr: Array = []
+var jointMirror = false
+
+#tje actual limbs
+var limbsFlipped = false
+var limbs: Array = []
 
 var uninterestedTime: float = 0.0
 var lookback = false
@@ -89,9 +99,6 @@ var getupBlend = null
 var _lastVel := Vector2.ZERO
 var _landCooldown := 0.0
 
-#pin joint storers
-var valAngularPinUp
-var valAngularPinDown
 var notragdolled = true
 
 enum states {
@@ -101,10 +108,10 @@ var currstate = states.idle
 
 
 func _ready() -> void:
+	storePindata() 
+	limbsStore() #i hate myself
 	animplay.play_eased("idleagain")
 	call_deferred("_attachLiveBody")
-
-	#invertPoints(false, true)
 	pass
 func _physics_process(delta: float) -> void:
 	jumpTimer -= delta
@@ -194,7 +201,7 @@ func headIKf():
 			mouse_pos.x = rigidtorso.global_position.x - (mouse_pos.x - rigidtorso.global_position.x)
 			mouse_pos.y = (rigidtorso.global_position.y - 300) - (mouse_pos.y - rigidtorso.global_position.y)
 
-		headIk.global_position = headIk.global_position.lerp(mouse_pos, .025)
+		headIk.global_position = headIk.global_position.lerp(mouse_pos, .1)
 	else:
 		lookback = false
 		headIk.global_position = headIk.global_position.lerp(defheadnose.global_position, .025)
@@ -271,38 +278,35 @@ func randomRest() -> void:
 	var wutAnim = randi_range(1, 2)
 
 
-
-
 	"""
 	why WHY WHY WHY HWY WHYW WHUHHFEWFHWEHFWEFHWEFHWEIJFOIEWJEW[PJFWEOJFEWIJOFEWIOJWEFIOJFEOIJFEWIJEFWIOJWEFOIFEWJ]
 
 	"""
-	anima = ("sit" if wutAnim == 1 else "laydown")
+	anima = ("laydown" if wutAnim == 1 else "laydown")
 	
+	anima = ("sit" if wutAnim == 1 else "laydown")
+
 	if anima == "sit":
 		anima = anima + str(randi_range(1, sitAnims))
 		switch_hitbox(2)
 	elif anima == "laydown":
-		anima = anima + str(randi_range(1, sitAnims))
+		var base = anima
+		anima = base + str(randi_range(1, sitAnims))
 		switch_hitbox(2)
 
-		await get_tree().create_timer(2).timeout
 
-		#initially sit down then play the lay down  animation
-
-
-		anima = anima + str(randi_range(1, sitAnims))
+		#initially sit down then play the lay down animation
+		anima = base + str(randi_range(1, sitAnims))
 		switch_hitbox(2)
-
-		await get_tree().create_timer(1).timeout
-		anima = anima + str(randi_range(1, layDownAnims))
+		animplay.play_eased(anima)
+		await get_tree().create_timer(5).timeout
+		anima = base + str(randi_range(1, layDownAnims))
 		switch_hitbox(3)
-
 
 	animplay.play_eased(anima)
 
 	await get_tree().process_frame
-	#print(anima, " -> ", animplay.current_animation, " playing: ", animplay.is_playing())
+	print(anima, " -> ", animplay.current_animation, " playing: ", animplay.is_playing())
 
 
 func checkIfBored() -> bool:
@@ -348,9 +352,10 @@ func phystate(_delta: float):
 			
 			pass
 
-
 func detFlip():
-	if currstate == states.ragdoll:
+	if currstate == states.ragdoll or not notragdolled:
+		return
+	if getupBlend != null and getupBlend.active: # mid getup-blend: don't flip while it's transitioning out of the ragdoll pose
 		return
 	var behavior = get_parent()
 	var yap = behavior.get_node_or_null("yapHandler")
@@ -379,39 +384,9 @@ func detFlip():
 		else:
 			flip = true
 
-		#invertPoints(flip)
 		pass
 	#determine when you gotta FLIPPPP
 	pass
-
-#test function 
-#invert pinjoin angular limits
-
-func invertPoints(val: bool, setup: bool = false):
-	print(pinNode)
-	var descendants = pinNode.find_children("*", "", true, false)
-
-	for child in descendants:
-		if child is PinJoint2D or child is RapierPinJoint2D:
-			"""
-			var fuckyou: RapierPinJoint2D
-			fuckyou.angular_limit_lower
-			fuckyou.angular_limit_upper
-			"""
-
-			if setup:
-				#reset default limits i do not recommend calling this more than one time
-				valAngularPinDown = child.angular_limit_lower
-				valAngularPinUp = child.angular_limit_upper
-				return
-
-			
-			if val:
-				child.angular_limit_lower = valAngularPinUp
-				child.angular_limit_upper = valAngularPinDown
-			else:
-				child.angular_limit_lower = valAngularPinDown
-				child.angular_limit_upper = valAngularPinUp
 
 
 func checkJump():
@@ -532,25 +507,39 @@ func _stepUp() -> void:
 	visualOffset -= move # the picture stays where it was and catches up (LiveBody)
 	rigid.linear_velocity.x = _lastVel.x
 
-
+#the big guy
 func ragdoll(val: bool):
 	#true = not ragdolled
 	#false = ragdolled
 	if val == notragdolled:
 		return
 
-	# Capture BEFORE enabling RemoteTransform or moving the capsule (limbs are its children).
+	var torso_position: Vector2 = rigidtorso.global_position
+
+	if val:
+		#was lying mirrored 
+		if limbsToVisual():
+			skelparent.scale.x = -1.0
+			flip = true
+
 	var blending: bool = val and smoothGetup and getupBlend != null
 	var from_pose := {}
-	var torso_position: Vector2 = rigidtorso.global_position
 	if blending:
 		for limb in rigid.find_children("*", "RigidBody2D", true, false):
 			from_pose[limb] = (limb as Node2D).global_transform
 	if not val and getupBlend != null:
 		getupBlend.cancel()
+
+	var mirrored: bool = skelparent.scale.x < 0.0
+
+	var preFlip := {}
+	if not val and mirrored:
+		for child in rigid.find_children("*", "RigidBody2D", true, false):
+			preFlip[child] = (child as Node2D).global_transform
+
 	notragdolled = val
 
-	if !val:
+	if not val:
 		skelparent.scale.x = 1.0
 
 	var descendants = skeleton.find_children("*", "", true, false)
@@ -563,6 +552,8 @@ func ragdoll(val: bool):
 			var blend_limb: bool = blending and rtt.get_parent() is Bone2D and rtt.get_node_or_null(rtt.remote_path) is RigidBody2D
 			if blend_limb:
 				blend_remotes.append(rtt)
+
+			#teh big guy 2. if you disable these thus scriopt becomes pointless
 			rtt.update_position = val and not blend_limb
 			rtt.update_rotation = val and not blend_limb
 			rtt.update_scale = val and not blend_limb
@@ -571,14 +562,17 @@ func ragdoll(val: bool):
 		if child is RigidBody2D:
 			child.freeze = val
 			if !val:
-			#rigid.scale.x = -1.0 if flip else 1.0
 				child.linear_velocity = rigid.linear_velocity
 				child.angular_velocity = rigid.angular_velocity
 
-	#lmao
-	
-
 	if !val:
+		if mirrored:
+			for b in preFlip:
+				metaFlip(b, preFlip[b])
+				b.force_update_transform()
+			limbsFlipped = true
+		if mirrored != jointMirror:
+			_setJointsMirrored(mirrored)
 		if liveBody != null:
 			liveBody.onRagdoll()
 		sigragdoll.emit()
@@ -594,6 +588,125 @@ func ragdoll(val: bool):
 			rigid.global_position.x = rigidtorso.global_position.x
 			rigid.global_position.y = rigidtorso.global_position.y
 
+"""
+Credit to Alex Furkay!I had trouble with getting this to work by myself so i looked around to see how you handled this in your fork of desksaw
+
+
+<Native> class Transform2D
+
+A 2×3 matrix representing a 2D transformation. The Transform2D built-in Variant type is a 2×3 matrix representing a transformation in 2D space.
+ It contains three Vector2 values: x, y, and origin. Together, they can represent translation, rotation, scale, and skew.
+  The x and y axes form a 2×2 matrix, known as the transform's basis. The length of each axis (Vector2.length) influences the transform's scale, 
+  while the direction of all axes influence the rotation. Usually, both axes are perpendicular to one another. However, when you rotate one axis individually,
+   the transform becomes skewed. Applying a skewed transform to a 2D sprite will make the sprite appear distorted. For a general introduction,
+    see the Matrices and transforms tutorial. Note: Unlike Transform3D, there is no 2D equivalent to the Basis type. All mentions of "basis" refer 
+	to the x and y components of Transform2D. Note: In a boolean context, a Transform2D will evaluate to false if it's equal to IDENTITY. Otherwise, a Transform2D will always evaluate to true.
+
+"""
+
+#here we store it
+
+#the limbs
+func limbsStore() -> void:
+	limbs.clear()
+	for n in rigid.find_children("*", "RigidBody2D", true, false):
+		limbs.append(n)
+
+
+#tje pins
+func storePindata() -> void:
+	jointsArr.clear()
+	if pinNode == null:
+		return
+
+		#loop through every 
+	for j in pinNode.find_children("*", "PinJoint2D", true, false):
+		var noda := j.get_node_or_null(j.node_a) as Node2D
+		var nodeB := j.get_node_or_null(j.node_b) as Node2D
+
+		#because it would never stop bitching if i decapitated  an expie "OOOOO OH NO ITS HEAD IS GONE CRASH TTHE FUCKING PROGRAM!!! ahhhAHHHHHHHHHHH"
+		if noda == null or nodeB == null:
+			continue
+		jointsArr.append({
+
+			#data for easy reading
+			"joint": j, "a": noda, "b": nodeB,
+			"localA": noda.global_transform.affine_inverse() * (j as Node2D).global_position,
+			"localB": nodeB.global_transform.affine_inverse() * (j as Node2D).global_position,
+			"lo": float(j.angular_limit_lower),
+			"hi": float(j.angular_limit_upper),
+		})
+
+
+func jointFlipThing(node: Node2D) -> Transform2D:
+	return node.global_transform * Transform2D.FLIP_Y if limbsFlipped else node.global_transform
+
+
+#flip the node givn n arg
+func flipNode(node: Node2D) -> void:
+	node.position.y = - node.position.y
+	node.rotation = - node.rotation
+	if node is Sprite2D:
+		node.scale.y = - node.scale.y
+	if node is Polygon2D:
+		node.scale.y = - node.scale.y
+
+
+func metaFlip(b: Node2D, src: Transform2D) -> void:
+	b.global_transform = src * Transform2D.FLIP_Y
+	for c in b.get_children():
+		if c is Node2D:
+			flipNode(c)
+
+
+
+func limbsToVisual():
+	if not limbsFlipped:
+		return false
+	for b in limbs:
+		if not isInstanceValidMid(b): #more sever stuff that will serve ZEROOOOOOOO purpose until i implement hurting the guys
+			continue
+		metaFlip(b, b.global_transform)
+	limbsFlipped = false
+	return true
+
+
+#
+func isInstanceValidMid(thing: Variant) -> bool:
+	if thing == null:
+		return false
+	if not is_instance_valid(thing):
+		return false
+
+	if thing is Node and thing.is_queued_for_deletion():
+		return false
+	return true
+
+func _setJointsMirrored(isMirror: bool) -> void:
+
+
+	for e in jointsArr:
+		var j = e.joint
+		if not isInstanceValidMid(j) or not isInstanceValidMid(e.a):
+			continue
+
+		#joint go where a is
+		var visA: Transform2D = jointFlipThing(e.a)
+		j.global_position = visA * (e.localA as Vector2)
+
+		#ngl i was overdoing it before it was this easy
+		if isMirror:
+			j.angular_limit_lower = - float(e.hi)
+			j.angular_limit_upper = - float(e.lo)
+		else:
+			j.angular_limit_lower = float(e.lo)
+			j.angular_limit_upper = float(e.hi)
+
+		var na: NodePath = j.node_a
+		j.node_a = NodePath("")
+		j.node_a = na # rebuild joint
+
+	jointMirror = isMirror
 
 ## Place the standing capsule on the surface below the resting torso.
 ## Keep all pose changes in SmoothGetup; this only chooses the controller position.
