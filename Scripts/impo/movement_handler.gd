@@ -557,8 +557,6 @@ func ragdoll(val: bool):
 			rtt.update_position = val and not blend_limb
 			rtt.update_rotation = val and not blend_limb
 			rtt.update_scale = val and not blend_limb
-			if !val:
-				flipSpr()
 
 	for child in moredesc:
 		if child is RigidBody2D:
