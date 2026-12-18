@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://b2hm6feqvoy76"]
 
 [ext_resource type="Theme" uid="uid://dknpyc8k8uut1" path="res://assets/themes/ui/CasWindowTheme.tres" id="1_f6vnw"]
+[ext_resource type="Script" uid="uid://bu1nlyxwv0ll8" path="res://Scripts/ui/popUpMain.gd" id="2_in6jt"]
+[ext_resource type="Theme" uid="uid://cle2qxvhrms2" path="res://assets/themes/ui/CasMenuTheme.tres" id="3_gdync"]
+[ext_resource type="Script" uid="uid://3nlr337l3jd1" path="res://Scripts/ui/windowController.gd" id="3_lnu4q"]
 
-[node name="StatMenu" type="Panel" unique_id=1911991042]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x8ok2"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.37254903, 0.37254903, 0.37254903, 1)
+
+[node name="StatMenu" type="Panel" unique_id=1919583016 node_paths=PackedStringArray("yesButton", "noButton", "closeButton", "resizeButton")]
 self_modulate = Color(1, 1, 1, 0.16470589)
 offset_left = -3.0
 offset_top = -118.0
@@ -10,6 +21,12 @@ offset_right = 271.0
 offset_bottom = 4.0
 pivot_offset = Vector2(0.5, 0.5)
 theme = ExtResource("1_f6vnw")
+script = ExtResource("2_in6jt")
+yesButton = NodePath("MarginContainer/YesButton")
+noButton = NodePath("MarginContainer/NoButton")
+closeButton = NodePath("MarginContainer/NoButton")
+resizeButton = NodePath("MarginContainer/YesButton")
+metadata/_custom_type_script = "uid://bu1nlyxwv0ll8"
 
 [node name="ItemList" type="VBoxContainer" parent="." unique_id=1894071501]
 layout_mode = 0
@@ -58,3 +75,78 @@ fit_content = true
 scroll_active = false
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="WindowController" type="Node" parent="." unique_id=269944437 node_paths=PackedStringArray("TitleBar", "CloseButton", "ResizeButton")]
+script = ExtResource("3_lnu4q")
+TitleBar = NodePath("")
+CloseButton = NodePath("")
+ResizeButton = NodePath("")
+minimumWindowSize = Vector2(250, 180)
+enableMaximumWindowSize = true
+maximumWindowSize = Vector2(750, 540)
+killOnClose = true
+metadata/_custom_type_script = "uid://3nlr337l3jd1"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=848696641]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_gdync")
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="ViewportPanel" type="Panel" parent="MarginContainer" unique_id=140101085]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x8ok2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ViewportPanel" unique_id=1979438039]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/ViewportPanel/VBoxContainer" unique_id=587918050]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/ViewportPanel/VBoxContainer/ScrollContainer" unique_id=1444846460]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_f6vnw")
+bbcode_enabled = true
+text = "[rainbow]Sample text[/rainbow]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ViewportPanel/VBoxContainer" unique_id=1552826291]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ViewportPanel/VBoxContainer/MarginContainer" unique_id=922130894]
+layout_mode = 2
+
+[node name="NoButton" type="Button" parent="MarginContainer" unique_id=2079936517]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "No"
+
+[node name="YesButton" type="Button" parent="MarginContainer" unique_id=417114152]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Yes"

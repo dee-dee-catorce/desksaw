@@ -15,6 +15,10 @@ class ItemEntry:
 	var name: String
 	var icon: Texture
 	var scene_path: String
+
+class spawn:
+	var size: float
+	var rotationa: float
 var itemList: Array[ItemEntry] = []
 
 var _itemsPath = "res://scenes/objects/"
@@ -86,7 +90,10 @@ func _on_item_button_press(item: ItemEntry) -> void:
 		return
 
 	var scene = load(item.scene_path)
+	var instructionsScene = load("res://scenes/ui/placeInstructions.tscn")
+
 	var instance = scene.instantiate()
+	var instruct = instructionsScene.instantiate()
 
 ##i havent touched this SHIT in MONTHS but i still got an idea lets do this.
 	
@@ -132,7 +139,9 @@ func _on_item_button_press(item: ItemEntry) -> void:
 	var discarded = false
 
 	#im sick of typing this out everytime
+
 	GlobalVariable.addChildToUI(image)
+	GlobalVariable.addChildToUI(instruct)
 	#currentScene.get_node("CanvasLayer2").add_child(inputCatch)
 
 	image.texture = item.icon
@@ -164,12 +173,8 @@ func _on_item_button_press(item: ItemEntry) -> void:
 		if Input.is_action_just_pressed("rightclick"):
 			placemode = false
 			discarded = true
-
+		#i figured it was safer to just do this instead of having to whiles at inside of eachother
 		if shiftHeld:
-			#IN THEORY!!! 
-			#mousepos becomes old, offset becomes new
-			#use distanceTo to calc (calculate ) size offset
-			#rigidtorso.global_position.distance_to(targetPos)
 			if not shiftWasHeld:
 				anchorPos = mousePos
 				startMult = sizeMult
@@ -180,41 +185,41 @@ func _on_item_button_press(item: ItemEntry) -> void:
 		else:
 			if Input.is_action_just_released("shift"):
 				Input.warp_mouse(anchorPos)
-			image.global_position = currentScene.get_global_mouse_position()
+			image.global_position = mousePos
 		#	inputCatch.global_position = currentScene.get_global_mouse_position()
 
 		shiftWasHeld = shiftHeld
-
+		instruct.global_position = mousePos
 		await get_tree().process_frame
 
 		#nvm it was just linux LMAO
 		if Input.is_action_just_pressed("click"):
-			placemode = false
-
-	pos = image.global_position
-	rotate = image.rotation
+			spawnCopy(scene, item, image.global_position, image.rotation, sizeMult)
 
 	image.queue_free()
+	instruct.get_node("WindowController")._on_close_pressed()
 	_setHover(placemode)
-	
-	currentScene.add_child(instance)
+	#GlobalVariable.clickZoneSum = 0
 	#inputCatch.queue_free()
+
+func spawnCopy(scene: PackedScene, item: ItemEntry, pos: Vector2, rot: float, sizeMult: float) -> void:
+	var currentScene = get_tree().current_scene
+	var instance = scene.instantiate()
+	var detector = instance.get_node("Detector")
+
+	currentScene.add_child(instance)
 	instance.global_position = pos
-	instance.rotation = rotate
+	instance.rotation = rot
 	instance.scale = Vector2(sizeMult, sizeMult)
-	#if user uses "right flick"
-	if discarded:
-		instance.queue_free()
+
 	#omcrease size of collision detector based on scale
 	for i in detector.find_children("*", "CollisionShape2D", true, false):
-		#shape get big same like mult
 		i.scale = Vector2(sizeMult, sizeMult)
 		i.position = i.position * sizeMult
 
 	for i in detector.find_children("*", "CollisionPolygon2D", true, false):
 		i.scale = Vector2(sizeMult, sizeMult)
 		i.position = i.position * sizeMult
-
 
 	instance.owner = currentScene
 	instance.set_meta("itemName", item.name)

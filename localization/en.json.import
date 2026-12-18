@@ -3,11 +3,12 @@
 importer="json_translations_importer"
 type="Translation"
 uid="uid://dm73wymr2qgum"
-valid=false
+path="res://.godot/imported/en.json-35356cbb99012d5f942227cb8a0b4298.translation"
 
 [deps]
 
 source_file="res://localization/en.json"
+dest_files=["res://.godot/imported/en.json-35356cbb99012d5f942227cb8a0b4298.translation"]
 
 [params]
 

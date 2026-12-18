@@ -87,6 +87,8 @@ func addChildToUI(child: Node) -> void:
 	var currentScene = get_tree().current_scene
 	currentScene.get_node("CanvasLayer2").add_child(child)
 
+func getAllOfType(type: String):
+	return find_children("*", type, true, false)
 
 #????????????????
 var userSkinPath = "user://skin/Body/"
