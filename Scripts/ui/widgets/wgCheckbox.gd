@@ -19,6 +19,8 @@ extends PanelContainer
 @export var _checkbox: CheckBox
 @export var _label: RichTextLabel
 
+signal update(upd: bool)
+
 func _update_label() -> void:
 	# this function is called before the label can ready up, which is
 	# prettyy annoying. couldn't find a proper way to call this once.
@@ -69,7 +71,7 @@ func _on_check_box_toggled(v: bool) -> void:
 	if _ignore_next_change:
 		_ignore_next_change = false
 		return
-
+	update.emit(v)
 	if flipValue:
 		v = !v
 	gbData.settings.set(key, v)

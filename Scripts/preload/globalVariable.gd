@@ -20,6 +20,7 @@ signal skinswap()
 
 signal killStat(t: String)
 signal resize()
+signal pixtoggle(b: bool)
 signal pet(t: bool)
 @warning_ignore("unused_signal")
 signal console(t: bool)
@@ -47,7 +48,7 @@ signal TerminalOpenPressed(is_native: bool)
 signal dataNuked
 #make this
 func makePopUp(text: String, parent: CanvasLayer, position: Vector2) -> bool:
-	#add the scene properly this time
+	#???
 	var newpop = pop.instantiate()
 	parent.add_child(newpop)
 

@@ -3,9 +3,18 @@ extends CanvasLayer
 @onready
 
 var settings = gbData.settings
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	print(settings.get("pixel"))
+	$ColorRect.visible = settings.get("pixel")
+		
+	GlobalVariable.pixtoggle.connect(toggle)
 	pass # Replace with function body.
 
+
+func toggle(v: bool):
+	$ColorRect.visible = v
 
 #disabled temporarily

@@ -498,6 +498,11 @@ layout_mode = 2
 label = "TERMINAL_SIMPLE_PANEL_TITLE"
 key = "simplePanels"
 
+[node name="Pixel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1687074210 instance=ExtResource("5_hils5")]
+layout_mode = 2
+label = "TERMINAL_PIXEL_TITLE"
+key = "pixel"
+
 [node name="FontSize" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1753755982 instance=ExtResource("9_r80vr")]
 layout_mode = 2
 label = "TERMINAL_FONT_SIZE_TITLE"
@@ -506,12 +511,6 @@ sliderMinimum = 3.0
 sliderMaximum = 20.0
 sliderStep = 1.0
 valueType = "int"
-
-[node name="Pixel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1687074210 instance=ExtResource("5_hils5")]
-visible = false
-layout_mode = 2
-label = "TERMINAL_PIXEL_TITLE"
-key = "pixel"
 
 [node name="Vulkan" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1691357632 instance=ExtResource("5_hils5")]
 visible = false
@@ -1001,5 +1000,6 @@ icon = ExtResource("7_u87i0")
 icon_alignment = 1
 expand_icon = true
 
+[connection signal="update" from="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer/Pixel" to="MarginContainer/ViewportPanel/SettingsView" method="_pixToggle"]
 [connection signal="button_down" from="Resize" to="." method="_on_resize_button_down"]
 [connection signal="button_up" from="Resize" to="." method="_on_resize_button_up"]
