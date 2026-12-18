@@ -64,6 +64,15 @@ func _onItemEnter(body: Node2D) -> void:
 		dialogue.send()
 		awaitDB()
 		return
+
+	##reject eating if theyre too sad
+	"""
+	if self.get_parent().moodSys.mood:
+		dialogue.pool = dialogue.data.EatReject
+		dialogue.send()
+		awaitDB()
+		return
+	"""
 	AudioManager.play_sfx(AudioManager.eat)
 	hungry += props.replenishIfConsumable
 	self.get_parent().moodSys.mood += props.moodBoostIfConsumable

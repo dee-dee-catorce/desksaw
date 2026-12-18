@@ -82,19 +82,12 @@ func makePopUp(text: String, parent: CanvasLayer, position: Vector2) -> bool:
 	var result: bool = await instance.setup(text)
 	return result
 """
-#just ignore this. pretend like i didnt waste time adding this and it just doesnt work
-func _apply_renderer_and_restart(use_vulkan: bool) -> void:
-	var method := "forward_plus" if use_vulkan else "gl_compatibility"
-	ProjectSettings.set_setting("rendering/renderer/rendering_method", method)
-	ProjectSettings.save()
 
-	OS.set_restart_on_exit(true, OS.get_cmdline_args())
+func addChildToUI(child: Node) -> void:
+	var currentScene = get_tree().current_scene
+	currentScene.get_node("CanvasLayer2").add_child(child)
 
-	gbData.settings.renderingMode = use_vulkan
-	gbData.data["firstLaunch"] = false
-	gbData.savetodisk("user://SAVE.json", gbData.data)
-	gbData.savetodisk("user://CONFIG.json", gbData.settings)
-	get_tree().quit()
+
 #????????????????
 var userSkinPath = "user://skin/Body/"
 

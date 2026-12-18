@@ -114,67 +114,109 @@ func _on_item_button_press(item: ItemEntry) -> void:
 	"""
 
 	var image = Sprite2D.new()
-	var inputBlock = Control.new()
-
-	# Inputs
-	var shift = Input.is_action_pressed("shift")
-	
-
+	#var inputCatch = ColorRect.new()
 	var pos: Vector2
 	var rotate: float
-	var orginScale: float
-	var scale: float
+	var sizeMult: float = 1.0
+	var baseScale: Vector2 = Vector2.ONE
 
-	var current_scene = get_tree().current_scene
+	var shiftWasHeld = false
+	var anchorPos: Vector2
+	var startMult: float = 1.0
 
-	if current_scene == null:
-		instance.queue_free()
-		image.queue_free()
-		return
+	var currentScene = get_tree().current_scene
 
-	current_scene.add_child(image)
+	var detector = instance.get_node("Detector")
+
+
+	var discarded = false
+
+	#im sick of typing this out everytime
+	GlobalVariable.addChildToUI(image)
+	#currentScene.get_node("CanvasLayer2").add_child(inputCatch)
 
 	image.texture = item.icon
-	image.owner = current_scene
+	image.owner = currentScene
 
 	placemode = true
 
 	for i in instance.get_children():
 		if i is Sprite2D:
-			image.scale = i.scale
-			orginScale = i.scale.x
+			baseScale = i.scale
 			break
+
+	image.scale = baseScale
+	#inputCatch.size = Vector2(20, 20)
+
 	#green mode
 	image.modulate.r = 0
 	image.modulate.b = 0
 	image.modulate.a = 0.5
 
 	while placemode:
+		# Inputs
+		var shiftHeld = Input.is_action_pressed("shift")
 		var rotateInput = Input.get_axis("q", "e")
-		
+		var mousePos = currentScene.get_global_mouse_position()
+		_setHover(placemode)
+		image.rotation += rotateInput / 15 # this shit dont work
 
-		image.global_position = current_scene.get_global_mouse_position()
+		if Input.is_action_just_pressed("rightclick"):
+			placemode = false
+			discarded = true
 
-		pos = image.global_position
-		rotate = image.rotation
-		scale = image.scale.x
-		image.rotation += rotateInput / 10 # this shit dont work
-		
+		if shiftHeld:
+			#IN THEORY!!! 
+			#mousepos becomes old, offset becomes new
+			#use distanceTo to calc (calculate ) size offset
+			#rigidtorso.global_position.distance_to(targetPos)
+			if not shiftWasHeld:
+				anchorPos = mousePos
+				startMult = sizeMult
+			else:
+				var moved = currentScene.get_global_mouse_position().x - anchorPos.x
+				sizeMult = clamp(startMult + moved / 100.0, 0.1, 10.0)
+				image.scale = baseScale * sizeMult
+		else:
+			if Input.is_action_just_released("shift"):
+				Input.warp_mouse(anchorPos)
+			image.global_position = currentScene.get_global_mouse_position()
+		#	inputCatch.global_position = currentScene.get_global_mouse_position()
+
+		shiftWasHeld = shiftHeld
+
 		await get_tree().process_frame
-		print(rotateInput)
 
 		#nvm it was just linux LMAO
 		if Input.is_action_just_pressed("click"):
 			placemode = false
-			continue
+
+	pos = image.global_position
+	rotate = image.rotation
 
 	image.queue_free()
-
-	current_scene.add_child(instance)
-
+	_setHover(placemode)
+	
+	currentScene.add_child(instance)
+	#inputCatch.queue_free()
 	instance.global_position = pos
 	instance.rotation = rotate
-	instance.owner = current_scene
+	instance.scale = Vector2(sizeMult, sizeMult)
+	#if user uses "right flick"
+	if discarded:
+		instance.queue_free()
+	#omcrease size of collision detector based on scale
+	for i in detector.find_children("*", "CollisionShape2D", true, false):
+		#shape get big same like mult
+		i.scale = Vector2(sizeMult, sizeMult)
+		i.position = i.position * sizeMult
+
+	for i in detector.find_children("*", "CollisionPolygon2D", true, false):
+		i.scale = Vector2(sizeMult, sizeMult)
+		i.position = i.position * sizeMult
+
+
+	instance.owner = currentScene
 	instance.set_meta("itemName", item.name)
 
 ## Recalculate item list columns using our root width
@@ -190,3 +232,22 @@ func _on_wiki_button_press() -> void:
 
 func _on_wiki_close_button_press() -> void:
 	wikiButton.hide()
+	
+func _setHover(value: bool) -> void:
+	if value == placemode:
+		return
+
+	placemode = value
+
+	if gbData.devMode:
+		print("hovering", value)
+
+	if value:
+		GlobalVariable.clickZoneSum += 1
+	else:
+		GlobalVariable.clickZoneSum -= 1
+
+	if gbData.devMode:
+		print("clickZoneSum: ", GlobalVariable.clickZoneSum)
+
+	TransparentWindow.SetClickThrough(GlobalVariable.clickZoneSum <= 0)

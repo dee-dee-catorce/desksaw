@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://d22dn5lltdw18" path="res://assets/textures/ui/uiBlockNano.png" id="2_nn1qp"]
 [ext_resource type="FontFile" uid="uid://bh21v7uuhl7i4" path="res://assets/fonts/Retro.Gaming.Extended.ttf" id="3_mrn1o"]
-[ext_resource type="Texture2D" uid="uid://bwpjf6fuh1d5g" path="res://assets/textures/ui/uiBlockWindow.png" id="3_nn1qp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sq06t"]
 
@@ -60,8 +59,11 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nn1qp"]
-texture = ExtResource("3_nn1qp")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qm626"]
+load_path = "res://.godot/imported/uiBlockWindow.png-981d3f941d8efdcb932539d8dac8627d.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_udegp"]
+texture = SubResource("CompressedTexture2D_qm626")
 texture_margin_left = 8.0
 texture_margin_top = 8.0
 texture_margin_right = 8.0
@@ -90,4 +92,4 @@ LineEdit/icons/clear = SubResource("DPITexture_yiplu")
 LineEdit/styles/focus = SubResource("StyleBoxFlat_mgmpr")
 LineEdit/styles/normal = SubResource("StyleBoxTexture_72ypp")
 LineEdit/styles/read_only = SubResource("StyleBoxFlat_8yy6x")
-Panel/styles/panel = SubResource("StyleBoxTexture_nn1qp")
+Panel/styles/panel = SubResource("StyleBoxTexture_udegp")

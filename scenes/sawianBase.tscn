@@ -2038,7 +2038,7 @@ _data = {
 }
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kv3oh"]
-friction = 0.1
+friction = 0.2
 absorbent = true
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrsx0"]

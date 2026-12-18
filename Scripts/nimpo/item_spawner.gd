@@ -1,6 +1,12 @@
 #reused from other game Fishy
 #nvm ill just rewrite it
 
+
+#what???????
+
+#hey idk what this is but its not the real one
+
+
 extends Container
 #define item shit
 #var items = []

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b2hm6feqvoy76"]
+
+[ext_resource type="Theme" uid="uid://dknpyc8k8uut1" path="res://assets/themes/ui/CasWindowTheme.tres" id="1_f6vnw"]
+
+[node name="StatMenu" type="Panel" unique_id=1911991042]
+self_modulate = Color(1, 1, 1, 0.16470589)
+offset_left = -3.0
+offset_top = -118.0
+offset_right = 271.0
+offset_bottom = 4.0
+pivot_offset = Vector2(0.5, 0.5)
+theme = ExtResource("1_f6vnw")
+
+[node name="ItemList" type="VBoxContainer" parent="." unique_id=1894071501]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 262.0
+offset_bottom = 97.0
+alignment = 1
+
+[node name="stat" type="RichTextLabel" parent="ItemList" unique_id=600548670]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "PLACEMODE_SPAWN"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="stat2" type="RichTextLabel" parent="ItemList" unique_id=1257258523]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "PLACEMODE_EXIT"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="stat3" type="RichTextLabel" parent="ItemList" unique_id=826638648]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "PLACEMODE_ROTATE"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="stat4" type="RichTextLabel" parent="ItemList" unique_id=639327468]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "PLACEMODE_RESIZE"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

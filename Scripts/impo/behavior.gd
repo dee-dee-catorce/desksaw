@@ -280,12 +280,14 @@ func checker() -> void:
 			if hungerHandler.hungry < 30.0 and not $yapHandler.isInteracting():
 				if not isHungry:
 					dialogueSys.pool = dialogueSys.data.hungry
-					dialogueSys.send()
+					if gbData.settings.get("hungerEnabled", true):
+						dialogueSys.send()
 					isHungry = true
 				var r = randf_range(30.0 - hungerHandler.hungry, 40.0)
 				if r > 38.0:
 					dialogueSys.pool = dialogueSys.data.hungry
-					dialogueSys.send()
+					if gbData.settings.get("hungerEnabled", true):
+						dialogueSys.send()
 			else:
 				isHungry = false
 
