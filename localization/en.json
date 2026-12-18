@@ -81,6 +81,18 @@
 		"STATS_MOOD_TEXT": "Mood",
 		"STATS_HUNGER_TEXT": "Hunger",
 		"STATS_SLEEP_TEXT": "Tiredness",
-		"STATS_FRIENDLINESS_TEXT": "Friendliness"
+		"STATS_FRIENDLINESS_TEXT": "Friendliness",
+		
+		"PLACEMODE_SPAWN": "LMB to spawn object",
+		"PLACEMODE_EXIT": "RMB to exit build mode",
+		"PLACEMODE_ROTATE": "Q/E to rotate object",
+		"PLACEMODE_RESIZE": "Shift + Mouse to resize object"
 	}
 }
+
+
+
+
+
+
+

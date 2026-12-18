@@ -1030,10 +1030,10 @@ tracks/2/path = NodePath("RigidBodies/skeleton/Skeleton2D/hip/IKNodes/IKBLeg:pos
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667, 2, 2.0333333, 2.0666666, 2.1, 2.1333334, 2.1666667, 2.2, 2.2333333, 2.2666667, 2.3, 2.3333333, 2.3666666, 2.4, 2.4333334, 2.4666667, 2.5, 2.5333333, 2.5666666, 2.6, 2.6333334, 2.6666667, 2.7, 2.7333333, 2.7666667, 2.8, 2.8333333, 2.8666666, 2.9, 2.9333334, 2.9666667, 3, 3.0333333, 3.0666666, 3.1, 3.1333334, 3.1666667, 3.2, 3.2333333, 3.2666667, 3.3, 3.3333333, 3.3666666, 3.4, 3.4333334, 3.4666667, 3.5, 3.5333333, 3.5666666, 3.6, 3.6333334, 3.6666667, 3.7, 3.7333333, 3.7666667, 3.8, 3.8333333, 3.8666666, 3.9, 3.9333334, 3.9666667, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 2,
-"values": []
+"values": [Vector2(-177.97379, 88.216576), Vector2(-177.97685, 88.210625), Vector2(-177.98604, 88.19279), Vector2(-178.00134, 88.16305), Vector2(-178.02278, 88.121414), Vector2(-178.05034, 88.06789), Vector2(-178.08401, 88.002464), Vector2(-178.12381, 87.92515), Vector2(-178.16974, 87.83594), Vector2(-178.2218, 87.73483), Vector2(-178.27997, 87.62183), Vector2(-178.34427, 87.49693), Vector2(-178.41469, 87.360146), Vector2(-178.49124, 87.21146), Vector2(-178.5739, 87.05088), Vector2(-178.6627, 86.8784), Vector2(-178.75761, 86.69403), Vector2(-178.85866, 86.497765), Vector2(-178.96582, 86.289604), Vector2(-179.0791, 86.06955), Vector2(-179.19852, 85.8376), Vector2(-179.32405, 85.59376), Vector2(-179.45572, 85.33802), Vector2(-179.59349, 85.07038), Vector2(-179.7374, 84.790855), Vector2(-179.88744, 84.49943), Vector2(-180.0436, 84.196106), Vector2(-180.20587, 83.8809), Vector2(-180.37427, 83.55379), Vector2(-180.5488, 83.21478), Vector2(-180.72943, 82.863884), Vector2(-180.91008, 82.512985), Vector2(-181.08461, 82.17398), Vector2(-181.253, 81.84687), Vector2(-181.41528, 81.53166), Vector2(-181.57144, 81.22834), Vector2(-181.72148, 80.93691), Vector2(-181.86539, 80.65739), Vector2(-182.00316, 80.38975), Vector2(-182.13483, 80.13401), Vector2(-182.26036, 79.89017), Vector2(-182.37978, 79.65822), Vector2(-182.49306, 79.43816), Vector2(-182.60022, 79.23), Vector2(-182.70126, 79.03374), Vector2(-182.79617, 78.849365), Vector2(-182.88498, 78.67689), Vector2(-182.96764, 78.51631), Vector2(-183.04419, 78.36762), Vector2(-183.11461, 78.230835), Vector2(-183.17891, 78.105934), Vector2(-183.23709, 77.992935), Vector2(-183.28914, 77.89183), Vector2(-183.33507, 77.80261), Vector2(-183.37486, 77.725296), Vector2(-183.40854, 77.65988), Vector2(-183.4361, 77.60635), Vector2(-183.45753, 77.56472), Vector2(-183.47284, 77.53498), Vector2(-183.48203, 77.517136), Vector2(-183.48509, 77.51119), Vector2(-183.48203, 77.51714), Vector2(-183.47284, 77.53498), Vector2(-183.45753, 77.56472), Vector2(-183.4361, 77.60635), Vector2(-183.40854, 77.65988), Vector2(-183.37486, 77.7253), Vector2(-183.33507, 77.80262), Vector2(-183.28914, 77.89183), Vector2(-183.23708, 77.992935), Vector2(-183.17891, 78.105934), Vector2(-183.11461, 78.230835), Vector2(-183.04419, 78.36762), Vector2(-182.96764, 78.51631), Vector2(-182.88498, 78.67689), Vector2(-182.79617, 78.849365), Vector2(-182.70126, 79.03374), Vector2(-182.60022, 79.23), Vector2(-182.49306, 79.43816), Vector2(-182.37978, 79.65822), Vector2(-182.26036, 79.89017), Vector2(-182.13483, 80.13401), Vector2(-182.00316, 80.38975), Vector2(-181.86539, 80.65739), Vector2(-181.72148, 80.93691), Vector2(-181.57144, 81.22834), Vector2(-181.41528, 81.53166), Vector2(-181.253, 81.84687), Vector2(-181.08461, 82.17398), Vector2(-180.91008, 82.512985), Vector2(-180.72943, 82.863884), Vector2(-180.5488, 83.21478), Vector2(-180.37427, 83.55379), Vector2(-180.20587, 83.8809), Vector2(-180.0436, 84.196106), Vector2(-179.88744, 84.49943), Vector2(-179.7374, 84.790855), Vector2(-179.59349, 85.07038), Vector2(-179.45572, 85.33802), Vector2(-179.32405, 85.59376), Vector2(-179.19852, 85.8376), Vector2(-179.0791, 86.06955), Vector2(-178.96582, 86.289604), Vector2(-178.85866, 86.497765), Vector2(-178.75761, 86.69403), Vector2(-178.6627, 86.8784), Vector2(-178.5739, 87.05088), Vector2(-178.49124, 87.21146), Vector2(-178.41469, 87.360146), Vector2(-178.34427, 87.49693), Vector2(-178.27997, 87.62183), Vector2(-178.2218, 87.73483), Vector2(-178.16974, 87.83594), Vector2(-178.12381, 87.925156), Vector2(-178.08401, 88.00247), Vector2(-178.05034, 88.06789), Vector2(-178.02278, 88.121414), Vector2(-178.00134, 88.16305), Vector2(-177.98604, 88.19279), Vector2(-177.97685, 88.21063), Vector2(-177.97379, 88.216576)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1042,10 +1042,10 @@ tracks/3/path = NodePath("RigidBodies/skeleton/Skeleton2D/hip/IKNodes/IKFLeg:pos
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667, 2, 2.0333333, 2.0666666, 2.1, 2.1333334, 2.1666667, 2.2, 2.2333333, 2.2666667, 2.3, 2.3333333, 2.3666666, 2.4, 2.4333334, 2.4666667, 2.5, 2.5333333, 2.5666666, 2.6, 2.6333334, 2.6666667, 2.7, 2.7333333, 2.7666667, 2.8, 2.8333333, 2.8666666, 2.9, 2.9333334, 2.9666667, 3, 3.0333333, 3.0666666, 3.1, 3.1333334, 3.1666667, 3.2, 3.2333333, 3.2666667, 3.3, 3.3333333, 3.3666666, 3.4, 3.4333334, 3.4666667, 3.5, 3.5333333, 3.5666666, 3.6, 3.6333334, 3.6666667, 3.7, 3.7333333, 3.7666667, 3.8, 3.8333333, 3.8666666, 3.9, 3.9333334, 3.9666667, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 2,
-"values": []
+"values": [Vector2(-183.48509, 77.51119), Vector2(-183.48203, 77.51714), Vector2(-183.47284, 77.53498), Vector2(-183.45753, 77.56472), Vector2(-183.4361, 77.60635), Vector2(-183.40854, 77.65988), Vector2(-183.37486, 77.7253), Vector2(-183.33507, 77.80262), Vector2(-183.28914, 77.89183), Vector2(-183.23708, 77.992935), Vector2(-183.17891, 78.105934), Vector2(-183.11461, 78.230835), Vector2(-183.04419, 78.36762), Vector2(-182.96764, 78.51631), Vector2(-182.88498, 78.67689), Vector2(-182.79617, 78.849365), Vector2(-182.70126, 79.03374), Vector2(-182.60022, 79.23), Vector2(-182.49306, 79.43816), Vector2(-182.37978, 79.65822), Vector2(-182.26036, 79.89017), Vector2(-182.13483, 80.13401), Vector2(-182.00316, 80.38975), Vector2(-181.86539, 80.65739), Vector2(-181.72148, 80.93691), Vector2(-181.57144, 81.22834), Vector2(-181.41528, 81.53166), Vector2(-181.253, 81.84687), Vector2(-181.08461, 82.17398), Vector2(-180.91008, 82.512985), Vector2(-180.72943, 82.863884), Vector2(-180.5488, 83.21478), Vector2(-180.37427, 83.55379), Vector2(-180.20587, 83.8809), Vector2(-180.0436, 84.196106), Vector2(-179.88744, 84.49943), Vector2(-179.7374, 84.790855), Vector2(-179.59349, 85.07038), Vector2(-179.45572, 85.33802), Vector2(-179.32405, 85.59376), Vector2(-179.19852, 85.8376), Vector2(-179.0791, 86.06955), Vector2(-178.96582, 86.289604), Vector2(-178.85866, 86.497765), Vector2(-178.75761, 86.69403), Vector2(-178.6627, 86.8784), Vector2(-178.5739, 87.05088), Vector2(-178.49124, 87.21146), Vector2(-178.41469, 87.360146), Vector2(-178.34427, 87.49693), Vector2(-178.27997, 87.62183), Vector2(-178.2218, 87.73483), Vector2(-178.16974, 87.83594), Vector2(-178.12381, 87.925156), Vector2(-178.08401, 88.00247), Vector2(-178.05034, 88.06789), Vector2(-178.02278, 88.121414), Vector2(-178.00134, 88.16305), Vector2(-177.98604, 88.19279), Vector2(-177.97685, 88.21063), Vector2(-177.97379, 88.216576), Vector2(-177.97685, 88.210625), Vector2(-177.98604, 88.19279), Vector2(-178.00134, 88.16305), Vector2(-178.02278, 88.121414), Vector2(-178.05034, 88.06789), Vector2(-178.08401, 88.002464), Vector2(-178.12381, 87.92515), Vector2(-178.16974, 87.83594), Vector2(-178.2218, 87.73483), Vector2(-178.27997, 87.62183), Vector2(-178.34427, 87.49693), Vector2(-178.41469, 87.360146), Vector2(-178.49124, 87.21146), Vector2(-178.5739, 87.05088), Vector2(-178.6627, 86.8784), Vector2(-178.75761, 86.69403), Vector2(-178.85866, 86.497765), Vector2(-178.96582, 86.289604), Vector2(-179.0791, 86.06955), Vector2(-179.19852, 85.8376), Vector2(-179.32405, 85.59376), Vector2(-179.45572, 85.33802), Vector2(-179.59349, 85.07038), Vector2(-179.7374, 84.790855), Vector2(-179.88744, 84.49943), Vector2(-180.0436, 84.196106), Vector2(-180.20587, 83.8809), Vector2(-180.37427, 83.55379), Vector2(-180.5488, 83.21478), Vector2(-180.72943, 82.863884), Vector2(-180.91008, 82.512985), Vector2(-181.08461, 82.17398), Vector2(-181.253, 81.84687), Vector2(-181.41528, 81.53166), Vector2(-181.57144, 81.22834), Vector2(-181.72148, 80.93691), Vector2(-181.86539, 80.65739), Vector2(-182.00316, 80.38975), Vector2(-182.13483, 80.13401), Vector2(-182.26036, 79.89017), Vector2(-182.37978, 79.65822), Vector2(-182.49306, 79.43816), Vector2(-182.60022, 79.23), Vector2(-182.70126, 79.03374), Vector2(-182.79617, 78.849365), Vector2(-182.88498, 78.67689), Vector2(-182.96764, 78.51631), Vector2(-183.04419, 78.36762), Vector2(-183.11461, 78.230835), Vector2(-183.17891, 78.105934), Vector2(-183.23709, 77.992935), Vector2(-183.28914, 77.89183), Vector2(-183.33507, 77.80261), Vector2(-183.37486, 77.725296), Vector2(-183.40854, 77.65988), Vector2(-183.4361, 77.60635), Vector2(-183.45753, 77.56472), Vector2(-183.47284, 77.53498), Vector2(-183.48203, 77.517136), Vector2(-183.48509, 77.51119)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -1943,10 +1943,10 @@ tracks/2/path = NodePath("RigidBodies/skeleton/Skeleton2D/hip/IKNodes/IKBLeg:pos
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 2.0333333),
+"transitions": PackedFloat32Array(1, 1),
 "update": 2,
-"values": [Vector2(-110.28795, 65.32395)]
+"values": [Vector2(-110.28795, 65.32395), Vector2(-111.24523, 65.035286)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1955,10 +1955,10 @@ tracks/3/path = NodePath("RigidBodies/skeleton/Skeleton2D/hip/IKNodes/IKFLeg:pos
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 2.0333333),
+"transitions": PackedFloat32Array(1, 1),
 "update": 2,
-"values": [Vector2(-98.00147, 74.15625)]
+"values": [Vector2(-98.00147, 74.15625), Vector2(-97.37115, 74.44113)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -1967,10 +1967,10 @@ tracks/4/path = NodePath("RigidBodies/skeleton/Skeleton2D/hip/IKNodes/IKFArm:pos
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
 "update": 2,
-"values": [Vector2(-150.67902, 46.87734)]
+"values": [Vector2(-150.67902, 46.87734), Vector2(-148.7643, 47.45473)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -1979,10 +1979,10 @@ tracks/5/path = NodePath("RigidBodies/skeleton/Skeleton2D/hip/IKNodes/IKBArm:pos
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 1.1333334, 2.9333334),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 2,
-"values": [Vector2(-140.1482, 50.052975)]
+"values": [Vector2(-140.1482, 50.052975), Vector2(-139.19083, 50.34168), Vector2(-141.10551, 49.76429)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -2038,7 +2038,7 @@ _data = {
 }
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kv3oh"]
-friction = 0.1
+friction = 0.2
 absorbent = true
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrsx0"]
@@ -2122,9 +2122,9 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="BThigh" type="RigidBody2D" parent="RigidBodies" unique_id=2126889720]
-position = Vector2(5.0288353, -64.55745)
-rotation = -0.065437175
-scale = Vector2(0.99998796, 0.99998796)
+position = Vector2(13.585897, -23.637989)
+rotation = -1.8155181
+scale = Vector2(0.9999879, 0.9999879)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2140,15 +2140,14 @@ scale = Vector2(3.9999998, 3.9999998)
 texture = ExtResource("3_un334")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/BThigh" unique_id=1069267234]
-visible = false
 position = Vector2(0.0735693, -0.0769272)
 rotation = -0.1972222
 shape = SubResource("CapsuleShape2D_xrsx0")
 
 [node name="BFoot" type="RigidBody2D" parent="RigidBodies" unique_id=638804334]
-position = Vector2(-12.956743, -27.5094)
-rotation = 0.49141055
-scale = Vector2(0.99997985, 0.99997985)
+position = Vector2(54.96912, -15.233213)
+rotation = -1.3542112
+scale = Vector2(0.9999798, 0.9999798)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2164,12 +2163,14 @@ scale = Vector2(4, 4)
 texture = ExtResource("5_gcun1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/BFoot" unique_id=666641612]
-visible = false
 position = Vector2(-1.7730713, 2.8334885)
 rotation = -0.42937642
 shape = SubResource("CapsuleShape2D_5ljcd")
 
 [node name="BCrus" type="RigidBody2D" parent="RigidBodies" unique_id=823988093]
+position = Vector2(38.26395, -14.177393)
+rotation = -1.7950579
+scale = Vector2(0.9999798, 0.9999798)
 position = Vector2(-9.43951, -43.874195)
 rotation = 0.050563812
 scale = Vector2(0.99997985, 0.99997985)
@@ -2188,15 +2189,14 @@ scale = Vector2(4, 4)
 texture = ExtResource("4_3jhho")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/BCrus" unique_id=1383573481]
-visible = false
 position = Vector2(1.8885307, -1.6764259)
 rotation = 1.1065388
 shape = SubResource("CapsuleShape2D_s1ecb")
 
 [node name="BDownArm" type="RigidBody2D" parent="RigidBodies" unique_id=1599016473]
-position = Vector2(-3.9998875, -73.36224)
-rotation = -1.1757197e-05
-scale = Vector2(0.9999846, 0.9999846)
+position = Vector2(12.784323, -17.494257)
+rotation = -1.0939518
+scale = Vector2(0.99998456, 0.99998456)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2211,14 +2211,13 @@ scale = Vector2(4, 4)
 texture = ExtResource("7_2dgiw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/BDownArm" unique_id=1163460623]
-visible = false
 position = Vector2(0, -1.22)
 shape = SubResource("CapsuleShape2D_gnewh")
 
 [node name="BUpArmSprite" type="RigidBody2D" parent="RigidBodies" unique_id=1757802917]
-position = Vector2(1.5475373, -153.04053)
-rotation = -2.8838081
-scale = Vector2(0.9999876, 0.9999876)
+position = Vector2(7.1906366, -84.02001)
+rotation = -2.7409234
+scale = Vector2(0.99998766, 0.99998766)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2234,15 +2233,14 @@ scale = Vector2(4, 4)
 texture = ExtResource("6_gq855")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/BUpArmSprite" unique_id=560700254]
-visible = false
 position = Vector2(-4.548, -39.076)
 rotation = 2.88852
 shape = SubResource("CapsuleShape2D_y6net")
 
 [node name="BHand" type="RigidBody2D" parent="RigidBodies" unique_id=1774083656]
-position = Vector2(-3.9999678, -48.347237)
-rotation = -1.1757197e-05
-scale = Vector2(0.9999846, 0.9999846)
+position = Vector2(35.008675, -6.0125856)
+rotation = -1.0939518
+scale = Vector2(0.99998456, 0.99998456)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2261,9 +2259,9 @@ position = Vector2(-0.59991753, -14.560064)
 shape = SubResource("CapsuleShape2D_1mc2w")
 
 [node name="Tail" type="RigidBody2D" parent="RigidBodies" unique_id=643523233]
-position = Vector2(-4, -80)
-rotation = -1.1779506e-05
-scale = Vector2(0.9999946, 0.9999946)
+position = Vector2(0.0009405485, -12.00007)
+rotation = 0.44349882
+scale = Vector2(0.99999464, 0.99999464)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2277,14 +2275,13 @@ scale = Vector2(4, 4)
 texture = ExtResource("2_8de8m")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/Tail" unique_id=540383227]
-visible = false
 position = Vector2(-25.999996, 1.9998398)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_bitre")
 
 [node name="LowTorso" type="RigidBody2D" parent="RigidBodies" unique_id=1867504842]
-position = Vector2(-2.1457672e-05, -87.99996)
-rotation = -1.1779506e-05
+position = Vector2(3.800061, -20.097347)
+rotation = -0.024966113
 scale = Vector2(0.99999535, 0.99999535)
 collision_layer = 8
 mass = 0.5
@@ -2298,13 +2295,12 @@ scale = Vector2(4, 4)
 texture = ExtResource("9_rm4cm")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/LowTorso" unique_id=1271222220]
-visible = false
 position = Vector2(-2, 0)
 shape = SubResource("CapsuleShape2D_k8iha")
 
 [node name="UpTorso" type="RigidBody2D" parent="RigidBodies" unique_id=455497122]
-position = Vector2(-1.9999967, -120.00009)
-rotation = -1.1779506e-05
+position = Vector2(1.0022497, -52.037605)
+rotation = -0.024966115
 scale = Vector2(0.9999942, 0.9999942)
 collision_layer = 8
 mass = 0.5
@@ -2319,13 +2315,12 @@ scale = Vector2(4, 4)
 texture = ExtResource("10_7eycm")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/UpTorso" unique_id=218860512]
-visible = false
 shape = SubResource("CapsuleShape2D_7p3rp")
 
 [node name="FThigh" type="RigidBody2D" parent="RigidBodies" unique_id=69657827]
-position = Vector2(5.003849, -64.54282)
-rotation = -0.06381873
-scale = Vector2(0.9999899, 0.9999899)
+position = Vector2(17.851885, -13.156517)
+rotation = -1.1718537
+scale = Vector2(0.99999, 0.99999)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2340,15 +2335,14 @@ scale = Vector2(3.9999998, 3.9999998)
 texture = ExtResource("3_un334")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/FThigh" unique_id=318377303]
-visible = false
 position = Vector2(0.0735693, -0.0769272)
 rotation = -0.1972222
 shape = SubResource("CapsuleShape2D_xrsx0")
 
 [node name="FFoot" type="RigidBody2D" parent="RigidBodies" unique_id=2058845088]
-position = Vector2(-13.417589, -27.024662)
-rotation = 0.48822168
-scale = Vector2(0.99998146, 0.99998146)
+position = Vector2(66.75547, -13.407157)
+rotation = -1.9088694
+scale = Vector2(0.9999816, 0.9999816)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2363,15 +2357,14 @@ scale = Vector2(4, 4)
 texture = ExtResource("5_gcun1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/FFoot" unique_id=465480471]
-visible = false
 position = Vector2(-1.6177902, 2.3203125)
 rotation = -0.42937642
 shape = SubResource("CapsuleShape2D_5ljcd")
 
 [node name="FCrus" type="RigidBody2D" parent="RigidBodies" unique_id=251590417]
-position = Vector2(-9.457147, -43.84335)
-rotation = 0.047374964
-scale = Vector2(0.99998206, 0.99998206)
+position = Vector2(52.446423, -3.7218733)
+rotation = -2.3497162
+scale = Vector2(0.9999821, 0.9999821)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2386,14 +2379,13 @@ scale = Vector2(4, 4)
 texture = ExtResource("4_3jhho")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/FCrus" unique_id=1917023790]
-visible = false
 position = Vector2(1.8885307, -1.6764259)
 rotation = 1.1065388
 shape = SubResource("CapsuleShape2D_s1ecb")
 
 [node name="Head" type="RigidBody2D" parent="RigidBodies" unique_id=1596314125]
-position = Vector2(-0.83671236, -168.21841)
-rotation = 0.029473234
+position = Vector2(0.9620397, -100.26996)
+rotation = 0.004518891
 scale = Vector2(0.99999297, 0.99999297)
 collision_layer = 8
 mass = 0.5
@@ -2463,7 +2455,6 @@ script = ExtResource("14_s86i6")
 metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/Head/Dect" unique_id=933917443]
-visible = false
 shape = SubResource("CircleShape2D_0vd41")
 
 [node name="Mouth" type="Area2D" parent="RigidBodies/Head" unique_id=1908292286]
@@ -2473,18 +2464,16 @@ script = ExtResource("14_s86i6")
 metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/Head/Mouth" unique_id=85355450]
-visible = false
 position = Vector2(-3.7625103, 8.291229)
 shape = SubResource("RectangleShape2D_0vd41")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/Head" unique_id=756185136]
-visible = false
 position = Vector2(0.2357464, 7.9972687)
 shape = SubResource("CircleShape2D_73j8h")
 
 [node name="FDownArm" type="RigidBody2D" parent="RigidBodies" unique_id=757190963]
-position = Vector2(-3.9998908, -73.36221)
-rotation = -1.1518756e-05
+position = Vector2(2.1617079, -17.833218)
+rotation = -0.97266763
 scale = Vector2(0.9999863, 0.9999863)
 collision_layer = 8
 mass = 0.5
@@ -2499,14 +2488,13 @@ scale = Vector2(4, 4)
 texture = ExtResource("7_2dgiw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/FDownArm" unique_id=272051567]
-visible = false
 position = Vector2(0, -1.22)
 shape = SubResource("CapsuleShape2D_gnewh")
 
 [node name="FUpArmSprite" type="RigidBody2D" parent="RigidBodies" unique_id=552296471]
-position = Vector2(1.5205693, -153.04762)
-rotation = -2.8850896
-scale = Vector2(0.9999878, 0.9999878)
+position = Vector2(12.067146, -81.156296)
+rotation = -2.4802935
+scale = Vector2(0.99998784, 0.99998784)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2521,14 +2509,13 @@ scale = Vector2(4, 4)
 texture = ExtResource("6_gq855")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/FUpArmSprite" unique_id=1023746096]
-visible = false
 position = Vector2(-4.548, -39.076)
 rotation = 2.88852
 shape = SubResource("CapsuleShape2D_y6net")
 
 [node name="FFHand" type="RigidBody2D" parent="RigidBodies" unique_id=712634110]
-position = Vector2(-3.9999774, -48.347137)
-rotation = -1.1518756e-05
+position = Vector2(22.833729, -3.7469912)
+rotation = -0.97266763
 scale = Vector2(0.9999863, 0.9999863)
 collision_layer = 8
 mass = 0.5
@@ -2852,7 +2839,7 @@ editor_settings/show_bone_gizmo = false
 [node name="fLArm" type="Bone2D" parent="RigidBodies/skeleton/Skeleton2D/hip/back/fArm" unique_id=793370828]
 position = Vector2(-9.356022, -35.67182)
 rotation = -1.0471976
-scale = Vector2(0.9999985, 0.9999985)
+scale = Vector2(0.99999845, 0.99999845)
 rest = Transform2D(-0.96727926, 0.25371036, -0.25371036, -0.96727926, -9.356022, -35.67182)
 auto_calculate_length_and_angle = false
 length = 25.015423
@@ -2882,7 +2869,7 @@ remote_path = NodePath("../../../../../../FUpArmSprite")
 [node name="BArm" type="Bone2D" parent="RigidBodies/skeleton/Skeleton2D/hip/back" unique_id=1265010313]
 position = Vector2(0.0015547, -28.000145)
 rotation = -1.5707964
-scale = Vector2(0.99999344, 0.99999344)
+scale = Vector2(0.9999934, 0.9999934)
 rest = Transform2D(-0.25494918, 0.96695024, -0.96695024, -0.25494918, 0.0015547, -28.000145)
 auto_calculate_length_and_angle = false
 length = 28.0
@@ -2891,7 +2878,7 @@ editor_settings/show_bone_gizmo = false
 
 [node name="BLArm" type="Bone2D" parent="RigidBodies/skeleton/Skeleton2D/hip/back/BArm" unique_id=1968798911]
 position = Vector2(-9.401729, -35.659813)
-scale = Vector2(0.99999696, 0.99999696)
+scale = Vector2(0.9999969, 0.9999969)
 rest = Transform2D(-0.9669538, 0.2549501, -0.2549501, -0.9669538, -9.401729, -35.659813)
 auto_calculate_length_and_angle = false
 length = 25.015398
@@ -2957,13 +2944,13 @@ remote_path = NodePath("../../../../../FThigh")
 [node name="LegB" type="Bone2D" parent="RigidBodies/skeleton/Skeleton2D/hip" unique_id=1000897416]
 position = Vector2(0.0009422, -4.58e-05)
 rotation = -0.06543546
-scale = Vector2(0.9999926, 0.9999926)
+scale = Vector2(0.9999925, 0.9999925)
 rest = Transform2D(0.94279903, -0.3333569, 0.3333569, 0.94279903, 0.0009422, -4.58e-05)
 editor_settings/show_bone_gizmo = false
 
 [node name="LegCrus" type="Bone2D" parent="RigidBodies/skeleton/Skeleton2D/hip/LegB" unique_id=87380162]
 position = Vector2(13.001166, 30.062096)
-scale = Vector2(0.99999195, 0.99999195)
+scale = Vector2(0.9999919, 0.9999919)
 rest = Transform2D(0.94017684, 0.34067953, -0.34067953, 0.94017684, 13.001166, 30.062096)
 editor_settings/show_bone_gizmo = false
 
@@ -3120,8 +3107,6 @@ heightDetect = NodePath("../../RigidBodies/skeleton/Skeleton2D/HeightDetect")
 defheadnose = NodePath("../../RigidBodies/skeleton/Skeleton2D/defaultheadpos")
 ragdollspeed = 900.0
 pinNode = NodePath("../../RigidBodies/PinJoints")
-livePhysicsStrength = 1.6
-getupDuration = 0.7999999999999999
 
 [node name="faceHandler" type="Node" parent="behavior" unique_id=1808963628 node_paths=PackedStringArray("eyeNode", "headNode", "loadedspritesData", "dialogue", "backtoggle")]
 script = ExtResource("20_l2ler")

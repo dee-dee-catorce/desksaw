@@ -280,12 +280,14 @@ func checker() -> void:
 			if hungerHandler.hungry < 30.0 and not $yapHandler.isInteracting():
 				if not isHungry:
 					dialogueSys.pool = dialogueSys.data.hungry
-					dialogueSys.send()
+					if gbData.settings.get("hungerEnabled", true):
+						dialogueSys.send()
 					isHungry = true
 				var r = randf_range(30.0 - hungerHandler.hungry, 40.0)
 				if r > 38.0:
 					dialogueSys.pool = dialogueSys.data.hungry
-					dialogueSys.send()
+					if gbData.settings.get("hungerEnabled", true):
+						dialogueSys.send()
 			else:
 				isHungry = false
 
@@ -458,8 +460,9 @@ func passivetalk() -> void:
 						#oops
 						dialogueSys.pool = dialogueSys.data.LowPassive
 
-						if moodSys.mood < -30.0:
+						if moodSys.mood < -50.0:
 							dialogueSys.pool = dialogueSys.data.VeryLowPassive
+
 
 				dialogueSys.speedMod = 1.0
 
@@ -471,7 +474,7 @@ func passivetalk() -> void:
 func wandering() -> void:
 	while get_tree():
 		if wander:
-			var restChance = randi_range(1, 5)
+			var restChance = randi_range(1, 7)
 			await get_tree().create_timer(1).timeout
 			if restChance == 1: moveSys.initswithc(moveSys.states.resting)
 

@@ -63,7 +63,7 @@ func spawnExpie(petId: String = ""):
 	var wrapper = Node2D.new()
 
 	#fuck you
-	wrapper.scale = Vector2(1, 1)
+	wrapper.scale = Vector2(.8, .8)
 	
 	#Update scale based on saved info or spawn setting
 	if gbData.data["saw"][petId].has("spawnSize"):
@@ -77,7 +77,8 @@ func spawnExpie(petId: String = ""):
 	wrapper.owner = get_tree().current_scene
 
 	wrapper.add_child(instance)
-	get_tree().current_scene.add_child(statInstance)
+	#tf wrong with me
+	get_tree().current_scene.get_node("CanvasLayer2").add_child(statInstance)
 	instance.owner = get_tree().current_scene
 
 	statInstance.owner = get_tree().current_scene

@@ -9,17 +9,21 @@ extends Panel
 
 
 var placemode: bool = false
-var legacyPlacing: bool = false ###### #OJjon3nw4gneojgno fiXXX
+var legacyPlacing: bool = false ## #### #OJjon3nw4gneojgno fiXXX
 
 class ItemEntry:
 	var name: String
 	var icon: Texture
 	var scene_path: String
+
+class spawn:
+	var size: float
+	var rotationa: float
 var itemList: Array[ItemEntry] = []
 
 var _itemsPath = "res://scenes/objects/"
 
-func  _ready() -> void:
+func _ready() -> void:
 	root.resized.connect(_recalculate_columns)
 	if wikiButton:
 		wikiButton.pressed.connect(_on_wiki_button_press)
@@ -30,9 +34,6 @@ func  _ready() -> void:
 
 
 func _process(delta: float) -> void:
-
-	
-
 	pass
 func _refresh() -> void:
 	_generate_item_list()
@@ -88,8 +89,11 @@ func _on_item_button_press(item: ItemEntry) -> void:
 	if placemode:
 		return
 
-	var scene = load(item.scene_path) 
+	var scene = load(item.scene_path)
+	var instructionsScene = load("res://scenes/ui/placeInstructions.tscn")
+
 	var instance = scene.instantiate()
+	var instruct = instructionsScene.instantiate()
 
 ##i havent touched this SHIT in MONTHS but i still got an idea lets do this.
 	
@@ -117,64 +121,107 @@ func _on_item_button_press(item: ItemEntry) -> void:
 	"""
 
 	var image = Sprite2D.new()
-	var inputBlock = Control.new()
-
-	# Inputs
-	var shift = Input.is_action_pressed("shift")
-	
-
+	#var inputCatch = ColorRect.new()
 	var pos: Vector2
 	var rotate: float
-	var orginScale: float
-	var scale: float
+	var sizeMult: float = 1.0
+	var baseScale: Vector2 = Vector2.ONE
 
-	var current_scene = get_tree().current_scene
+	var shiftWasHeld = false
+	var anchorPos: Vector2
+	var startMult: float = 1.0
 
-	if current_scene == null:
-		instance.queue_free()
-		image.queue_free()
-		return
+	var currentScene = get_tree().current_scene
 
-	current_scene.add_child(image)
+	var detector = instance.get_node("Detector")
+
+
+	var discarded = false
+
+	#im sick of typing this out everytime
+
+	GlobalVariable.addChildToUI(image)
+	GlobalVariable.addChildToUI(instruct)
+	#currentScene.get_node("CanvasLayer2").add_child(inputCatch)
 
 	image.texture = item.icon
-	image.owner = current_scene
+	image.owner = currentScene
 
 	placemode = true
 
 	for i in instance.get_children():
 		if i is Sprite2D:
-			image.scale = i.scale
-			orginScale = i.scale.x
+			baseScale = i.scale
 			break
+
+	image.scale = baseScale
+	#inputCatch.size = Vector2(20, 20)
+
 	#green mode
 	image.modulate.r = 0
 	image.modulate.b = 0
 	image.modulate.a = 0.5
 
 	while placemode:
-		var rotateInput = Input.get_axis("testl","testr")
-		GlobalVariable.clickZoneSum = 1
+		# Inputs
+		var shiftHeld = Input.is_action_pressed("shift")
+		var rotateInput = Input.get_axis("q", "e")
+		var mousePos = currentScene.get_global_mouse_position()
+		_setHover(placemode)
+		image.rotation += rotateInput / 15 # this shit dont work
 
-		image.global_position = current_scene.get_global_mouse_position()
-
-		pos = image.global_position
-		rotate = image.rotation
-		scale = image.scale.x
-		
-		await get_tree().process_frame
-		print(rotateInput)
-		image.rotation += rotateInput #this shit dont work
-		if Input.is_action_just_pressed("click"):
+		if Input.is_action_just_pressed("rightclick"):
 			placemode = false
-			continue
+			discarded = true
+		#i figured it was safer to just do this instead of having to whiles at inside of eachother
+		if shiftHeld:
+			if not shiftWasHeld:
+				anchorPos = mousePos
+				startMult = sizeMult
+			else:
+				var moved = currentScene.get_global_mouse_position().x - anchorPos.x
+				sizeMult = clamp(startMult + moved / 100.0, 0.1, 10.0)
+				image.scale = baseScale * sizeMult
+		else:
+			if Input.is_action_just_released("shift"):
+				Input.warp_mouse(anchorPos)
+			image.global_position = mousePos
+		#	inputCatch.global_position = currentScene.get_global_mouse_position()
+
+		shiftWasHeld = shiftHeld
+		instruct.global_position = mousePos
+		await get_tree().process_frame
+
+		#nvm it was just linux LMAO
+		if Input.is_action_just_pressed("click"):
+			spawnCopy(scene, item, image.global_position, image.rotation, sizeMult)
 
 	image.queue_free()
+	instruct.get_node("WindowController")._on_close_pressed()
+	_setHover(placemode)
+	#GlobalVariable.clickZoneSum = 0
+	#inputCatch.queue_free()
 
-	current_scene.add_child(instance)
+func spawnCopy(scene: PackedScene, item: ItemEntry, pos: Vector2, rot: float, sizeMult: float) -> void:
+	var currentScene = get_tree().current_scene
+	var instance = scene.instantiate()
+	var detector = instance.get_node("Detector")
 
+	currentScene.add_child(instance)
 	instance.global_position = pos
-	instance.owner = current_scene
+	instance.rotation = rot
+	instance.scale = Vector2(sizeMult, sizeMult)
+
+	#omcrease size of collision detector based on scale
+	for i in detector.find_children("*", "CollisionShape2D", true, false):
+		i.scale = Vector2(sizeMult, sizeMult)
+		i.position = i.position * sizeMult
+
+	for i in detector.find_children("*", "CollisionPolygon2D", true, false):
+		i.scale = Vector2(sizeMult, sizeMult)
+		i.position = i.position * sizeMult
+
+	instance.owner = currentScene
 	instance.set_meta("itemName", item.name)
 
 ## Recalculate item list columns using our root width
@@ -190,3 +237,22 @@ func _on_wiki_button_press() -> void:
 
 func _on_wiki_close_button_press() -> void:
 	wikiButton.hide()
+	
+func _setHover(value: bool) -> void:
+	if value == placemode:
+		return
+
+	placemode = value
+
+	if gbData.devMode:
+		print("hovering", value)
+
+	if value:
+		GlobalVariable.clickZoneSum += 1
+	else:
+		GlobalVariable.clickZoneSum -= 1
+
+	if gbData.devMode:
+		print("clickZoneSum: ", GlobalVariable.clickZoneSum)
+
+	TransparentWindow.SetClickThrough(GlobalVariable.clickZoneSum <= 0)

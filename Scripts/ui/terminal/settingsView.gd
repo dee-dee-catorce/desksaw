@@ -36,3 +36,8 @@ func _tab_btn_pressed(idx: int):
 	for panel in TabPanels:
 		panel.visible = idx == i
 		i += 1
+
+
+func _pixToggle(upd: bool) -> void:
+	GlobalVariable.pixtoggle.emit(upd)
+	pass # Replace with function body.

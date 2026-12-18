@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dmv0wdlhu85c4"]
+
+[ext_resource type="Script" uid="uid://bv2bc4lt5v7hu" path="res://addons/godot-rapier2d/custom_nodes/rapier_pin_joint_2d.gd" id="1_5wqoe"]
+[ext_resource type="Shader" uid="uid://b1x03c3wn85hg" path="res://assets/shaders/outline.gdshader" id="2_iaeeg"]
+[ext_resource type="Texture2D" uid="uid://sv2nnos8dguk" path="res://assets/objectSpr/Sawblade.png" id="3_eqp7h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wwl8o"]
+shader = ExtResource("2_iaeeg")
+shader_parameter/thickness = 0.0
+shader_parameter/ring_count = 4
+shader_parameter/ring_offset = 0.0
+shader_parameter/outline_color = Color(0, 0, 0.22745098, 1)
+shader_parameter/border_clipping_fix = true
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/square_border = true
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/max_or_add = false
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf010"]
+radius = 16.0
+height = 96.0
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=43641562]
+scale = Vector2(0.5, 0.5)
+metadata/object = false
+
+[node name="RapierPinJoint2D" type="PinJoint2D" parent="." unique_id=398866671]
+node_a = NodePath("..")
+node_b = NodePath("../saw")
+motor_enabled = true
+motor_target_velocity = 69.81317
+script = ExtResource("1_5wqoe")
+metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
+
+[node name="saw" type="RigidBody2D" parent="." unique_id=2014575462]
+
+[node name="Sprite" type="Sprite2D" parent="saw" unique_id=1745595154]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_wwl8o")
+position = Vector2(0, 7.6293945e-06)
+scale = Vector2(1.9723308, 1.9723308)
+texture = ExtResource("3_eqp7h")
+
+[node name="Collision" type="CollisionShape2D" parent="saw" unique_id=1216554532]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CapsuleShape2D_yf010")

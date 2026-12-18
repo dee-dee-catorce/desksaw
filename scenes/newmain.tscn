@@ -24,7 +24,7 @@ func _ready() -> void:
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1ywsh"]
 shader = ExtResource("4_6uavn")
-shader_parameter/pixelation = 0.002000000095
+shader_parameter/pixelation = 0.0030000001425
 shader_parameter/opacity = 1.0
 
 [node name="newmain" type="Node2D" unique_id=827416073 node_paths=PackedStringArray("console")]
