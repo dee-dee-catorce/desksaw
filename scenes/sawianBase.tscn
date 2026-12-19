@@ -2122,9 +2122,9 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="BThigh" type="RigidBody2D" parent="RigidBodies" unique_id=2126889720]
-position = Vector2(13.585897, -23.637989)
-rotation = -1.8155181
-scale = Vector2(0.9999879, 0.9999879)
+position = Vector2(5.0288324, -64.55745)
+rotation = -0.065437056
+scale = Vector2(0.99998784, 0.99998784)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2145,8 +2145,8 @@ rotation = -0.1972222
 shape = SubResource("CapsuleShape2D_xrsx0")
 
 [node name="BFoot" type="RigidBody2D" parent="RigidBodies" unique_id=638804334]
-position = Vector2(54.96912, -15.233213)
-rotation = -1.3542112
+position = Vector2(-12.956736, -27.509396)
+rotation = 0.49141008
 scale = Vector2(0.9999798, 0.9999798)
 collision_layer = 8
 mass = 0.5
@@ -2168,12 +2168,9 @@ rotation = -0.42937642
 shape = SubResource("CapsuleShape2D_5ljcd")
 
 [node name="BCrus" type="RigidBody2D" parent="RigidBodies" unique_id=823988093]
-position = Vector2(38.26395, -14.177393)
-rotation = -1.7950579
+position = Vector2(-9.439512, -43.87419)
+rotation = 0.05056332
 scale = Vector2(0.9999798, 0.9999798)
-position = Vector2(-9.43951, -43.874195)
-rotation = 0.050563812
-scale = Vector2(0.99997985, 0.99997985)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2194,9 +2191,9 @@ rotation = 1.1065388
 shape = SubResource("CapsuleShape2D_s1ecb")
 
 [node name="BDownArm" type="RigidBody2D" parent="RigidBodies" unique_id=1599016473]
-position = Vector2(12.784323, -17.494257)
-rotation = -1.0939518
-scale = Vector2(0.99998456, 0.99998456)
+position = Vector2(-3.9998875, -73.36226)
+rotation = -1.1757198e-05
+scale = Vector2(0.9999845, 0.9999845)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2215,9 +2212,9 @@ position = Vector2(0, -1.22)
 shape = SubResource("CapsuleShape2D_gnewh")
 
 [node name="BUpArmSprite" type="RigidBody2D" parent="RigidBodies" unique_id=1757802917]
-position = Vector2(7.1906366, -84.02001)
-rotation = -2.7409234
-scale = Vector2(0.99998766, 0.99998766)
+position = Vector2(1.5475368, -153.04053)
+rotation = -2.8838081
+scale = Vector2(0.99998754, 0.99998754)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2238,9 +2235,9 @@ rotation = 2.88852
 shape = SubResource("CapsuleShape2D_y6net")
 
 [node name="BHand" type="RigidBody2D" parent="RigidBodies" unique_id=1774083656]
-position = Vector2(35.008675, -6.0125856)
-rotation = -1.0939518
-scale = Vector2(0.99998456, 0.99998456)
+position = Vector2(-3.9999678, -48.347248)
+rotation = -1.1757198e-05
+scale = Vector2(0.9999845, 0.9999845)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2259,9 +2256,9 @@ position = Vector2(-0.59991753, -14.560064)
 shape = SubResource("CapsuleShape2D_1mc2w")
 
 [node name="Tail" type="RigidBody2D" parent="RigidBodies" unique_id=643523233]
-position = Vector2(0.0009405485, -12.00007)
-rotation = 0.44349882
-scale = Vector2(0.99999464, 0.99999464)
+position = Vector2(-4, -80)
+rotation = -1.1779506e-05
+scale = Vector2(0.9999946, 0.9999946)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2280,8 +2277,8 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_bitre")
 
 [node name="LowTorso" type="RigidBody2D" parent="RigidBodies" unique_id=1867504842]
-position = Vector2(3.800061, -20.097347)
-rotation = -0.024966113
+position = Vector2(-2.1457672e-05, -87.99996)
+rotation = -1.1779506e-05
 scale = Vector2(0.99999535, 0.99999535)
 collision_layer = 8
 mass = 0.5
@@ -2299,8 +2296,8 @@ position = Vector2(-2, 0)
 shape = SubResource("CapsuleShape2D_k8iha")
 
 [node name="UpTorso" type="RigidBody2D" parent="RigidBodies" unique_id=455497122]
-position = Vector2(1.0022497, -52.037605)
-rotation = -0.024966115
+position = Vector2(-1.9999967, -120.00009)
+rotation = -1.1779506e-05
 scale = Vector2(0.9999942, 0.9999942)
 collision_layer = 8
 mass = 0.5
@@ -2318,9 +2315,9 @@ texture = ExtResource("10_7eycm")
 shape = SubResource("CapsuleShape2D_7p3rp")
 
 [node name="FThigh" type="RigidBody2D" parent="RigidBodies" unique_id=69657827]
-position = Vector2(17.851885, -13.156517)
-rotation = -1.1718537
-scale = Vector2(0.99999, 0.99999)
+position = Vector2(5.003849, -64.54282)
+rotation = -0.06381873
+scale = Vector2(0.9999899, 0.9999899)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2340,9 +2337,9 @@ rotation = -0.1972222
 shape = SubResource("CapsuleShape2D_xrsx0")
 
 [node name="FFoot" type="RigidBody2D" parent="RigidBodies" unique_id=2058845088]
-position = Vector2(66.75547, -13.407157)
-rotation = -1.9088694
-scale = Vector2(0.9999816, 0.9999816)
+position = Vector2(-13.417589, -27.024662)
+rotation = 0.48822168
+scale = Vector2(0.99998146, 0.99998146)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2362,9 +2359,9 @@ rotation = -0.42937642
 shape = SubResource("CapsuleShape2D_5ljcd")
 
 [node name="FCrus" type="RigidBody2D" parent="RigidBodies" unique_id=251590417]
-position = Vector2(52.446423, -3.7218733)
-rotation = -2.3497162
-scale = Vector2(0.9999821, 0.9999821)
+position = Vector2(-9.457147, -43.84335)
+rotation = 0.047374964
+scale = Vector2(0.99998206, 0.99998206)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2384,8 +2381,8 @@ rotation = 1.1065388
 shape = SubResource("CapsuleShape2D_s1ecb")
 
 [node name="Head" type="RigidBody2D" parent="RigidBodies" unique_id=1596314125]
-position = Vector2(0.9620397, -100.26996)
-rotation = 0.004518891
+position = Vector2(-0.83671236, -168.21841)
+rotation = 0.029473234
 scale = Vector2(0.99999297, 0.99999297)
 collision_layer = 8
 mass = 0.5
@@ -2472,9 +2469,9 @@ position = Vector2(0.2357464, 7.9972687)
 shape = SubResource("CircleShape2D_73j8h")
 
 [node name="FDownArm" type="RigidBody2D" parent="RigidBodies" unique_id=757190963]
-position = Vector2(2.1617079, -17.833218)
-rotation = -0.97266763
-scale = Vector2(0.9999863, 0.9999863)
+position = Vector2(-3.9998903, -73.36222)
+rotation = -1.1533658e-05
+scale = Vector2(0.9999862, 0.9999862)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2492,9 +2489,9 @@ position = Vector2(0, -1.22)
 shape = SubResource("CapsuleShape2D_gnewh")
 
 [node name="FUpArmSprite" type="RigidBody2D" parent="RigidBodies" unique_id=552296471]
-position = Vector2(12.067146, -81.156296)
-rotation = -2.4802935
-scale = Vector2(0.99998784, 0.99998784)
+position = Vector2(1.5205693, -153.04762)
+rotation = -2.8850896
+scale = Vector2(0.9999878, 0.9999878)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2514,9 +2511,9 @@ rotation = 2.88852
 shape = SubResource("CapsuleShape2D_y6net")
 
 [node name="FFHand" type="RigidBody2D" parent="RigidBodies" unique_id=712634110]
-position = Vector2(22.833729, -3.7469912)
-rotation = -0.97266763
-scale = Vector2(0.9999863, 0.9999863)
+position = Vector2(-3.9999766, -48.347145)
+rotation = -1.1533658e-05
+scale = Vector2(0.9999862, 0.9999862)
 collision_layer = 8
 mass = 0.5
 gravity_scale = 0.8
@@ -2950,7 +2947,7 @@ editor_settings/show_bone_gizmo = false
 
 [node name="LegCrus" type="Bone2D" parent="RigidBodies/skeleton/Skeleton2D/hip/LegB" unique_id=87380162]
 position = Vector2(13.001166, 30.062096)
-scale = Vector2(0.9999919, 0.9999919)
+scale = Vector2(0.99999195, 0.99999195)
 rest = Transform2D(0.94017684, 0.34067953, -0.34067953, 0.94017684, 13.001166, 30.062096)
 editor_settings/show_bone_gizmo = false
 

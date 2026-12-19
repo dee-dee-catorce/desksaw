@@ -50,7 +50,7 @@ func _ready():
 		var method := RenderingServer.get_current_rendering_method()
 		var use_vulkan: bool = await GlobalVariable.makePopUp(
 			tr("FIRST_LAUNCH_MESSAGE"),
-			$CanvasLayer2,
+			$UIElements,
 			Vector2(screenWidth / 2, screenHeight / 2)
 		)
 		print(use_vulkan)
@@ -125,6 +125,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_released() or event.is_echo():
 		return
 	if event.is_action(&"TemporarilyHide"):
-		visible=not visible
+		visible = not visible
 		if console.visible:
-			console.visible=false
+			console.visible = false

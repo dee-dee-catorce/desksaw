@@ -126,7 +126,7 @@ func _on_item_button_press(item: ItemEntry) -> void:
 	var rotate: float
 	var sizeMult: float = 1.0
 	var baseScale: Vector2 = Vector2.ONE
-
+	
 	var shiftWasHeld = false
 	var anchorPos: Vector2
 	var startMult: float = 1.0
@@ -142,7 +142,7 @@ func _on_item_button_press(item: ItemEntry) -> void:
 
 	GlobalVariable.addChildToUI(image)
 	GlobalVariable.addChildToUI(instruct)
-	#currentScene.get_node("CanvasLayer2").add_child(inputCatch)
+	#currentScene.get_node("UIElements").add_child(inputCatch)
 
 	image.texture = item.icon
 	image.owner = currentScene
@@ -153,6 +153,8 @@ func _on_item_button_press(item: ItemEntry) -> void:
 		if i is Sprite2D:
 			baseScale = i.scale
 			break
+
+	GlobalVariable.getUIElement("ConsoleWindowPanel").visible = false
 
 	image.scale = baseScale
 	#inputCatch.size = Vector2(20, 20)
@@ -199,6 +201,9 @@ func _on_item_button_press(item: ItemEntry) -> void:
 	image.queue_free()
 	instruct.get_node("WindowController")._on_close_pressed()
 	_setHover(placemode)
+
+	if GlobalVariable.getUIElement("ConsoleWindowPanel").visible == false:
+		GlobalVariable.getUIElement("ConsoleWindowPanel").visible = true
 	#GlobalVariable.clickZoneSum = 0
 	#inputCatch.queue_free()
 

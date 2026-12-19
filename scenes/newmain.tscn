@@ -29,7 +29,7 @@ shader_parameter/opacity = 1.0
 
 [node name="newmain" type="Node2D" unique_id=827416073 node_paths=PackedStringArray("console")]
 script = ExtResource("1_kw42e")
-console = NodePath("CanvasLayer2/ConsoleWindowPanel")
+console = NodePath("UIElements/ConsoleWindowPanel")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1727446454]
 collision_layer = 9
@@ -70,15 +70,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1718764187]
+[node name="UIElements" type="CanvasLayer" parent="." unique_id=1718764187]
 
-[node name="ConsoleWindowPanel" parent="CanvasLayer2" unique_id=2084845338 instance=ExtResource("4_8gj0p")]
+[node name="ConsoleWindowPanel" parent="UIElements" unique_id=2084845338 instance=ExtResource("4_8gj0p")]
 offset_left = 394.0
 offset_top = 29.0
 offset_right = 974.0
 offset_bottom = 349.0
 
-[node name="PersistenceWarningPopup" parent="CanvasLayer2" unique_id=178805227 instance=ExtResource("5_8gj0p")]
+[node name="PersistenceWarningPopup" parent="UIElements" unique_id=178805227 instance=ExtResource("5_8gj0p")]
 visible = false
 
 [node name="PopUpWindowPanel" parent="." unique_id=1645020319 instance=ExtResource("6_rpihv")]

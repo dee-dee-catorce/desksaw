@@ -86,7 +86,10 @@ func makePopUp(text: String, parent: CanvasLayer, position: Vector2) -> bool:
 
 func addChildToUI(child: Node) -> void:
 	var currentScene = get_tree().current_scene
-	currentScene.get_node("CanvasLayer2").add_child(child)
+	currentScene.get_node("UIElements").add_child(child)
+func getUIElement(nodename: String) -> Node:
+	var currentScene = get_tree().current_scene
+	return currentScene.get_node("UIElements").get_node_or_null(nodename)
 
 func getAllOfType(type: String):
 	return find_children("*", type, true, false)

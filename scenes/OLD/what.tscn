@@ -21,9 +21,9 @@ autoplay = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=479479176]
 layer = 2
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1191630764]
+[node name="UIElements" type="CanvasLayer" parent="." unique_id=1191630764]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=386597174]
+[node name="ColorRect" type="ColorRect" parent="UIElements" unique_id=386597174]
 material = SubResource("ShaderMaterial_mfhw6")
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,7 +33,7 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/ColorRect" unique_id=1432104018]
+[node name="TextureRect" type="TextureRect" parent="UIElements/ColorRect" unique_id=1432104018]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

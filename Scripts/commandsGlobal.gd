@@ -78,7 +78,7 @@ func spawnExpie(petId: String = ""):
 
 	wrapper.add_child(instance)
 	#tf wrong with me
-	get_tree().current_scene.get_node("CanvasLayer2").add_child(statInstance)
+	get_tree().current_scene.get_node("UIElements").add_child(statInstance)
 	instance.owner = get_tree().current_scene
 
 	statInstance.owner = get_tree().current_scene
@@ -102,7 +102,6 @@ func _additem(item: String = "containercrate"):
 
 
 func clearObj(category: String = "object"):
-
 	#DO NOT EDIT THIS DO NOT EDIT THIS DO NOT EDIT THIS DO NOT EDIT THIS
 	#  \/\/\/\//\/
 	const exclude = [
@@ -110,7 +109,7 @@ func clearObj(category: String = "object"):
 		"SideR",
 		"SideL",
 		"CanvasLayer",
-		"CanvasLayer2"
+		"UIElements"
 	]
 	
 
