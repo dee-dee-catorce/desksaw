@@ -14,7 +14,7 @@ border_width_bottom = 2
 border_color = Color(0.37254903, 0.37254903, 0.37254903, 1)
 
 [node name="StatMenu" type="Panel" unique_id=1919583016 node_paths=PackedStringArray("yesButton", "noButton", "closeButton", "resizeButton")]
-self_modulate = Color(1, 1, 1, 0.16470589)
+self_modulate = Color(1, 1, 1, 0)
 offset_left = -3.0
 offset_top = -118.0
 offset_right = 271.0
@@ -76,11 +76,8 @@ scroll_active = false
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="WindowController" type="Node" parent="." unique_id=269944437 node_paths=PackedStringArray("TitleBar", "CloseButton", "ResizeButton")]
+[node name="WindowController" type="Node" parent="." unique_id=269944437]
 script = ExtResource("3_lnu4q")
-TitleBar = NodePath("")
-CloseButton = NodePath("")
-ResizeButton = NodePath("")
 minimumWindowSize = Vector2(250, 180)
 enableMaximumWindowSize = true
 maximumWindowSize = Vector2(750, 540)

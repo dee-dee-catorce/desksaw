@@ -125,9 +125,14 @@
 			"T-That feels nice.",
 			"T-thanks!",
 			"This is nice..",
-			"...I like it.",
-			"...that's nice.",
-			"...uh, thank you?..."
+			"OOohhhh.....",
+			"Mmmm...",
+			"More please!",
+			"Thank you!...",
+			"This feels great...",
+			"Oohhh woaw.....",
+			"Are you allowed to be doing this?...",
+			"Woah..."
 		],
 		"start": [
 			"... Hello?",
@@ -231,6 +236,7 @@
 			"...Ok",
 			"...Mmm",
 			"...Wow",
+			"Go fuck yourself!",
 			"Did you know that?",
 			"Didn't know that"
 		],
