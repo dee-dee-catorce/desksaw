@@ -94,6 +94,13 @@ func getUIElement(nodename: String) -> Node:
 func getAllOfType(type: String):
 	return find_children("*", type, true, false)
 
+func isThisAnExpie(object:Node) -> bool:
+	if object.get_tree().get_parent().get_meta("expie"):
+		return true
+	else:
+		return false
+	pass
+
 #????????????????
 var userSkinPath = "user://skin/Body/"
 

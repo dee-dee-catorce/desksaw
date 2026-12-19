@@ -2104,6 +2104,7 @@ height = 144.0
 metadata/_edit_vertical_guides_ = [-248.0]
 metadata/_edit_horizontal_guides_ = [-89.0, -119.0]
 metadata/Category = "entity"
+metadata/expie = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=250617225]
 libraries/ = SubResource("AnimationLibrary_rri6f")

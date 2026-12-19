@@ -210,7 +210,7 @@ func _on_item_button_press(item: ItemEntry) -> void:
 func spawnCopy(scene: PackedScene, item: ItemEntry, pos: Vector2, rot: float, sizeMult: float) -> void:
 	var currentScene = get_tree().current_scene
 	var instance = scene.instantiate()
-	var detector = instance.get_node("Detector")
+	var detector = instance.find_child("Detector")
 
 	currentScene.add_child(instance)
 	instance.global_position = pos

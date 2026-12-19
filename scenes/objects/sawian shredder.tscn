@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cbm2skouhq87k" path="res://Scripts/impo/dragObj.gd" id="3_7hocq"]
 [ext_resource type="Script" uid="uid://byi06muelj7dr" path="res://Scripts/nimpo/properties.gd" id="4_0void"]
 [ext_resource type="FontFile" uid="uid://bh21v7uuhl7i4" path="res://assets/fonts/Retro.Gaming.Extended.ttf" id="5_sc86d"]
-[ext_resource type="PackedScene" uid="uid://dmv0wdlhu85c4" path="res://scenes/objects/static_body_2d.tscn" id="7_0void"]
+[ext_resource type="PackedScene" uid="uid://dmv0wdlhu85c4" path="res://scenes/static_body_2d.tscn" id="7_0void"]
 [ext_resource type="Shader" uid="uid://de2e1cyd8inbm" path="res://assets/shaders/pixelp.gdshader" id="7_jskcf"]
 [ext_resource type="Texture2D" uid="uid://baups1vmb5573" path="res://assets/wallblood.png" id="9_ker6t"]
 

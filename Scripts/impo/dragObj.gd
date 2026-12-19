@@ -15,8 +15,10 @@ var _hovering := false
 var _currLine := 0.0
 var _dragging := false
 var _dragger: StaticBody2D
-var _joint: DampedSpringJoint2D
+var _joint
 
+var lastVelo: Vector2
+var lastMouse: Vector2
 var _use_x11_input_regions := false
 var _input_region_id: int = 0
 var _drag_capture_region_id: int = 0
@@ -46,30 +48,34 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not _foundDect or not _dect:
 		return
-
+	
 	if _use_x11_input_regions:
 		_update_x11_input_regions()
 
 		if _dragging:
 			var mouse_pos := _dect.get_global_mouse_position()
+			
 			if _dragger:
 				_dragger.global_position = mouse_pos
 
 			if not Input.is_action_pressed("click"):
 				_stopDrag()
 
-		_update_outline()
+		
 		return
 
 	var mousePos := _dect.get_global_mouse_position()
 
 	if _dragging and not Input.is_action_pressed("click"):
 		_stopDrag()
-
+		
 		if not _isMouseOver(mousePos):
 			_setHover(false)
 
 	if _dragging and _dragger:
+		#lastVelo = get_parent().get_linear_velocity()
+		lastVelo = (mousePos - lastMouse) / _delta
+		lastMouse = mousePos
 		_dragger.global_position = mousePos
 
 	if not _dragging:
@@ -81,14 +87,6 @@ func _process(_delta: float) -> void:
 
 	if _hovering and not _dragging and Input.is_action_just_pressed("click"):
 		_startDrag(mousePos)
-
-	_update_outline()
-
-
-func _update_outline() -> void:
-	var targetLine := float(outlineWidth) if (_hovering or _dragging) else 0.0
-	_currLine = lerp(_currLine, targetLine, 0.5)
-	#sprite.material.set_shader_parameter("thickness", _currLine)
 
 
 func _update_x11_input_regions() -> void:
@@ -200,7 +198,18 @@ func _isMouseOver(mousePos: Vector2) -> bool:
 func _startDrag(mousePos: Vector2) -> void:
 	_dragging = true
 	_dragger = StaticBody2D.new()
-	_joint = DampedSpringJoint2D.new()
+
+	if gbData.settings.get("legacyObjectDragging", true):
+		_joint = DampedSpringJoint2D.new()
+		_joint.stiffness = 1000
+		_joint.damping = 50
+		_joint.length = -10
+	else:
+		var poop: PinJoint2D
+		_joint = PinJoint2D.new()
+		#_joint.softness = 5
+
+
 	_joint.node_a = ""
 	_joint.node_b = ""
 	_dragger.add_child(_joint)
@@ -215,9 +224,7 @@ func _startDrag(mousePos: Vector2) -> void:
 	_dragger.global_position = mousePos
 	_joint.node_a = _dragger.get_path()
 	_joint.node_b = get_parent().get_path()
-	_joint.stiffness = 1000
-	_joint.damping = 50
-	_joint.length = -10
+
 
 	if gbData.devMode:
 		print("drag started")
@@ -239,6 +246,8 @@ func _stopDrag() -> void:
 	if gbData.devMode:
 		print("drag stopped")
 
+	if !gbData.settings.get("legacyObjectDragging", true):
+		get_parent().linear_velocity = lastVelo / 2
 
 func _onEnter() -> void:
 	print("entered")

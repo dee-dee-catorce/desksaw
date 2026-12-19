@@ -16,6 +16,7 @@ extends Panel
 class SkinEntry:
 	var name: String
 	var path: String
+	var hasDialogue: bool
 
 var _root_path = "user://skin"
 var skinsDirectoryArray: Array = []
@@ -101,6 +102,14 @@ func scan_for_skins() -> void:
 		var _skin = SkinEntry.new()
 		_skin.name = directory_name
 		_skin.path = _root_path.path_join(directory_name).path_join("/")
+
+		# determine if they  alrady have a custom dialogue file
+		var dialoguepath = _skin.path.path_join("CUSTOM-DIALOGUE.json")
+
+
+		_skin.hasDialogue = FileAccess.file_exists(dialoguepath)
+
+		print(dialoguepath)
 		skinsDirectoryArray.append(_skin)
 
 	print("scanned for skins. found %s" % [len(skinsDirectoryArray)])
@@ -154,7 +163,7 @@ func _on_cd_button_press() -> void:
 
 
 func newDialogue(skin_dir: String) -> void:
-	var defaultTrans = "res://Scripts/singletons/CustomDialogueTemplate.json"
+	var defaultTrans = "res://Scripts/singletons/DefaultDialogue.json"
 	var dialoguepath = skin_dir.path_join("CUSTOM-DIALOGUE.json")
 
 

@@ -488,6 +488,12 @@ label = "TERMINAL_UPDATE_NOTIF_TITLE"
 key = "updNotif"
 defaultValue = true
 
+[node name="LegacyDrag" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1583365551 instance=ExtResource("5_hils5")]
+layout_mode = 2
+label = "legacyObjectDragging"
+key = "legacyObjectDragging"
+defaultValue = true
+
 [node name="NoPersPopup" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=783160364 instance=ExtResource("5_hils5")]
 layout_mode = 2
 label = "TERMINAL_NO_PERS_POPUP_TITLE"
