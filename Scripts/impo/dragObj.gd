@@ -207,7 +207,7 @@ func _startDrag(mousePos: Vector2) -> void:
 	else:
 		var poop: PinJoint2D
 		_joint = PinJoint2D.new()
-		#_joint.softness = 5
+		_joint.softness = 10
 
 
 	_joint.node_a = ""
