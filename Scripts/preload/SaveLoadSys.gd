@@ -22,7 +22,7 @@ var template = "res://Scripts/singletons/SaveTemplate.json"
 var availableLanguages = []
 
 # DO NOT FORGET TO DISABLE THIS WHENBUILDING 
-var devMode = false
+var devMode = true
 #turns out you can literally make a custom project setting that does something like this
 #but im too  in too deep to go back now
 

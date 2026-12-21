@@ -155,7 +155,6 @@ func _on_item_button_press(item: ItemEntry) -> void:
 			break
 
 	GlobalVariable.getUIElement("ConsoleWindowPanel").visible = false
-
 	image.scale = baseScale
 	#inputCatch.size = Vector2(20, 20)
 
@@ -165,6 +164,7 @@ func _on_item_button_press(item: ItemEntry) -> void:
 	image.modulate.a = 0.5
 
 	while placemode:
+		TransparentWindow.setBypass(true)
 		# Inputs
 		var shiftHeld = Input.is_action_pressed("shift")
 		var rotateInput = Input.get_axis("q", "e")
@@ -173,6 +173,7 @@ func _on_item_button_press(item: ItemEntry) -> void:
 		image.rotation += rotateInput / 15 # this shit dont work
 
 		if Input.is_action_just_pressed("rightclick"):
+			TransparentWindow.setBypass(false)
 			placemode = false
 			discarded = true
 		#i figured it was safer to just do this instead of having to whiles at inside of eachother
@@ -197,13 +198,15 @@ func _on_item_button_press(item: ItemEntry) -> void:
 		#nvm it was just linux LMAO
 		if Input.is_action_just_pressed("click"):
 			spawnCopy(scene, item, image.global_position, image.rotation, sizeMult)
-
+	TransparentWindow.setBypass(false)
 	image.queue_free()
 	instruct.get_node("WindowController")._on_close_pressed()
 	_setHover(placemode)
 
 	if GlobalVariable.getUIElement("ConsoleWindowPanel").visible == false:
 		GlobalVariable.getUIElement("ConsoleWindowPanel").visible = true
+
+	
 	#GlobalVariable.clickZoneSum = 0
 	#inputCatch.queue_free()
 

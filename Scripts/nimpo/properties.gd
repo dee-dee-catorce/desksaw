@@ -3,6 +3,10 @@ class_name properties
 #turned this into a table cus i was manually exporting every variable
 
 @export
+
+
+
+#could i not store this as a json????? am i stupid???
 var propertyTable = {
     "object": true, # this should probably remain stored as a meta
     "interest": 1,
