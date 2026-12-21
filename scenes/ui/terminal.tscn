@@ -427,6 +427,7 @@ label = "TERMINAL_LANGUAGE_TITLE"
 values = Array[String]([])
 
 [node name="OpenRepo" type="Button" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1827927619]
+visible = false
 layout_mode = 2
 size_flags_vertical = 8
 offset_transform_enabled = true
@@ -490,7 +491,7 @@ defaultValue = true
 
 [node name="LegacyDrag" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1583365551 instance=ExtResource("5_hils5")]
 layout_mode = 2
-label = "legacyObjectDragging"
+label = "TERMINAL_LEGACY_DRAG"
 key = "legacyObjectDragging"
 defaultValue = true
 
@@ -500,6 +501,7 @@ label = "TERMINAL_NO_PERS_POPUP_TITLE"
 key = "noPersPopup"
 
 [node name="SimplePanel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=664569550 instance=ExtResource("5_hils5")]
+visible = false
 layout_mode = 2
 label = "TERMINAL_SIMPLE_PANEL_TITLE"
 key = "simplePanels"

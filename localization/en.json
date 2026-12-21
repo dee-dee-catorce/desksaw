@@ -55,6 +55,7 @@
 		"TERMINAL_SKIN_DB_TEXT": "Skins Database",
 		"TERMINAL_SKIN_NAME_TEXT": "Skin Name",
 		"TERMINAL_SPAWN_BTN_TEXT": "Spawn",
+		"TERMINAL_LEGACY_DRAG": "Legacy object dragging (pre v0.4)",
 		"TERMINAL_ITEMS_DISCALIMER_TEXT": "[color=ED2B42]MOST IF NOT ALL ASSETS ARE RIPPED FROM\n[color=2BEDD6]https://casualtiesunknown.miraheze.org/wiki/[/color]",
 		"TERMINAL_ITEM_WIDGET_TEXT": "sample item",
 		"TERMINAL_ITEM_WIDGET_2_TEXT": "another one for the road",
@@ -82,17 +83,9 @@
 		"STATS_HUNGER_TEXT": "Hunger",
 		"STATS_SLEEP_TEXT": "Tiredness",
 		"STATS_FRIENDLINESS_TEXT": "Friendliness",
-		
 		"PLACEMODE_SPAWN": "LMB to spawn object",
 		"PLACEMODE_EXIT": "RMB to exit build mode",
 		"PLACEMODE_ROTATE": "Q/E to rotate object",
 		"PLACEMODE_RESIZE": "Shift + Mouse to resize object"
 	}
 }
-
-
-
-
-
-
-
