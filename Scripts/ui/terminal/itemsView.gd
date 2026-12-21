@@ -199,6 +199,7 @@ func _on_item_button_press(item: ItemEntry) -> void:
 		if Input.is_action_just_pressed("click"):
 			spawnCopy(scene, item, image.global_position, image.rotation, sizeMult)
 	TransparentWindow.setBypass(false)
+	TransparentWindow.SetClickThrough(true)
 	image.queue_free()
 	instruct.get_node("WindowController")._on_close_pressed()
 	_setHover(placemode)
