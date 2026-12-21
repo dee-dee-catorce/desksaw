@@ -5,6 +5,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.IO.Compression;
 using System.Linq.Expressions;
 using System.Runtime.InteropServices;
 
@@ -28,6 +29,7 @@ public partial class TransparentWindow : Node // Autoloaded
 
 	private const int GwlExStyle = -20;
 	public bool isClicking = false;
+
 	// The flags we want to set
 
 	private const uint SWP_NOSIZE = 0x0001;
@@ -72,6 +74,10 @@ public partial class TransparentWindow : Node // Autoloaded
 	private IntPtr _hWnd;
 	//  private bool isGb;
 
+
+
+	private bool isBypassed;
+	private bool wantsClickthrough;
 	private bool _isWindows;
 	private bool _isX11;
 	private bool _xShapeAvailable;
@@ -148,7 +154,12 @@ public partial class TransparentWindow : Node // Autoloaded
 	}
 
 
-
+	public void setBypass(bool bypass)
+	{
+		isBypassed = bypass;
+		_inputRectsDirty = true;
+		SetClickThrough(wantsClickthrough);
+	}
 	private void ForceTopmost()
 	{
 		try
@@ -203,6 +214,10 @@ public partial class TransparentWindow : Node // Autoloaded
 
 	public bool IsMouseInInputRegion()
 	{
+		if (isBypassed == true)
+		{
+			return true;
+		}
 		if (!UsesInputRegions())
 		{
 			return !_lastClickthroughState;
@@ -370,7 +385,17 @@ public partial class TransparentWindow : Node // Autoloaded
 				Height = (ushort)height
 			});
 		}
-
+		//catch all input if bypass is true
+		if (isBypassed == true)
+		{
+			rectangles.Clear();
+			XRectangle wholeWindow = new XRectangle();
+			wholeWindow.X = 0;
+			wholeWindow.Y = 0;
+			wholeWindow.Width = (ushort)Math.Min(windowWidth, ushort.MaxValue);
+			wholeWindow.Height = (ushort)Math.Min(windowHeight, ushort.MaxValue);
+			rectangles.Add(wholeWindow);
+		}
 		XRectangle[] nativeRectangles = rectangles.ToArray();
 		XShapeCombineRectangles(
 			_xDisplay,
@@ -390,8 +415,12 @@ public partial class TransparentWindow : Node // Autoloaded
 	// This function sets the property of being clickable or not.
 	public void SetClickThrough(bool clickthrough)
 	{
+		wantsClickthrough = clickthrough;
+		if (isBypassed)
+		{
+			clickthrough = false;
+		}
 		_lastClickthroughState = clickthrough;
-
 		// on windows, update window flags
 		if (_isWindows)
 		{
