@@ -108,8 +108,8 @@ var currstate = states.idle
 
 
 func _ready() -> void:
-	storePindata() 
-	limbsStore() #i hate myself
+	storePindata()
+	limbsStore() # i hate myself
 	animplay.play_eased("idleagain")
 	call_deferred("_attachLiveBody")
 	pass
@@ -218,7 +218,7 @@ func initswithc(state: states):
 			switch_hitbox(1)
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
-
+			get_parent().bored = false
 			self.get_parent().bored = false
 			animplay.play_eased("idleagain")
 		#	print("idle")
@@ -290,17 +290,13 @@ func randomRest() -> void:
 		anima = anima + str(randi_range(1, sitAnims))
 		switch_hitbox(2)
 	elif anima == "laydown":
-		var base = anima
-		anima = base + str(randi_range(1, sitAnims))
+		anima = "sit" + str(randi_range(1, sitAnims))
 		switch_hitbox(2)
 
 
-		#initially sit down then play the lay down animation
-		anima = base + str(randi_range(1, sitAnims))
-		switch_hitbox(2)
 		animplay.play_eased(anima)
 		await get_tree().create_timer(5).timeout
-		anima = base + str(randi_range(1, layDownAnims))
+		anima = "laydown" + str(randi_range(1, layDownAnims))
 		switch_hitbox(3)
 
 	animplay.play_eased(anima)
@@ -659,12 +655,11 @@ func metaFlip(b: Node2D, src: Transform2D) -> void:
 			flipNode(c)
 
 
-
 func limbsToVisual():
 	if not limbsFlipped:
 		return false
 	for b in limbs:
-		if not isInstanceValidMid(b): #more sever stuff that will serve ZEROOOOOOOO purpose until i implement hurting the guys
+		if not isInstanceValidMid(b): # more sever stuff that will serve ZEROOOOOOOO purpose until i implement hurting the guys
 			continue
 		metaFlip(b, b.global_transform)
 	limbsFlipped = false
@@ -683,8 +678,6 @@ func isInstanceValidMid(thing: Variant) -> bool:
 	return true
 
 func _setJointsMirrored(isMirror: bool) -> void:
-
-
 	for e in jointsArr:
 		var j = e.joint
 		if not isInstanceValidMid(j) or not isInstanceValidMid(e.a):
