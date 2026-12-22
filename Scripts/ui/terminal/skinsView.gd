@@ -128,7 +128,10 @@ func regenerate_buttons() -> void:
 		skinsButtonList.add_child(btn)
 		btn.owner = skinsButtonList
 		btn.text = skin.name
+
 		if skin.hasDialogue:
+			btn.self_modulate.r = 0.8
+			btn.self_modulate.b = 0.8
 			#dumbass
 			#btn.text = tr("TERMINAL_EDIT_DIALOGUE")
 			pass
@@ -233,8 +236,6 @@ func on_add_skin_press() -> void:
 			break
 
 	if foundBody == false or foundHead == false:
-
-
 		#someEvilAssFunctionThatTellsThePlayerThatTheyNeedToRethinkTheirLife()
 		readZip.close()
 		return

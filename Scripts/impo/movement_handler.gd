@@ -218,7 +218,7 @@ func initswithc(state: states):
 			switch_hitbox(1)
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
-			get_parent().bored = false
+			
 			self.get_parent().bored = false
 			animplay.play_eased("idleagain")
 		#	print("idle")

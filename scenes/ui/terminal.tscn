@@ -514,9 +514,10 @@ key = "pixel"
 [node name="PixelSize" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=642764636 instance=ExtResource("9_r80vr")]
 layout_mode = 2
 label = "TERMINAL_PIXEL_SIZE_TITLE"
-key = "expieDialogueSize"
-sliderMinimum = 3.0
-sliderMaximum = 20.0
+key = "pixelSize"
+defaultValue = 3.0
+sliderMinimum = 1.0
+sliderMaximum = 15.0
 sliderStep = 1.0
 valueType = "int"
 
@@ -740,7 +741,8 @@ text = "↻"
 [node name="SkinDB" type="Button" parent="MarginContainer/ViewportPanel/SkinsView/MarginContainer/HBoxContainer/SelectorPanel/VBoxContainer/OptionsMarginContainer/VBoxContainer" unique_id=1962474016]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_colors/font_color = Color(0.12941177, 0.6862745, 0.8666667, 1)
+theme_override_colors/font_color = Color(0.25490198, 0.87058824, 0.8862745, 1)
+theme_override_colors/font_focus_color = Color(0.25490198, 0.87058824, 0.8862745, 1)
 text = "TERMINAL_SKIN_DB_TEXT"
 autowrap_mode = 3
 
@@ -855,7 +857,7 @@ text = "↻"
 [node name="SkinDB" type="Button" parent="MarginContainer/ViewportPanel/SkinsView/MarginContainer/HBoxContainer/DisplayPanel/VBoxContainer/larpcontainter/OptionsMarginContainer/VBoxContainer" unique_id=1712408638]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_colors/font_color = Color(0.12941177, 0.6862745, 0.8666667, 1)
+theme_override_colors/font_color = Color(0.25490198, 0.87058824, 0.8862745, 1)
 text = "TERMINAL_SKIN_DB_TEXT"
 autowrap_mode = 3
 
@@ -883,7 +885,7 @@ autowrap_mode = 3
 
 [node name="CustomDialogue" type="Button" parent="MarginContainer/ViewportPanel/SkinsView/MarginContainer/HBoxContainer/DisplayPanel/VBoxContainer/SkinsMarginContainer/VBoxContainer" unique_id=306402377]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0.9809409, 0.90305907, 1)
+theme_override_colors/font_color = Color(0.25490198, 0.87058824, 0.8862745, 1)
 text = "TERMINAL_CUSTOM_DIALOGUE_BTN_TEXT"
 autowrap_mode = 3
 
