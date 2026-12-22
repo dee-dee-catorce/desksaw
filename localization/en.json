@@ -16,7 +16,9 @@
 		"TERMINAL_HUNGRY_TITLE": "Enable hunger",
 		"TERMINAL_YAPPING_TITLE": "[wave][color=red]Early[/color][/wave] Enable conversations between characters.",
 		"TERMINAL_SLEEPY_TITLE": "Enable sleep cycles",
-		"TERMINAL_CUSTOM_DIALOGUE_BTN_TEXT": "Create custom dialoguefor character",
+		"TERMINAL_CUSTOM_DIALOGUE_BTN_TEXT": "Create custom dialogue for character",
+
+		"TERMINAL_ADD_SKIN": "Add custom skin (.zip)",
 		"TERMINAL_EDIT_CUSTOM_DIALOGUE_BTN_TEXT": "Edit custom dialogue for character",
 		"TERMINAL_SILENCE_TITLE": "Disable ALL speech",
 		"TERMINAL_SILENCE_SOFT_TITLE": "Disable passive speech",
@@ -39,6 +41,7 @@
 		"TERMINAL_NO_PERS_POPUP_TITLE": "Disable 'too many expies!?' popup",
 		"TERMINAL_FONT_SIZE_TITLE": "Dialogue font size",
 		"TERMINAL_PIXEL_TITLE": "Enable pixel rendering",
+		"TERMINAL_PIXEL_SIZE_TITLE": "Pixel Rendering Size",
 		"TERMINAL_VULKAN_TITLE": "Use Vulkan [rainbow](Doesn't work! If you are seeing this stop poking around!)[/rainbow]",
 		"TERMINAL_OPEN_FOLDER_TEXT": "Open save data folder",
 		"TERMINAL_QUIT_TEXT": "Close Application",
@@ -59,6 +62,10 @@
 		"TERMINAL_ITEMS_DISCALIMER_TEXT": "[color=ED2B42]MOST IF NOT ALL ASSETS ARE RIPPED FROM\n[color=2BEDD6]https://casualtiesunknown.miraheze.org/wiki/[/color]",
 		"TERMINAL_ITEM_WIDGET_TEXT": "sample item",
 		"TERMINAL_ITEM_WIDGET_2_TEXT": "another one for the road",
+
+
+
+
 		"PERSISTENCE_WARNING_TITLE_TEXT": "WARNING! TOO MANY EXPIES!?",
 		"PERSISTENCE_WARNING_MESSAGE": "HOLD IT RIGHT THERE!\n\nYou have 20 (or more) Expies registered in your persistence data. Keeping these many emotionally complex creatures loaded at once could cause considerable performance issues.\n\nAre you sure you want to maintain these many?\n\n(You can disable this message in settings)",
 		"PERSISTENCE_WARNING_YES_TEXT": "YES. BRING THEM IN!",

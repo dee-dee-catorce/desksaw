@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://0kq78j6rijnm" path="res://Scripts/impo/main.gd" id="1_kw42e"]
 [ext_resource type="Script" uid="uid://dv3fk2oja8ogf" path="res://Scripts/nimpo/pixeltoggle.gd" id="3_wpfx3"]
-[ext_resource type="Shader" uid="uid://de2e1cyd8inbm" path="res://assets/shaders/pixelp.gdshader" id="4_6uavn"]
 [ext_resource type="PackedScene" uid="uid://kjcmv8a5d6d8" path="res://scenes/ui/terminal.tscn" id="4_8gj0p"]
 [ext_resource type="PackedScene" uid="uid://bn4qfaris1qqr" path="res://scenes/ui/persistencePopup.tscn" id="5_8gj0p"]
 [ext_resource type="PackedScene" uid="uid://esfnmsbjdrkw" path="res://scenes/ui/textWindowMain.tscn" id="6_rpihv"]
@@ -22,10 +21,45 @@ func _ready() -> void:
 	pass
 "
 
+[sub_resource type="Shader" id="Shader_8gj0p"]
+code = "shader_type canvas_item;
+render_mode blend_disabled;
+
+uniform int pixelSize : hint_range(1, 128) = 8;
+uniform sampler2D screenTexture : hint_screen_texture, filter_nearest;
+
+
+void fragment() {
+
+    vec2 viewportSize = 1.0 / SCREEN_PIXEL_SIZE;
+
+
+    float blockSize = float(max(pixelSize, 1));
+
+    // which pixel we is on right now
+    float positionX = SCREEN_UV.x * viewportSize.x;
+    float positionY = SCREEN_UV.y * viewportSize.y;
+
+    float blockX = floor(positionX / blockSize);
+    float blockY = floor(positionY / blockSize);
+
+    float middleOffset = floor(blockSize / 2.0) + 0.5;
+    float sampleX = blockX * blockSize + middleOffset;
+    float sampleY = blockY * blockSize + middleOffset;
+
+    vec2 samplePosition = vec2(sampleX, sampleY);
+    samplePosition = clamp(samplePosition, vec2(0.5), viewportSize - vec2(0.5));
+    vec2 sampleUv = samplePosition / viewportSize;
+
+    vec4 pixelated = textureLod(screenTexture, sampleUv, 0.0);
+    vec4 original = textureLod(screenTexture, SCREEN_UV, 0.0);
+
+    COLOR = mix(original, pixelated, 1);
+}"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1ywsh"]
-shader = ExtResource("4_6uavn")
-shader_parameter/pixelation = 0.0030000001425
-shader_parameter/opacity = 1.0
+shader = SubResource("Shader_8gj0p")
+shader_parameter/pixelSize = 3
 
 [node name="newmain" type="Node2D" unique_id=827416073 node_paths=PackedStringArray("console")]
 script = ExtResource("1_kw42e")
@@ -63,6 +97,8 @@ material = SubResource("ShaderMaterial_1ywsh")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 8.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

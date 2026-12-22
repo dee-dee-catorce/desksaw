@@ -511,6 +511,15 @@ layout_mode = 2
 label = "TERMINAL_PIXEL_TITLE"
 key = "pixel"
 
+[node name="PixelSize" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=642764636 instance=ExtResource("9_r80vr")]
+layout_mode = 2
+label = "TERMINAL_PIXEL_SIZE_TITLE"
+key = "expieDialogueSize"
+sliderMinimum = 3.0
+sliderMaximum = 20.0
+sliderStep = 1.0
+valueType = "int"
+
 [node name="FontSize" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1753755982 instance=ExtResource("9_r80vr")]
 layout_mode = 2
 label = "TERMINAL_FONT_SIZE_TITLE"
@@ -617,7 +626,7 @@ layout_mode = 2
 label = "TERMINAL_USE_VULKAN_LABEL"
 key = "useVulkan"
 
-[node name="SkinsView" type="Panel" parent="MarginContainer/ViewportPanel" unique_id=1098396453 node_paths=PackedStringArray("defaultSkinButton", "spawnButton", "addDialogue", "openFolderButton", "refreshButton", "openDBButton", "expieDisplayWidget", "skinsButtonList", "skinNameLabel")]
+[node name="SkinsView" type="Panel" parent="MarginContainer/ViewportPanel" unique_id=1098396453 node_paths=PackedStringArray("defaultSkinButton", "spawnButton", "addDialogue", "openFolderButton", "refreshButton", "openDBButton", "addSkin", "expieDisplayWidget", "skinsButtonList", "skinNameLabel")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -634,6 +643,7 @@ addDialogue = NodePath("MarginContainer/HBoxContainer/DisplayPanel/VBoxContainer
 openFolderButton = NodePath("MarginContainer/HBoxContainer/SelectorPanel/VBoxContainer/OptionsMarginContainer/VBoxContainer/HBoxContainer/SkinFolder")
 refreshButton = NodePath("MarginContainer/HBoxContainer/DisplayPanel/VBoxContainer/larpcontainter/OptionsMarginContainer/VBoxContainer/HBoxContainer/Refresh")
 openDBButton = NodePath("MarginContainer/HBoxContainer/SelectorPanel/VBoxContainer/OptionsMarginContainer/VBoxContainer/SkinDB")
+addSkin = NodePath("MarginContainer/HBoxContainer/SelectorPanel/VBoxContainer/OptionsMarginContainer/VBoxContainer/HBoxContainer/AddSkin")
 expieDisplayWidget = NodePath("MarginContainer/HBoxContainer/DisplayPanel/VBoxContainer/ScrollContainer/VBoxContainer/DisplayExpie")
 skinsButtonList = NodePath("MarginContainer/HBoxContainer/SelectorPanel/VBoxContainer/SkinsMarginContainer/ScrollContainer/VBoxContainer")
 skinNameLabel = NodePath("MarginContainer/HBoxContainer/DisplayPanel/VBoxContainer/SkinName")
@@ -708,6 +718,16 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 text = "TERMINAL_SKIN_FOLDER_TEXT"
+autowrap_mode = 3
+autowrap_trim_flags = 192
+clip_text = true
+
+[node name="AddSkin" type="Button" parent="MarginContainer/ViewportPanel/SkinsView/MarginContainer/HBoxContainer/SelectorPanel/VBoxContainer/OptionsMarginContainer/VBoxContainer/HBoxContainer" unique_id=653304056]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.25490198, 0.87058824, 0.8862745, 1)
+text = "TERMINAL_ADD_SKIN"
 autowrap_mode = 3
 autowrap_trim_flags = 192
 clip_text = true
@@ -800,6 +820,7 @@ theme_override_colors/font_color = Color(0.12941177, 0.6862745, 0.8666667, 1)
 text = "TERMINAL_CUSTOM_DIALOGUE_BTN_TEXT"
 
 [node name="larpcontainter" type="VBoxContainer" parent="MarginContainer/ViewportPanel/SkinsView/MarginContainer/HBoxContainer/DisplayPanel/VBoxContainer" unique_id=1401337270]
+visible = false
 layout_mode = 2
 
 [node name="OptionsMarginContainer" type="MarginContainer" parent="MarginContainer/ViewportPanel/SkinsView/MarginContainer/HBoxContainer/DisplayPanel/VBoxContainer/larpcontainter" unique_id=281626041]

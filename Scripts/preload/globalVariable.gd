@@ -122,13 +122,13 @@ func checkpositive(num):
 	return false
 
 
-func pickFolder():
+func pickFolder(filter: String = "*.JSON"):
 	var dialog = FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.use_native_dialog = true
 
-	dialog.add_filter("*.json")
+	dialog.add_filter(filter)
 
 	add_child(dialog)
 	dialog.popup_file_dialog()

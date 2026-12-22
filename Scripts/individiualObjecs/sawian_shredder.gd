@@ -17,11 +17,15 @@ func shred(sawian: Node) -> void:
 
 	GlobalVariable.killStat.emit(sawian.name)
 
-	
+	if sawian.get_node("Node2D").get_node("behavior"):
+		sawian.get_node("Node2D").get_node("behavior").queue_free()
+		
 	if gbData.data["saw"].has(sawian.get_meta("itemName")):
 		gbData.removePet(sawian.get_meta("itemName"))
-	"""
 
+	sawian.queue_free()
+	"""
+	
 	if sawian.get_node("Node2D").get_node("behavior"):
 		sawian.get_node("Node2D").get_node("behavior").queue_free()
 	"""
@@ -106,7 +110,7 @@ func _bodyEnter(body: Node2D) -> void:
 		pass
 	if body != self:
 		pass
-		body.queue_free()
+		#body.queue_free()
 	pass # Replace with function body.
 
 

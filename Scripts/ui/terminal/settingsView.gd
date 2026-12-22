@@ -8,6 +8,9 @@ extends Panel
 # 2. create a panel in 'SettingsView/MarginContainer/VSplitContainer/SettingsPanel/MarginContainer' and add it to 'TabPanels'
 # 3. buttons and panels in the same index will be linked, make sure they match numbers!
 
+
+#thanks. i dont remember who you are but thank you
+
 var btnG = ButtonGroup.new()
 
 func _ready() -> void:
