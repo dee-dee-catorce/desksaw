@@ -70,6 +70,8 @@ func tick():
 func _idletick():
 	if not gbData.settings.get("yapEnabled", true):
 		return
+	if not gbData.settings.get("mute", true):
+		return
 	if not _isAvailable(get_parent()):
 		return
 	if Time.get_ticks_msec() < nextCall:
@@ -79,7 +81,7 @@ func _idletick():
 		_startCall(cand)
 
 func _isAvailable(behavior) -> bool:
-	return not behavior.isSleeping and not behavior.shocked and not behavior.beingDragged and not behavior.ragdolled
+	return not behavior.isSleeping and not behavior.shocked and not behavior.beingDragged and not behavior.ragdolled and not gbData.settings.get("mute", true)
 
 func _findCandidate():
 	var b = get_parent()
@@ -367,7 +369,7 @@ func yapEnding(other):
 	if state == yapstates.progressing and partner == other:
 		finishing = true
 
-func _startSplit(other, cdtime:float = 0.5):
+func _startSplit(other, cdtime: float = 0.5):
 	var b = get_parent()
 	var dirx = sign(b.moveSys.rigid.global_position.x - other.moveSys.rigid.global_position.x)
 	if dirx == 0:
@@ -378,7 +380,7 @@ func _startSplit(other, cdtime:float = 0.5):
 	state = yapstates.splitting
 	walkDir = dirx
 	walkFaceDir = faceDir
-	timer = randf_range(cdtime, cdtime*4.0)
+	timer = randf_range(cdtime, cdtime * 4.0)
 	b.attention = null
 	b.wander = false
 	b.moveSys.dir = dirx

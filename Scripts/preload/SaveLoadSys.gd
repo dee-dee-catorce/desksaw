@@ -22,7 +22,10 @@ var template = "res://Scripts/singletons/SaveTemplate.json"
 var availableLanguages = []
 
 # DO NOT FORGET TO DISABLE THIS WHENBUILDING 
-var devMode = true
+
+
+#this literally does nothing but bloat the output with unreadable print info lmaop
+var devMode = false
 #turns out you can literally make a custom project setting that does something like this
 #but im too  in too deep to go back now
 
