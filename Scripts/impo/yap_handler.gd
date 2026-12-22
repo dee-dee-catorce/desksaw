@@ -70,8 +70,7 @@ func tick():
 func _idletick():
 	if not gbData.settings.get("yapEnabled", true):
 		return
-	if not gbData.settings.get("mute", true):
-		return
+
 	if not _isAvailable(get_parent()):
 		return
 	if Time.get_ticks_msec() < nextCall:
