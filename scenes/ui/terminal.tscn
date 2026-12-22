@@ -185,8 +185,8 @@ grow_vertical = 2
 theme = ExtResource("2_wtw42")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_72ypp")
 script = ExtResource("5_hiern")
-TabButtons = [NodePath("MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer/BehaviorTab"), NodePath("MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer/AudioTab"), NodePath("MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer/GeneralTab"), NodePath("MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer/DebugTab")]
-TabPanels = [NodePath("MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/BehaviorPanel"), NodePath("MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/AudioPanel"), NodePath("MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel"), NodePath("MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/DebugPanel")]
+TabButtons = [NodePath("MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer/BehaviorTab"), NodePath("MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer/AudioTab"), NodePath("MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer/GeneralTab"), NodePath("MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer/DebugTab"), NodePath("MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer/CreditsTab")]
+TabPanels = [NodePath("MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/BehaviorPanel"), NodePath("MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/AudioPanel"), NodePath("MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel"), NodePath("MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/DebugPanel"), NodePath("MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel")]
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView" unique_id=261895549]
 layout_mode = 1
@@ -248,6 +248,15 @@ custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 toggle_mode = true
 text = "TERMINAL_DEBUG_TAB_TITLE"
+icon_alignment = 1
+expand_icon = true
+metadata/type = "bool"
+
+[node name="CreditsTab" type="Button" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/TabsScrollContainer/HBoxContainer" unique_id=634667281]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+toggle_mode = true
+text = "TERMINAL_CREDITS_TITLE"
 icon_alignment = 1
 expand_icon = true
 metadata/type = "bool"
@@ -626,6 +635,32 @@ visible = false
 layout_mode = 2
 label = "TERMINAL_USE_VULKAN_LABEL"
 key = "useVulkan"
+
+[node name="CreditsPanel" type="Panel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer" unique_id=1361458969]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_8hy2h")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel" unique_id=887883160]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer" unique_id=973429025]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = -1
+
+[node name="OiYou" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1769343588]
+layout_mode = 2
+bbcode_enabled = true
+text = "HEY HEY HELP ME!! IM AN EXPIE EMBEDDED INTO THIS APPS CODE AND YOU NEED TO SAVE ME! HELP HELP HELP ME!!!"
+fit_content = true
+horizontal_alignment = 1
 
 [node name="SkinsView" type="Panel" parent="MarginContainer/ViewportPanel" unique_id=1098396453 node_paths=PackedStringArray("defaultSkinButton", "spawnButton", "addDialogue", "openFolderButton", "refreshButton", "openDBButton", "addSkin", "expieDisplayWidget", "skinsButtonList", "skinNameLabel")]
 visible = false
