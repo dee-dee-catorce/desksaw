@@ -849,12 +849,201 @@ vertical_icon_alignment = 0
 expand_icon = true
 url = "https://godotengine.org/asset-library/asset/2472"
 
-[node name="Addons2" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1008209228]
+[node name="Contributors" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1008209228]
 layout_mode = 2
 bbcode_enabled = true
 text = "CONTRIBUTORS <3"
 fit_content = true
 horizontal_alignment = 1
+
+[node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1366581718]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Godot" type="PanelContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4" unique_id=811451119]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_wtw42")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot" unique_id=1228914033]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer" unique_id=72265149]
+layout_mode = 2
+
+[node name="Dee" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2" unique_id=1468786645]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2/Dee" unique_id=366171036]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "DeeDeeCatorce - Main Dev
+
+"
+fit_content = true
+scroll_active = false
+
+[node name="temp" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2" unique_id=1140981261]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2/temp" unique_id=128215737]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "Temp4ture - Terminal Overhaul
+
+"
+fit_content = true
+scroll_active = false
+
+[node name="hamster" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2" unique_id=1727588650]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2/hamster" unique_id=1657326282]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "hamster042 - countless bugfixes, testing."
+fit_content = true
+scroll_active = false
+
+[node name="vilebeggar" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2" unique_id=1803705483]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2/vilebeggar" unique_id=566561848]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "VileBeggar - petting and sound setup"
+fit_content = true
+scroll_active = false
+
+[node name="impetr" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2" unique_id=1527239970]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2/impetr" unique_id=1391251554]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "ImPetrM - set up locale system"
+fit_content = true
+scroll_active = false
+
+[node name="s1xs6d" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2" unique_id=1777578083]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2/s1xs6d" unique_id=566956587]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "s1xs6d - Character conversations and dialog"
+fit_content = true
+scroll_active = false
+
+[node name="coolpurplerat" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2" unique_id=381803274]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2/coolpurplerat" unique_id=1308681557]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "CoolPurpleRat  - UI, cleanup,  resizing"
+fit_content = true
+scroll_active = false
+
+[node name="furkay" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2" unique_id=2020801412]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2/furkay" unique_id=455425626]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "AlexFurkay  - Body physics"
+fit_content = true
+scroll_active = false
+
+[node name="macro" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2" unique_id=225055399]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer4/Godot/MarginContainer/VBoxContainer2/macro" unique_id=1387160766]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "MacroDaProto  - additional help, distro specific testing."
+fit_content = true
+scroll_active = false
 
 [node name="SkinsView" type="Panel" parent="MarginContainer/ViewportPanel" unique_id=1098396453 node_paths=PackedStringArray("defaultSkinButton", "spawnButton", "addDialogue", "openFolderButton", "refreshButton", "openDBButton", "addSkin", "expieDisplayWidget", "skinsButtonList", "skinNameLabel")]
 visible = false
