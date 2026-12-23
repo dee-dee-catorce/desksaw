@@ -17,7 +17,6 @@
 		"TERMINAL_YAPPING_TITLE": "[wave][color=red]Early[/color][/wave] Enable conversations between characters.",
 		"TERMINAL_SLEEPY_TITLE": "Enable sleep cycles",
 		"TERMINAL_CUSTOM_DIALOGUE_BTN_TEXT": "Create custom dialogue for character",
-
 		"TERMINAL_ADD_SKIN": "Add custom skin (.zip)",
 		"TERMINAL_EDIT_CUSTOM_DIALOGUE_BTN_TEXT": "Edit custom dialogue for character",
 		"TERMINAL_SILENCE_TITLE": "Disable ALL speech",
@@ -62,10 +61,6 @@
 		"TERMINAL_ITEMS_DISCALIMER_TEXT": "[color=ED2B42]MOST IF NOT ALL ASSETS ARE RIPPED FROM\n[color=2BEDD6]https://casualtiesunknown.miraheze.org/wiki/[/color]",
 		"TERMINAL_ITEM_WIDGET_TEXT": "sample item",
 		"TERMINAL_ITEM_WIDGET_2_TEXT": "another one for the road",
-
-
-
-		
 		"TERMINAL_CREDITS_TITLE": "Credits",
 		"TERMINAL_CREDITS_ORIGINAL_HEADER": "THE ORIGINAL GAME",
 		"TERMINAL_CREDITS_ORSONIKS_TEXT": "Orsoniks by Casualties Unknown",
@@ -76,15 +71,13 @@
 		"TERMINAL_CREDITS_JSON_TEXT": "Translations From JSON - AliYil",
 		"TERMINAL_CREDITS_RAPIER_TEXT": "Godot Rapier Physics - appsinacup dev team",
 		"TERMINAL_CREDITS_SOUPIK_TEXT": "SoupIK - ZedManul",
-
-
-
-
 		"PERSISTENCE_WARNING_TITLE_TEXT": "WARNING! TOO MANY EXPIES!?",
 		"PERSISTENCE_WARNING_MESSAGE": "HOLD IT RIGHT THERE!\n\nYou have 20 (or more) Expies registered in your persistence data. Keeping these many emotionally complex creatures loaded at once could cause considerable performance issues.\n\nAre you sure you want to maintain these many?\n\n(You can disable this message in settings)",
 		"PERSISTENCE_WARNING_YES_TEXT": "YES. BRING THEM IN!",
 		"PERSISTENCE_WARNING_NO_TEXT": "Nah... get rid of them.",
 		"FIRST_LAUNCH_MESSAGE": "This is your first time launching DeskSaw!\n\nWould you like to be linked to a guide on how to use it?",
+		"FIRST_LAUNCH_HEADSUP": "Heads up! \n\nDeskSaw is [color=red]not [/color] a traditional desktop pet! \n\n It is essentially running a lightweight physics engine when you have it open \n Please keep in Desksaw may take up more resources than usual compared to traditional desktop pets. \n\n Have you read this message and taken it into account",
+		"FIRST_LAUNCH_VCREDIST": "You are seeing this message because either A: you do not have VC Redist, or B: The physics engine failed to initialize! \n\n  Vc Redist is needed for the physics engine DeskSaw uses (rapier)! If you do not have it, Expie will (probably) be in an endless state of pain. \n\n Would you like to be linked to it? \n\n If you are still seeing this message with VC redist installed, please make a report in the GitHub issues page.",
 		"CONSOLE_LOG_COMMAND_DESCRIPTION": "Log a string to the console",
 		"CONSOLE_RESIZECONSOLE_COMMAND_DESCRIPTION": "Resize the console",
 		"CONSOLE_SETMONITOR_COMMAND_DESCRIPTION": "Temporary command",

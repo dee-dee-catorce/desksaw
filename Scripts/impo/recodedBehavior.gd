@@ -78,3 +78,4 @@ func _initalSpawn() -> void:
 
 
 # ragdoll func
+#lol

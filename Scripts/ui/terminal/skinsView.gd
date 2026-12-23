@@ -135,6 +135,10 @@ func regenerate_buttons() -> void:
 			#dumbass
 			#btn.text = tr("TERMINAL_EDIT_DIALOGUE")
 			pass
+
+		#fix weird bug where it doesnt work
+		
+
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		btn.pressed.connect(_on_skin_button_press.bind(skin))
 		skinButtons.append(btn)
@@ -286,7 +290,7 @@ func on_add_skin_press() -> void:
 func _on_db_button_press() -> void:
 	OS.shell_open("https://skin.cat-bot.de/")
 
-#just following the naming conventions here, i fucking hate snake case personally
+#just following the naming conventions here, i dont like snake case personally
 func _on_cd_button_press() -> void:
 	newDialogue(ProjectSettings.globalize_path(GlobalVariable.userSkinPath))
 

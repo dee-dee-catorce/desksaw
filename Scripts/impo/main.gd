@@ -33,7 +33,43 @@ func _ready():
 	GlobalVariable.resize.connect(updateBorders)
 
 	update_obj_metas()
+	GlobalVariable.getUIElement("ConsoleWindowPanel").visible = false
+	if gbData.data["firstLaunch"]:
+		gbData.data["firstLaunch"] = false
+		var tutorial: bool = await GlobalVariable.makePopUp(
+			tr("FIRST_LAUNCH_MESSAGE"),
+			$UIElements,
+			Vector2(screenWidth / 2, screenHeight / 2)
+		)
+		print(tutorial)
+		if tutorial:
+			OS.shell_open('https://github.com/dee-dee-catorce/desksaw/wiki')
 
+		var hey: bool = await GlobalVariable.makePopUp(
+			tr("FIRST_LAUNCH_HEADSUP"),
+			$UIElements,
+			Vector2(screenWidth / 2, screenHeight / 2)
+
+			#moved it outside of this
+		)
+
+
+	#on the TEEENY WEENY Chance that the user has never installed anything ever and DOESNT have vc redist
+	#this can be checked through the rapier gdextension, as that is literally like the one thing that depends on vcredist
+	var rapierIsOk: bool = GDExtensionManager.is_extension_loaded("res://addons/godot-rapier2d/godot-rapier2d.gdextension")
+	print(GDExtensionManager.get_loaded_extensions())
+	print("rapier status ", rapierIsOk)
+	if OS.get_name() == "Windows" and rapierIsOk == false:
+			var wantsDownload: bool = await GlobalVariable.makePopUp(
+				tr("FIRST_LAUNCH_VCREDIST"),
+				$UIElements,
+				Vector2(screenWidth / 2, screenHeight / 2)
+			)
+			if wantsDownload == true:
+				OS.shell_open("https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-180#latest-supported-redistributable-version")
+
+
+			
 	var def = gbData.settings.get("defaultSkin", "Body")
 	GlobalVariable.userSkinPath = "user://skin/" + def + "/"
 
@@ -42,20 +78,8 @@ func _ready():
 	else:
 		gbData.data["saw"] = {}
 		CommandsGlobal.spawnExpie()
-
+	GlobalVariable.getUIElement("ConsoleWindowPanel").visible = true
 	#lol()
-
-	if gbData.data["firstLaunch"]:
-		gbData.data["firstLaunch"] = false
-		var method := RenderingServer.get_current_rendering_method()
-		var use_vulkan: bool = await GlobalVariable.makePopUp(
-			tr("FIRST_LAUNCH_MESSAGE"),
-			$UIElements,
-			Vector2(screenWidth / 2, screenHeight / 2)
-		)
-		print(use_vulkan)
-		if use_vulkan:
-			OS.shell_open('https://github.com/dee-dee-catorce/desksaw/wiki')
 
 
 func createBorders():

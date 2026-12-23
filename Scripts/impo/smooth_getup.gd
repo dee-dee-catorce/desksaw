@@ -1,4 +1,9 @@
 extends Node
+
+
+#same thing here. 
+#i would be a little upset if its the case but since furkay has a cs job im not the one to say anything
+
 ## Blend the frozen ragdoll back to its animated pose, after animation, IK and LiveBody.
 ## The root travels in world space; each limb blends relative to its parent limb.
 ## This avoids stretched arms/legs when the torso turns during the rise.

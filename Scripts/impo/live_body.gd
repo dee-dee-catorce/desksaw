@@ -6,6 +6,20 @@
 #im under the sneaking suspicion that this was at the very least ai assisted.
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 extends Node
 
 ## Living body (inspired by Casualties: Unknown - Body.HandleVisuals and TailScript).
