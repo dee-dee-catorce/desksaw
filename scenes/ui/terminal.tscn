@@ -22,8 +22,10 @@
 [ext_resource type="Script" uid="uid://8lhbbrprbbpc" path="res://Scripts/ui/terminal/itemsView.gd" id="15_0e1f5"]
 [ext_resource type="PackedScene" uid="uid://ci0xelx1tte0f" path="res://scenes/ui/widgets/wgItem.tscn" id="15_r80vr"]
 [ext_resource type="Texture2D" uid="uid://btgnk8vpemq7w" path="res://assets/objectSpr/Site-logo.png" id="17_1d1gl"]
+[ext_resource type="Texture2D" uid="uid://jfo3qosv3wid" path="res://assets/creds/600px-Cas-unknown.webp.png" id="17_pbmcx"]
 [ext_resource type="Texture2D" uid="uid://hdmwpweu6cqv" path="res://assets/objectSpr/newlogo.png" id="17_qxisp"]
 [ext_resource type="Texture2D" uid="uid://dt85xunyle8kl" path="res://assets/misc/Icon.png" id="18_1d1gl"]
+[ext_resource type="PackedScene" uid="uid://cij3uucq4fysy" path="res://scenes/ui/URLButton.tscn" id="18_81bui"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tatb"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -648,6 +650,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+horizontal_scroll_mode = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer" unique_id=973429025]
 layout_mode = 2
@@ -655,10 +658,201 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = -1
 
-[node name="OiYou" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1769343588]
+[node name="Game" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1109290360]
 layout_mode = 2
 bbcode_enabled = true
-text = "HEY HEY HELP ME!! IM AN EXPIE EMBEDDED INTO THIS APPS CODE AND YOU NEED TO SAVE ME! HELP HELP HELP ME!!!"
+text = "TERMINAL_CREDITS_ORIGINAL_HEADER"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1034188030]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="cu" type="PanelContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer2" unique_id=1285099532]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_wtw42")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer2/cu" unique_id=53382515]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer2/cu/MarginContainer" unique_id=1211061622]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Text" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer2/cu/MarginContainer/HBoxContainer" unique_id=913109431]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer2/cu/MarginContainer/HBoxContainer/Text" unique_id=170594188]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 33
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "TERMINAL_CREDITS_ORSONIKS_TEXT"
+fit_content = true
+scroll_active = false
+
+[node name="Button" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer2/cu/MarginContainer/HBoxContainer" unique_id=1266903734]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="DefaultSkinButton2" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer2/cu/MarginContainer/HBoxContainer/Button" unique_id=604383912 instance=ExtResource("18_81bui")]
+custom_minimum_size = Vector2(112, 112)
+custom_maximum_size = Vector2(112, 112)
+propagate_maximum_size = true
+layout_mode = 2
+text = ""
+icon = ExtResource("17_pbmcx")
+text_overrun_behavior = 1
+autowrap_trim_flags = 192
+expand_icon = true
+url = "https://store.steampowered.com/app/4576490/Casualties_Unknown/"
+
+[node name="Addons" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=867887499]
+layout_mode = 2
+bbcode_enabled = true
+text = "TERMINAL_CREDITS_ADDONS_HEADER"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1952340193]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Godot" type="PanelContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3" unique_id=525505743]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_wtw42")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot" unique_id=2103500531]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer" unique_id=2057793905]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Button" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer" unique_id=258793148]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button" unique_id=721088838]
+layout_mode = 2
+
+[node name="VBoxContainer" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2" unique_id=2035915940]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="DefaultSkinButton2" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2/VBoxContainer" unique_id=863278878 instance=ExtResource("18_81bui")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "TERMINAL_CREDITS_GODOT_TEXT"
+text_overrun_behavior = 1
+autowrap_trim_flags = 192
+clip_text = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+url = "https://godotengine.org/"
+
+[node name="VBoxContainer2" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2" unique_id=671483933]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="DefaultSkinButton2" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2/VBoxContainer2" unique_id=1838221110 instance=ExtResource("18_81bui")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "TERMINAL_CREDITS_CONSOLE_TEXT"
+text_overrun_behavior = 1
+autowrap_trim_flags = 192
+clip_text = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+url = "https://github.com/4d49/godot-console"
+
+[node name="VBoxContainer3" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2" unique_id=1892267033]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="DefaultSkinButton2" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2/VBoxContainer3" unique_id=1781786122 instance=ExtResource("18_81bui")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "TERMINAL_CREDITS_JSON_TEXT"
+text_overrun_behavior = 1
+autowrap_trim_flags = 192
+clip_text = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+url = "https://godotengine.org/asset-library/asset/1729"
+
+[node name="VBoxContainer4" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2" unique_id=1424447711]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="DefaultSkinButton2" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2/VBoxContainer4" unique_id=1427126517 instance=ExtResource("18_81bui")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "TERMINAL_CREDITS_RAPIER_TEXT"
+text_overrun_behavior = 1
+autowrap_trim_flags = 192
+clip_text = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+url = "https://github.com/appsinacup/godot-rapier-physics"
+
+[node name="VBoxContainer5" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2" unique_id=1019767983]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="DefaultSkinButton2" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer3/Godot/MarginContainer/HBoxContainer/Button/VBoxContainer2/VBoxContainer5" unique_id=1343893664 instance=ExtResource("18_81bui")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "TERMINAL_CREDITS_SOUPIK_TEXT"
+text_overrun_behavior = 1
+autowrap_trim_flags = 192
+clip_text = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+url = "https://godotengine.org/asset-library/asset/2472"
+
+[node name="Addons2" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1008209228]
+layout_mode = 2
+bbcode_enabled = true
+text = "CONTRIBUTORS <3"
 fit_content = true
 horizontal_alignment = 1
 

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cij3uucq4fysy"]
+
+[ext_resource type="Script" uid="uid://bmdiier66asxo" path="res://Scripts/ui/url_button.gd" id="1_wq40u"]
+
+[node name="DefaultSkinButton2" type="Button" unique_id=604383912]
+text = "TERMINAL_DEFAULT_SKIN_BTN_TEXT"
+autowrap_mode = 3
+script = ExtResource("1_wq40u")

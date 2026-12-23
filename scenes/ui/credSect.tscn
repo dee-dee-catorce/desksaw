@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://jvmly4h7ta0o"]
+
+[ext_resource type="Texture2D" uid="uid://xcu27tfofxlm" path="res://assets/creds/oldculogo.png" id="1_h4jkr"]
+
+[node name="HBoxContainer" type="HBoxContainer" unique_id=1504752184]
+alignment = 1
+
+[node name="SkinFolder" type="RichTextLabel" parent="." unique_id=1515311677]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+bbcode_enabled = true
+text = "[color=cyan]Orsoniks [/color] by [color=cyan] Casualties Unknown"
+fit_content = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=428514206]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1290767943]
+layout_mode = 2
+
+[node name="AddSkin" type="Button" parent="MarginContainer2" unique_id=139985949]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.25490198, 0.87058824, 0.8862745, 1)
+text = "Steam Page"
+icon = ExtResource("1_h4jkr")
+flat = true
+autowrap_mode = 3
+autowrap_trim_flags = 192
+clip_text = true
+icon_alignment = 1
+vertical_icon_alignment = 0

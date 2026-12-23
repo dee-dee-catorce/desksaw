@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://ufeye7sloso7"]
+
+[ext_resource type="Theme" uid="uid://cle2qxvhrms2" path="res://assets/themes/ui/CasMenuTheme.tres" id="1_sxvi4"]
+[ext_resource type="PackedScene" uid="uid://cij3uucq4fysy" path="res://scenes/ui/URLButton.tscn" id="2_sxvi4"]
+[ext_resource type="Texture2D" uid="uid://bgg4wffc1yie8" path="res://assets/objectSpr/expieShredder.png" id="3_5iv61"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_72ypp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.37254903, 0.37254903, 0.37254903, 1)
+
+[node name="SettingsCheck" type="PanelContainer" unique_id=2051856741]
+anchors_preset = -1
+anchor_top = -0.0030864198
+anchor_right = 0.32500002
+anchor_bottom = 0.062000003
+offset_top = 1.5
+offset_right = -0.4000244
+offset_bottom = 6.3239975
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_sxvi4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_72ypp")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=53382515]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 11
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1211061622]
+layout_mode = 2
+alignment = 1
+
+[node name="1]" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=913109431]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/HBoxContainer/1]" unique_id=170594188]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/line_separation = -8
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "Setting Label"
+fit_content = true
+scroll_active = false
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1266903734]
+layout_mode = 2
+
+[node name="DefaultSkinButton2" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=604383912 instance=ExtResource("2_sxvi4")]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+propagate_maximum_size = true
+layout_mode = 2
+icon = ExtResource("3_5iv61")
+icon_alignment = 1
+vertical_icon_alignment = 0

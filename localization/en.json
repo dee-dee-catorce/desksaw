@@ -65,6 +65,20 @@
 
 
 
+		
+		"TERMINAL_CREDITS_TITLE": "Credits",
+		"TERMINAL_CREDITS_ORIGINAL_HEADER": "THE ORIGINAL GAME",
+		"TERMINAL_CREDITS_ORSONIKS_TEXT": "Orsoniks by Casualties Unknown",
+		"TERMINAL_CREDITS_STEAM_TEXT": "Steam",
+		"TERMINAL_CREDITS_ADDONS_HEADER": "ENGINE AND ADDONS",
+		"TERMINAL_CREDITS_GODOT_TEXT": "Godot",
+		"TERMINAL_CREDITS_CONSOLE_TEXT": "In-Game-Console - 4d49 and more",
+		"TERMINAL_CREDITS_JSON_TEXT": "Translations From JSON - AliYil",
+		"TERMINAL_CREDITS_RAPIER_TEXT": "Godot Rapier Physics - appsinacup dev team",
+		"TERMINAL_CREDITS_SOUPIK_TEXT": "SoupIK - ZedManul",
+
+
+
 
 		"PERSISTENCE_WARNING_TITLE_TEXT": "WARNING! TOO MANY EXPIES!?",
 		"PERSISTENCE_WARNING_MESSAGE": "HOLD IT RIGHT THERE!\n\nYou have 20 (or more) Expies registered in your persistence data. Keeping these many emotionally complex creatures loaded at once could cause considerable performance issues.\n\nAre you sure you want to maintain these many?\n\n(You can disable this message in settings)",

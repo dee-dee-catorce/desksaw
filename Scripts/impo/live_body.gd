@@ -3,6 +3,8 @@
 
 #and this is my opinion but underscores look really ugly and camelCase is better for that reason
 
+#im under the sneaking suspicion that this was at the very least ai assisted.
+
 
 extends Node
 
