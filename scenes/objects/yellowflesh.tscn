@@ -53,7 +53,7 @@ propertyTable = {
 "interest": 2,
 "moodBoostIfConsumable": -6.0,
 "object": true,
-"replenishIfConsumable": 12.5,
+"replenishIfConsumable": 20.0,
 "tasteIfConsumable": 1
 }
 

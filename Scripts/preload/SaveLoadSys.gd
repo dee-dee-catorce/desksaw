@@ -34,7 +34,7 @@ const dialoguePath = "user://DIALOGUEDEFAULT.json"
 const conPath = "user://CONFIG.json"
 const skinfilepath = "user://skin"
 
-const sysTranslation = "user://translations"
+const sysTranslation = "user://Translations"
 
 
 func _ready():
@@ -72,6 +72,11 @@ func _ready():
 		newSkinFile()
 
 
+	# i never realized that it doesnt automatically make a translation folder whoops
+
+	if !FileAccess.file_exists(sysTranslation):
+		newConfig()
+
 	InitAutosave()
 
 #this bug fuxking sucks so im removing it once and for all
@@ -87,6 +92,8 @@ func fixMissing(base: Dictionary, default: Dictionary):
 
 		elif typeof(base[key]) == TYPE_DICTIONARY and typeof(default[key]) == TYPE_DICTIONARY:
 			fixMissing(base[key], default[key])
+
+func newTrans():
 
 
 func newsave():
@@ -171,11 +178,6 @@ In theory, everything on https://skin.cat-bot.de/ should be compatible with this
 If you want multiple skins, just rename your 'Body' folder to whatever you want to call it, then use the skin spawner.
 (however you have to keep a 'Body' folder with any skin in it for it to work!)
 If you have both a 'Body' and 'Head' folder, combine the files inside them into a new folder and drag them in here.
-
-If your skin is only on the head, try restarting the app. That usually fixes it.
-
-If you want custom dialogue for a specific skin, just copy the 'TRANSLATION.json' file from outside the folder and paste it into skin’s folder!
-Skin with TRANSLATION.json file will use it's own dialogue instead of the default one.
 """)
 				txt.close()
 	

@@ -47,7 +47,7 @@ signal TerminalOpenPressed(is_native: bool)
 @warning_ignore("unused_signal")
 signal dataNuked
 #make this
-func makePopUp(text: String, parent: CanvasLayer, position: Vector2) -> bool:
+func makePopUp(text: String, parent: CanvasLayer, position: Vector2, isok: bool = false) -> bool:
 	#???
 	var newpop = pop.instantiate()
 	parent.add_child(newpop)
@@ -55,10 +55,14 @@ func makePopUp(text: String, parent: CanvasLayer, position: Vector2) -> bool:
 	newpop.labelText = text
 
 	#configure
-	newpop.titleText = "Hey!"
+	newpop.titleText = "Alert!"
 	newpop.yesButtonText = "Yes"
 	newpop.noButtonText = "No"
 	newpop.position = position
+
+	if isok:
+		newpop.noButton.visible = false
+		newpop.yesButtonText = "I do not care."
 	#ts dont work
 	newpop.size = Vector2(500, 300)
 	#apply
@@ -94,7 +98,7 @@ func getUIElement(nodename: String) -> Node:
 func getAllOfType(type: String):
 	return find_children("*", type, true, false)
 
-func isThisAnExpie(object:Node) -> bool:
+func isThisAnExpie(object: Node) -> bool:
 	if object.get_tree().get_parent().get_meta("expie"):
 		return true
 	else:

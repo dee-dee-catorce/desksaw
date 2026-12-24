@@ -48,7 +48,8 @@ func _ready():
 		var hey: bool = await GlobalVariable.makePopUp(
 			tr("FIRST_LAUNCH_HEADSUP"),
 			$UIElements,
-			Vector2(screenWidth / 2, screenHeight / 2)
+			Vector2(screenWidth / 2, screenHeight / 2),
+			true
 
 			#moved it outside of this
 		)

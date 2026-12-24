@@ -20,12 +20,14 @@
 [ext_resource type="Script" uid="uid://espnb4yif1un" path="res://Scripts/ui/buttons/btnOpenLocale.gd" id="13_uyiol"]
 [ext_resource type="Script" uid="uid://c2f5p80bmrif8" path="res://Scripts/ui/buttons/btnTransGender.gd" id="14_lq2yf"]
 [ext_resource type="Script" uid="uid://8lhbbrprbbpc" path="res://Scripts/ui/terminal/itemsView.gd" id="15_0e1f5"]
+[ext_resource type="Script" uid="uid://bhs07hejg851t" path="res://Scripts/ui/new_lang.gd" id="15_dm5mf"]
 [ext_resource type="PackedScene" uid="uid://ci0xelx1tte0f" path="res://scenes/ui/widgets/wgItem.tscn" id="15_r80vr"]
 [ext_resource type="Texture2D" uid="uid://btgnk8vpemq7w" path="res://assets/objectSpr/Site-logo.png" id="17_1d1gl"]
 [ext_resource type="Texture2D" uid="uid://jfo3qosv3wid" path="res://assets/creds/600px-Cas-unknown.webp.png" id="17_pbmcx"]
 [ext_resource type="Texture2D" uid="uid://hdmwpweu6cqv" path="res://assets/objectSpr/newlogo.png" id="17_qxisp"]
 [ext_resource type="Texture2D" uid="uid://dt85xunyle8kl" path="res://assets/misc/Icon.png" id="18_1d1gl"]
 [ext_resource type="PackedScene" uid="uid://cij3uucq4fysy" path="res://scenes/ui/URLButton.tscn" id="18_81bui"]
+[ext_resource type="Texture2D" uid="uid://bxxrjdttx6qtf" path="res://assets/creds/chikfafa.png" id="19_mqyyx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tatb"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -75,7 +77,7 @@ border_color = Color(0.37254903, 0.37254903, 0.37254903, 1)
 
 [node name="ConsoleWindowPanel" type="Panel" unique_id=2084845338 node_paths=PackedStringArray("windowControl", "submenuButton", "submenuPanels")]
 offset_right = 580.0
-offset_bottom = 596.0
+offset_bottom = 2457.0
 theme = ExtResource("1_qw8t2")
 script = ExtResource("1_28y5k")
 windowControl = NodePath("WindowController")
@@ -414,6 +416,7 @@ key = "eatingSoundEnabled"
 flipValue = true
 
 [node name="GeneralPanel" type="Panel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer" unique_id=1035660472]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8hy2h")
 script = ExtResource("11_uyiol")
@@ -438,7 +441,6 @@ label = "TERMINAL_LANGUAGE_TITLE"
 values = Array[String]([])
 
 [node name="OpenRepo" type="Button" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=1827927619]
-visible = false
 layout_mode = 2
 size_flags_vertical = 8
 offset_transform_enabled = true
@@ -455,6 +457,15 @@ theme_override_colors/font_color = Color(0.47843137, 1, 0.38039216, 1)
 text = "TERMINAL_ADD_TRANSLATION"
 autowrap_mode = 3
 script = ExtResource("14_lq2yf")
+
+[node name="NewLang" type="Button" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=2123948183]
+layout_mode = 2
+size_flags_vertical = 8
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.47843137, 1, 0.38039216, 1)
+text = "TERMINAL_NEW_REPO"
+autowrap_mode = 3
+script = ExtResource("15_dm5mf")
 
 [node name="Monitor" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=27978876 instance=ExtResource("9_r80vr")]
 layout_mode = 2
@@ -521,6 +532,7 @@ key = "simplePanels"
 layout_mode = 2
 label = "TERMINAL_PIXEL_TITLE"
 key = "pixel"
+defaultValue = true
 
 [node name="PixelSize" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer" unique_id=642764636 instance=ExtResource("9_r80vr")]
 layout_mode = 2
@@ -536,7 +548,8 @@ valueType = "int"
 layout_mode = 2
 label = "TERMINAL_FONT_SIZE_TITLE"
 key = "expieDialogueSize"
-sliderMinimum = 3.0
+defaultValue = 15.0
+sliderMinimum = 15.0
 sliderMaximum = 20.0
 sliderStep = 1.0
 valueType = "int"
@@ -639,7 +652,6 @@ label = "TERMINAL_USE_VULKAN_LABEL"
 key = "useVulkan"
 
 [node name="CreditsPanel" type="Panel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer" unique_id=1361458969]
-visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8hy2h")
 
@@ -852,7 +864,7 @@ url = "https://godotengine.org/asset-library/asset/2472"
 [node name="Contributors" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1008209228]
 layout_mode = 2
 bbcode_enabled = true
-text = "CONTRIBUTORS <3"
+text = "TERMINAL_CREDITS_CONTRIBUTORS_HEADER"
 fit_content = true
 horizontal_alignment = 1
 
@@ -893,9 +905,7 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "DeeDeeCatorce - Main Dev
-
-"
+text = "TERMINAL_CREDITS_DEE_TEXT"
 fit_content = true
 scroll_active = false
 
@@ -913,9 +923,7 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "Temp4ture - Terminal Overhaul
-
-"
+text = "TERMINAL_CREDITS_TEMP_TEXT"
 fit_content = true
 scroll_active = false
 
@@ -933,7 +941,7 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "hamster042 - countless bugfixes, testing."
+text = "TERMINAL_CREDITS_HAMSTER_TEXT"
 fit_content = true
 scroll_active = false
 
@@ -951,7 +959,7 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "VileBeggar - petting and sound setup"
+text = "TERMINAL_CREDITS_VILEBEGGAR_TEXT"
 fit_content = true
 scroll_active = false
 
@@ -969,7 +977,7 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "ImPetrM - set up locale system"
+text = "TERMINAL_CREDITS_IMPETR_TEXT"
 fit_content = true
 scroll_active = false
 
@@ -987,7 +995,7 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "s1xs6d - Character conversations and dialog"
+text = "TERMINAL_CREDITS_S1XS6D_TEXT"
 fit_content = true
 scroll_active = false
 
@@ -1005,7 +1013,7 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "CoolPurpleRat  - UI, cleanup,  resizing"
+text = "TERMINAL_CREDITS_COOLPURPLERAT_TEXT"
 fit_content = true
 scroll_active = false
 
@@ -1023,7 +1031,7 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "AlexFurkay  - Body physics"
+text = "TERMINAL_CREDITS_FURKAY_TEXT"
 fit_content = true
 scroll_active = false
 
@@ -1041,9 +1049,89 @@ theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "MacroDaProto  - additional help, distro specific testing."
+text = "TERMINAL_CREDITS_MACRO_TEXT"
 fit_content = true
 scroll_active = false
+
+[node name="Contributors2" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1929876877]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 57
+bbcode_enabled = true
+text = "TERMINAL_CREDITS_WIP_HEADER"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="MarginContainer5" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1740881632]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Godot" type="PanelContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5" unique_id=1767243131]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_wtw42")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5/Godot" unique_id=766953341]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Halves" type="HBoxContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5/Godot/MarginContainer" unique_id=555238990]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Contributors3" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5/Godot/MarginContainer/Halves" unique_id=1588622815]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+text = "TERMINAL_CREDITS_THANKS_TEXT"
+fit_content = true
+
+[node name="ArtColumn" type="VBoxContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5/Godot/MarginContainer/Halves" unique_id=1203112618]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5/Godot/MarginContainer/Halves/ArtColumn" unique_id=1979334110]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+texture = ExtResource("19_mqyyx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Contributors2" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5/Godot/MarginContainer/Halves/ArtColumn" unique_id=227722941]
+modulate = Color(1, 1, 1, 0.23529412)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "TERMINAL_CREDITS_ART_TEXT"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="MarginContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer" unique_id=1698026099]
+custom_maximum_size = Vector2(-1, 32.745)
+clip_contents = true
+layout_mode = 2
+
+[node name="DefaultSkinButton2" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1834084134 instance=ExtResource("18_81bui")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "TERMINAL_CREDITS_THREAD_TEXT"
+text_overrun_behavior = 1
+autowrap_trim_flags = 192
+clip_text = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+url = "https://discord.com/channels/955738554129063947/1492992764567355583"
 
 [node name="SkinsView" type="Panel" parent="MarginContainer/ViewportPanel" unique_id=1098396453 node_paths=PackedStringArray("defaultSkinButton", "spawnButton", "addDialogue", "openFolderButton", "refreshButton", "openDBButton", "addSkin", "expieDisplayWidget", "skinsButtonList", "skinNameLabel")]
 visible = false
