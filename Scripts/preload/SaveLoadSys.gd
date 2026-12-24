@@ -75,7 +75,7 @@ func _ready():
 	# i never realized that it doesnt automatically make a translation folder whoops
 
 	if !FileAccess.file_exists(sysTranslation):
-		newConfig()
+		newTrans()
 
 	InitAutosave()
 
@@ -94,8 +94,9 @@ func fixMissing(base: Dictionary, default: Dictionary):
 			fixMissing(base[key], default[key])
 
 func newTrans():
-
-
+	DirAccess.make_dir_recursive_absolute(sysTranslation)
+	
+	
 func newsave():
 	# Read the save template
 	if not ResourceLoader.exists(template):

@@ -53,7 +53,7 @@ func makePopUp(text: String, parent: CanvasLayer, position: Vector2, isok: bool 
 	parent.add_child(newpop)
 
 	newpop.labelText = text
-
+	#newpop.yesButton.move_child(newpop.yesButton, -1)
 	#configure
 	newpop.titleText = "Alert!"
 	newpop.yesButtonText = "Yes"

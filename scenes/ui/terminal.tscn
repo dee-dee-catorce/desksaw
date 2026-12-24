@@ -462,7 +462,6 @@ script = ExtResource("14_lq2yf")
 layout_mode = 2
 size_flags_vertical = 8
 offset_transform_enabled = true
-theme_override_colors/font_color = Color(0.47843137, 1, 0.38039216, 1)
 text = "TERMINAL_NEW_REPO"
 autowrap_mode = 3
 script = ExtResource("15_dm5mf")

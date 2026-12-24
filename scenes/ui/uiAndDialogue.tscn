@@ -35,6 +35,7 @@ mouse_filter = 2
 theme = ExtResource("1_1pw0m")
 theme_override_colors/default_color = Color(0.97141486, 0.76168233, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = " 
 "

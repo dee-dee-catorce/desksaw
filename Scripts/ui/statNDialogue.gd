@@ -6,6 +6,7 @@ extends Node2D
 func _ready() -> void:
 	#self.scale.x *= 4
 	GlobalVariable.killStat.connect(selfDestruct)
+	text.add_theme_font_size_override("normal_font_size", gbData.settings.get("expieDialogueSize", true))
 	#self.scale.y *= 4
 	pass # Replace with function body.
 
@@ -17,6 +18,9 @@ func _process(delta: float) -> void:
 
 
 	pass
+
+
+#christ
 func selfDestruct(t: String) -> void:
 	if (parent.get_parent().get_parent().get_parent().name == t):
 		#print("hi")
@@ -29,4 +33,3 @@ func changeFont(path) -> void:
 	#if the passed path is a font, change it tothat
 	#text.add_theme_font_override()
 	pass
-
