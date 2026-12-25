@@ -104,7 +104,7 @@
 		"CONSOLE_RESIZING_WARNING_MESSAGE": "Resizing the console to this size is not recommended!",
 		"CONSOLE_RESIZE_OVERRIDE_MESSAGE": "Type '[url=resizeConsole {0} {1} force]resizeConsole {0} {1} force[/url]' if you are sure",
 		"CONSOLE_RESIZE_NOTE": "[color=gray]NOTE: console size will NOT be saved if forced![/color]",
-		"VERSION_DIALOG_MESSAGE": "You're using an outdated version of DeskSaw.\n\n\\tLatest: %s (https://github.com/dee-dee-catorce/desksaw)\n\\tCurrent: %s\n\nYou can disable this popup in settings.",
+		"VERSION_DIALOG_MESSAGE": "You're using an outdated version of DeskSaw.\n\nLatest: %s \nCurrent: v%s\n\nYou can disable this popup in settings.\n\n Would you like to be directed to the release tab?",
 		"VERSION_DIALOG_TITLE": "New version available!",
 		"WAYLAND_DIALOG_MESSAGE": "DeskSaw could not enable its XWayland input-region workaround. Click-through interaction may not work correctly. Make sure DeskSaw is running through X11/XWayland with the XShape extension available, or use an X11 session.",
 		"WAYLAND_DIALOG_TITLE": "Alert!",

@@ -11,9 +11,10 @@ config_version=5
 [application]
 
 config/name="deskSaw"
+config/version="0.4.0"
 run/main_scene="uid://nbfrphs14wxt"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="deedee14/desksawPRE-RELEASE"
+config/custom_user_dir_name="deedee14/desksaw"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 run/low_processor_mode=true
 boot_splash/bg_color=Color(0, 0, 0, 0)

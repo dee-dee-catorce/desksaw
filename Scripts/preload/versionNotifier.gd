@@ -1,6 +1,6 @@
 extends Node
 @onready
-var VERSION = "0.3.1"
+var VERSION = "0.0.0"
 const RELEASES = "https://api.github.com/repos/dee-dee-catorce/deskpublic/releases"
 
 var http: HTTPRequest
@@ -38,9 +38,15 @@ func _request_done(_result, code, _headers, body):
 	if version_is_newer(latest, VERSION):
 		# LOL
 		#get_tree().change_scene_to_file("res://scenes/OLD/what.tscn")
-		if gbData.settings["updNotif"]:
-			OS.alert(tr("VERSION_DIALOG_MESSAGE") % [latest, VERSION], tr("VERSION_DIALOG_TITLE"))
-		#gbData.outdated()
+			if gbData.settings["updNotif"]:
+				var tutorial: bool = await GlobalVariable.makePopUp(
+					tr("VERSION_DIALOG_MESSAGE") % [latest, VERSION],
+					get_tree().current_scene.get_node("UIElements"),
+					Vector2(GlobalVariable.screenWidth / 2, GlobalVariable.screenHeight / 2)
+				)
+				print(tutorial)
+				if tutorial:
+					OS.shell_open('https://github.com/dee-dee-catorce/desksaw/releases')
 
 
 func version_is_newer(latest: String, current: String) -> bool:

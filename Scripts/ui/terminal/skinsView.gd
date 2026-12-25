@@ -22,7 +22,7 @@ class SkinEntry:
 
 var _root_path = "user://skin"
 var skinsDirectoryArray: Array = []
-var selectedSkin = null # can be SkinEntry or null
+var selectedSkin: SkinEntry = null # can be SkinEntry or null
 
 var skinButtons: Array[Button] = []
 
@@ -50,40 +50,6 @@ func _update() -> void:
 
 func get_skin_name() -> String:
 	return "Experiment" if selectedSkin == null else selectedSkin.name
-
-func spawnExpie(petId: String = ""):
-	var path = "res://scenes/sawianBase.tscn"
-	var scene = load(path)
-	var instance = scene.instantiate()
-
-	if petId == "":
-		var n = selectedSkin.name if selectedSkin else gbData.settings.get("defaultSkin", "Body")
-		petId = gbData.addPet(n)
-	instance.get_node("behavior").petId = petId
-
-	var wrapper = Node2D.new()
-	wrapper.scale = Vector2(4.0, 4.0)
-
-	get_tree().current_scene.add_child(wrapper)
-	wrapper.owner = get_tree().current_scene
-
-	wrapper.add_child(instance)
-	instance.owner = get_tree().current_scene
-
-	"""
-	# im totally not upset that it took me 20 minutes to fuigye0=fuwerauoasdfg to figure out that this was running seperately
-	from the spawn command.
-	which is why the ids werent being added to the dictionary
- 	im totally not.
-
-	maybe i should go over prs for an extra hour or two next time
-
-	
-	"""
-
-	instance.global_position.x = float(GlobalVariable.screenWidth) / 2
-	instance.global_position.y = - float(GlobalVariable.screenHeight) * 2
-	wrapper.set_meta("Category", "entity")
 
 
 ## Look for all available user skins and store them.
@@ -144,18 +110,17 @@ func regenerate_buttons() -> void:
 		skinButtons.append(btn)
 
 ## Select a skin when pressing on a skin button.
-func _on_skin_button_press(skin_entry = null) -> void:
-	if skin_entry is SkinEntry:
-		print("pressed on %s @ '%s'!" % [skin_entry.name, skin_entry.path])
-	else:
-		print("pressed default!")
-	selectedSkin = skin_entry
-
-	if skin_entry.hasDialogue:
+func _on_skin_button_press(skinEntry = null) -> void:
+	selectedSkin = skinEntry
+	var hasCustomDialogue = false
+	if skinEntry is SkinEntry:
+		#print("pressed on %s @ '%s'!" % [skinEntry.name, skinEntry.path])
+		hasCustomDialogue = skinEntry.hasDialogue
+	if hasCustomDialogue == true:
 		addDialogue.text = tr("TERMINAL_EDIT_CUSTOM_DIALOGUE_BTN_TEXT")
 	else:
 		addDialogue.text = tr("TERMINAL_CUSTOM_DIALOGUE_BTN_TEXT")
-	pass
+
 	_update()
 
 # buton
@@ -214,6 +179,7 @@ func on_add_skin_press() -> void:
 	var foundBody = false
 	for f in allFiles:
 		var clean = f.replace("\\", "/")
+		#just incase
 		var low = clean.to_lower()
 
 
@@ -238,8 +204,8 @@ func on_add_skin_press() -> void:
 		if low.begins_with(lowPrefix + "head/"):
 			foundHead = true
 			break
-
-	if foundBody == false or foundHead == false:
+	#end if if sgdgsdfsarfg we have nothing
+	if foundBody == false:
 		#someEvilAssFunctionThatTellsThePlayerThatTheyNeedToRethinkTheirLife()
 		readZip.close()
 		return
@@ -299,7 +265,12 @@ func newDialogue(skin_dir: String) -> void:
 	var defaultTrans = "res://Scripts/singletons/DefaultDialogue.json"
 	var dialoguepath = skin_dir.path_join("CUSTOM-DIALOGUE.json")
 
+	#remove add custom dialogue button if the skin is the default one
 
+	#temoirary fix until further
+	if get_skin_name() == "Experiment":
+		return
+		pass
 	if !FileAccess.file_exists(dialoguepath):
 		var text = gbData.loadjson(defaultTrans).duplicate(true)
 		gbData.savetodisk(dialoguepath, text)

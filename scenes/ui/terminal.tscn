@@ -27,7 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://hdmwpweu6cqv" path="res://assets/objectSpr/newlogo.png" id="17_qxisp"]
 [ext_resource type="Texture2D" uid="uid://dt85xunyle8kl" path="res://assets/misc/Icon.png" id="18_1d1gl"]
 [ext_resource type="PackedScene" uid="uid://cij3uucq4fysy" path="res://scenes/ui/URLButton.tscn" id="18_81bui"]
-[ext_resource type="Texture2D" uid="uid://bxxrjdttx6qtf" path="res://assets/creds/chikfafa.png" id="19_mqyyx"]
+[ext_resource type="Texture2D" uid="uid://dlr3av1awp5u7" path="res://assets/creds/images.steamusercontent.jpg" id="20_dm5mf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tatb"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -1093,20 +1093,23 @@ text = "TERMINAL_CREDITS_THANKS_TEXT"
 fit_content = true
 
 [node name="ArtColumn" type="VBoxContainer" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5/Godot/MarginContainer/Halves" unique_id=1203112618]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5/Godot/MarginContainer/Halves/ArtColumn" unique_id=1979334110]
+visible = false
 custom_minimum_size = Vector2(0, 112)
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
-texture = ExtResource("19_mqyyx")
+texture = ExtResource("20_dm5mf")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Contributors2" type="RichTextLabel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/CreditsPanel/ScrollContainer/VBoxContainer/MarginContainer5/Godot/MarginContainer/Halves/ArtColumn" unique_id=227722941]
+visible = false
 modulate = Color(1, 1, 1, 0.23529412)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 14
