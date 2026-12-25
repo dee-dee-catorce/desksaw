@@ -2089,9 +2089,8 @@ size = Vector2(71.96878, 88.079704)
 [sub_resource type="CircleShape2D" id="CircleShape2D_73j8h"]
 radius = 20.396078
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hln7x"]
-radius = 17.997906
-height = 190.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_ydfx0"]
+radius = 89.65514
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oiscl"]
 radius = 21.997906
@@ -2514,6 +2513,7 @@ rotation = 2.88852
 shape = SubResource("CapsuleShape2D_y6net")
 
 [node name="FFHand" type="RigidBody2D" parent="RigidBodies" unique_id=712634110]
+visible = false
 position = Vector2(-3.9999766, -48.347145)
 rotation = -1.1533658e-05
 scale = Vector2(0.9999862, 0.9999862)
@@ -2699,10 +2699,10 @@ script = ExtResource("13_re48v")
 metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
 
 [node name="normal" type="CollisionShape2D" parent="RigidBodies" unique_id=1971455457]
-visible = false
-position = Vector2(-2, -95)
+position = Vector2(-2, -89)
 rotation = -0.0006966683
-shape = SubResource("CapsuleShape2D_hln7x")
+scale = Vector2(0.29, 1)
+shape = SubResource("CircleShape2D_ydfx0")
 
 [node name="sit" type="CollisionShape2D" parent="RigidBodies" unique_id=2130166499]
 visible = false

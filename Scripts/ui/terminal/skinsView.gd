@@ -270,7 +270,8 @@ func newDialogue(skin_dir: String) -> void:
 	var dialoguepath = skin_dir.path_join("CUSTOM-DIALOGUE.json")
 
 	#remove add custom dialogue button if the skin is the default one
-
+	if get_skin_name() == "Experiment":
+		return
 	#temoirary fix until further
 		pass
 	if !FileAccess.file_exists(dialoguepath):

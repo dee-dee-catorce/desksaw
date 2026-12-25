@@ -85,17 +85,27 @@ func _generate_buttons() -> void:
 		# mind you, this' like that because of the referenced scene's anatomy
 		btn.find_child("Button").pressed.connect(_on_item_button_press.bind(item_entry))
 
+## find physics objects that the mouse is hovering over
+## return them in an array
+#exlclude any expie body parts
+#because im lame
+func getObject() -> Array:
+	var allTheObjects
+
+	return []
+
+
 func _on_item_button_press(item: ItemEntry) -> void:
 	if placemode:
 		return
-
+	
 	var scene = load(item.scene_path)
 	var instructionsScene = load("res://scenes/ui/placeInstructions.tscn")
 
 	var instance = scene.instantiate()
 	var instruct = instructionsScene.instantiate()
 
-##i havent touched this SHIT in MONTHS but i still got an idea lets do this.
+	##i havent touched this SHIT in MONTHS but i still got an idea lets do this.
 	
 	"""
 		pregame planning
@@ -166,38 +176,46 @@ func _on_item_button_press(item: ItemEntry) -> void:
 	while placemode:
 		TransparentWindow.setBypass(true)
 		# Inputs
+		var delete = Input.is_action_pressed("tab")
 		var shiftHeld = Input.is_action_pressed("shift")
 		var rotateInput = Input.get_axis("q", "e")
 		var mousePos = currentScene.get_global_mouse_position()
 		_setHover(placemode)
-		image.rotation += rotateInput / 15 # this shit dont work
+		image.rotation += rotateInput / 15
 
-		if Input.is_action_just_pressed("rightclick"):
-			TransparentWindow.setBypass(false)
-			placemode = false
-			discarded = true
-		#i figured it was safer to just do this instead of having to whiles at inside of eachother
-		if shiftHeld:
-			if not shiftWasHeld:
-				anchorPos = mousePos
-				startMult = sizeMult
+		#check if deleting
+		if !delete:
+			###we are not deleting 
+			if Input.is_action_just_pressed("rightclick"):
+				TransparentWindow.setBypass(false)
+				placemode = false
+				discarded = true
+			#i figured it was safer to just do this instead of having to whiles at inside of eachother
+			if shiftHeld:
+				if not shiftWasHeld:
+					anchorPos = mousePos
+					startMult = sizeMult
+				else:
+					var moved = currentScene.get_global_mouse_position().x - anchorPos.x
+					sizeMult = clamp(startMult + moved / 100.0, 0.1, 10.0)
+					image.scale = baseScale * sizeMult
 			else:
-				var moved = currentScene.get_global_mouse_position().x - anchorPos.x
-				sizeMult = clamp(startMult + moved / 100.0, 0.1, 10.0)
-				image.scale = baseScale * sizeMult
+				if Input.is_action_just_released("shift"):
+					Input.warp_mouse(anchorPos)
+				image.global_position = mousePos
+			#	inputCatch.global_position = currentScene.get_global_mouse_position()
+
+			shiftWasHeld = shiftHeld
+			instruct.global_position = mousePos
+			await get_tree().process_frame
+
+			#nvm it was just linux LMAO
+			if Input.is_action_just_pressed("click"):
+				spawnCopy(scene, item, image.global_position, image.rotation, sizeMult)
 		else:
-			if Input.is_action_just_released("shift"):
-				Input.warp_mouse(anchorPos)
-			image.global_position = mousePos
-		#	inputCatch.global_position = currentScene.get_global_mouse_position()
+			#its time to BREAK stuff (deleteing items)
+			pass
 
-		shiftWasHeld = shiftHeld
-		instruct.global_position = mousePos
-		await get_tree().process_frame
-
-		#nvm it was just linux LMAO
-		if Input.is_action_just_pressed("click"):
-			spawnCopy(scene, item, image.global_position, image.rotation, sizeMult)
 	TransparentWindow.setBypass(false)
 	TransparentWindow.SetClickThrough(true)
 	image.queue_free()
