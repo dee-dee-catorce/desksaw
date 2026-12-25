@@ -87,6 +87,8 @@ func spawnExpie(petId: String = ""):
 	instance.global_position.y = - float(GlobalVariable.screenHeight) * 2
 	wrapper.set_meta("Category", "entity")
 
+	wrapper.set_meta("ignoreThese", true)
+
 
 func _additem(item: String = "containercrate"):
 	var path = "res://scenes/objects/" + item + ".tscn"

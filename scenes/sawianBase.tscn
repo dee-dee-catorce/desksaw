@@ -2121,6 +2121,7 @@ physics_material_override = SubResource("PhysicsMaterial_kv3oh")
 lock_rotation = true
 script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
+metadata/ignoreThese = false
 
 [node name="BThigh" type="RigidBody2D" parent="RigidBodies" unique_id=2126889720]
 position = Vector2(5.0288324, -64.55745)

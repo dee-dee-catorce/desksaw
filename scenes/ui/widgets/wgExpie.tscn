@@ -1878,10 +1878,11 @@ blend_times = [&"fall", &"fall", 1.0, &"fall", &"idleagain", 0.3, &"fall", &"mov
 [node name="RigidBodies" type="Node2D" parent="." unique_id=1618402508]
 position = Vector2(10, 83)
 scale = Vector2(4.240584, 4.240584)
+metadata/ignoreThese = true
 
 [node name="BThigh" type="Node2D" parent="RigidBodies" unique_id=374094033]
-position = Vector2(1.7263141, -15.542135)
-rotation = -0.20693536
+position = Vector2(-0.33965158, -15.576908)
+rotation = 0.31543475
 scale = Vector2(0.9999948, 0.9999948)
 
 [node name="ThighSprite" type="Sprite2D" parent="RigidBodies/BThigh" unique_id=1293343150]
@@ -1892,9 +1893,9 @@ scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("3_tndfj")
 
 [node name="BCrus" type="RigidBody2D" parent="RigidBodies" unique_id=517426945]
-position = Vector2(-0.29025745, -8.711936)
-rotation = -0.36341023
-scale = Vector2(0.9999898, 0.9999898)
+position = Vector2(-5.2266703, -9.810168)
+rotation = -0.007390272
+scale = Vector2(0.9999895, 0.9999895)
 collision_layer = 8
 gravity_scale = 0.8
 freeze = true
@@ -1908,9 +1909,9 @@ rotation = 1.1059602
 texture = ExtResource("4_lmu88")
 
 [node name="BFoot" type="RigidBody2D" parent="RigidBodies" unique_id=792885138]
-position = Vector2(0.5504067, -4.6125803)
-rotation = 0.07743648
-scale = Vector2(0.99998975, 0.99998975)
+position = Vector2(-5.8675394, -5.6748676)
+rotation = 0.43345645
+scale = Vector2(0.9999895, 0.9999895)
 collision_layer = 8
 gravity_scale = 0.8
 freeze = true
@@ -1924,9 +1925,9 @@ rotation = -0.7258136
 texture = ExtResource("5_l28xc")
 
 [node name="Tail" type="RigidBody2D" parent="RigidBodies" unique_id=130987335]
-position = Vector2(-1.0528072, -19.045887)
-rotation = -0.5356393
-scale = Vector2(0.999997, 0.999997)
+position = Vector2(-0.9999999, -19.999998)
+rotation = -1.1779506e-05
+scale = Vector2(0.9999971, 0.9999971)
 collision_layer = 8
 gravity_scale = 0.8
 freeze = true
@@ -1987,7 +1988,7 @@ position = Vector2(0.345, 2.544)
 texture = ExtResource("8_altj4")
 
 [node name="LowTorso" type="RigidBody2D" parent="RigidBodies" unique_id=1948152322]
-position = Vector2(-0.05281043, -21.045883)
+position = Vector2(-3.33786e-06, -21.999994)
 rotation = -1.1779505e-05
 scale = Vector2(0.99999744, 0.99999744)
 collision_layer = 8
@@ -2001,7 +2002,7 @@ texture_filter = 1
 texture = ExtResource("9_8cuvl")
 
 [node name="UpTorso" type="RigidBody2D" parent="RigidBodies" unique_id=1260623781]
-position = Vector2(-0.5528048, -29.045933)
+position = Vector2(-0.4999975, -30.000046)
 rotation = -1.1779505e-05
 scale = Vector2(0.99999744, 0.99999744)
 collision_layer = 8
@@ -2016,8 +2017,8 @@ position = Vector2(0.5, 0)
 texture = ExtResource("10_8ylx5")
 
 [node name="FThigh" type="RigidBody2D" parent="RigidBodies" unique_id=1234556866]
-position = Vector2(-0.3552158, -14.628516)
-rotation = 0.30700928
+position = Vector2(0.1732657, -15.684532)
+rotation = 0.1981776
 scale = Vector2(0.99999505, 0.99999505)
 collision_layer = 8
 gravity_scale = 0.8
@@ -2033,9 +2034,9 @@ scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("3_tndfj")
 
 [node name="FCrus" type="RigidBody2D" parent="RigidBodies" unique_id=541253338]
-position = Vector2(-5.4504423, -9.635995)
-rotation = 0.14117716
-scale = Vector2(0.99999255, 0.99999255)
+position = Vector2(-4.484633, -10.594885)
+rotation = 0.11549377
+scale = Vector2(0.9999917, 0.9999917)
 collision_layer = 8
 gravity_scale = 0.8
 freeze = true
@@ -2049,9 +2050,9 @@ rotation = 1.1059602
 texture = ExtResource("4_lmu88")
 
 [node name="FFoot" type="RigidBody2D" parent="RigidBodies" unique_id=609945022]
-position = Vector2(-6.830044, -5.5425024)
-rotation = 0.58202386
-scale = Vector2(0.9999923, 0.9999923)
+position = Vector2(-5.7586555, -6.4673157)
+rotation = 0.55634046
+scale = Vector2(0.99999154, 0.99999154)
 collision_layer = 8
 gravity_scale = 0.8
 freeze = true
@@ -2065,8 +2066,8 @@ rotation = -0.7258136
 texture = ExtResource("5_l28xc")
 
 [node name="Head" type="RigidBody2D" parent="RigidBodies" unique_id=34617010]
-position = Vector2(-0.26197958, -41.100567)
-rotation = 0.029473558
+position = Vector2(-0.20917225, -42.05468)
+rotation = 0.029473554
 scale = Vector2(0.99999744, 0.99999744)
 collision_layer = 8
 gravity_scale = 0.8
@@ -2141,9 +2142,9 @@ script = ExtResource("16_a5fkv")
 metadata/_custom_type_script = "uid://cburu6b4ckehs"
 
 [node name="FUpArmSprite" type="RigidBody2D" parent="RigidBodies" unique_id=2138531971]
-position = Vector2(-0.8643346, -26.859253)
-rotation = -0.034659386
-scale = Vector2(0.9999935, 0.9999935)
+position = Vector2(-0.08715153, -27.887234)
+rotation = -0.16860831
+scale = Vector2(0.99999356, 0.99999356)
 collision_layer = 8
 gravity_scale = 0.8
 freeze = true
@@ -2156,9 +2157,9 @@ position = Vector2(0, 0.995)
 texture = ExtResource("6_lnxms")
 
 [node name="FDownArm" type="RigidBody2D" parent="RigidBodies" unique_id=1577279694]
-position = Vector2(-0.62185156, -19.863503)
-rotation = -0.034659386
-scale = Vector2(0.9999929, 0.9999929)
+position = Vector2(1.0874336, -20.986532)
+rotation = -0.16860843
+scale = Vector2(0.999993, 0.999993)
 collision_layer = 8
 gravity_scale = 0.8
 freeze = true
@@ -2171,9 +2172,9 @@ position = Vector2(0.03, 2.544)
 texture = ExtResource("7_dyytx")
 
 [node name="FFHand" type="RigidBody2D" parent="RigidBodies" unique_id=653278443]
-position = Vector2(-0.40523517, -13.613443)
-rotation = -0.034659386
-scale = Vector2(0.9999929, 0.9999929)
+position = Vector2(2.136798, -14.821388)
+rotation = -0.16860843
+scale = Vector2(0.999993, 0.999993)
 collision_layer = 8
 gravity_scale = 0.8
 freeze = true
@@ -2373,14 +2374,14 @@ update_scale = false
 [node name="LegF" type="Bone2D" parent="RigidBodies/skeleton/Skeleton2D/hip" unique_id=425867644]
 visible = false
 position = Vector2(0.00023555769, -1.1441317e-05)
-scale = Vector2(0.9999976, 0.9999976)
+scale = Vector2(0.99999756, 0.99999756)
 rest = Transform2D(0.9804228, 0.1968931, -0.1968931, 0.9804228, 0.00023555769, -1.1441317e-05)
 editor_settings/show_bone_gizmo = false
 
 [node name="LegCrus" type="Bone2D" parent="RigidBodies/skeleton/Skeleton2D/hip/LegF" unique_id=266332734]
 position = Vector2(3.2530215, 7.501091)
 rotation = -0.0005843137
-scale = Vector2(0.99999744, 0.99999744)
+scale = Vector2(0.9999967, 0.9999967)
 rest = Transform2D(0.9965819, -0.082587816, 0.082587816, 0.9965819, 3.2530215, 7.501091)
 editor_settings/show_bone_gizmo = false
 
@@ -2415,7 +2416,7 @@ editor_settings/show_bone_gizmo = false
 
 [node name="LegCrus" type="Bone2D" parent="RigidBodies/skeleton/Skeleton2D/hip/LegB" unique_id=851519101]
 position = Vector2(3.2502916, 7.515524)
-scale = Vector2(0.999995, 0.999995)
+scale = Vector2(0.9999948, 0.9999948)
 rest = Transform2D(0.9483441, -0.31723797, 0.31723797, 0.9483441, 3.2502916, 7.515524)
 editor_settings/show_bone_gizmo = false
 

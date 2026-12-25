@@ -131,6 +131,8 @@ func _ready() -> void:
 
 	#im very sorry that i had to comment this out i have no idea what its supposed to do and it was throwing an error
 
+
+	
 	"""
 
 	# Set debug text to Node's ID:

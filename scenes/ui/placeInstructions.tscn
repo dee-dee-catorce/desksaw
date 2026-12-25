@@ -28,7 +28,7 @@ closeButton = NodePath("MarginContainer/NoButton")
 resizeButton = NodePath("MarginContainer/YesButton")
 metadata/_custom_type_script = "uid://bu1nlyxwv0ll8"
 
-[node name="ItemList" type="VBoxContainer" parent="." unique_id=1894071501]
+[node name="Instructions" type="VBoxContainer" parent="." unique_id=1894071501]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 8.0
@@ -36,7 +36,7 @@ offset_right = 262.0
 offset_bottom = 97.0
 alignment = 1
 
-[node name="stat" type="RichTextLabel" parent="ItemList" unique_id=600548670]
+[node name="stat" type="RichTextLabel" parent="Instructions" unique_id=600548670]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
@@ -46,7 +46,7 @@ scroll_active = false
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="stat2" type="RichTextLabel" parent="ItemList" unique_id=1257258523]
+[node name="stat2" type="RichTextLabel" parent="Instructions" unique_id=1257258523]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
@@ -56,7 +56,7 @@ scroll_active = false
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="stat3" type="RichTextLabel" parent="ItemList" unique_id=826638648]
+[node name="stat3" type="RichTextLabel" parent="Instructions" unique_id=826638648]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
@@ -66,11 +66,40 @@ scroll_active = false
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="stat4" type="RichTextLabel" parent="ItemList" unique_id=639327468]
+[node name="stat4" type="RichTextLabel" parent="Instructions" unique_id=639327468]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
 text = "PLACEMODE_RESIZE"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="stat5" type="RichTextLabel" parent="Instructions" unique_id=248342159]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "Tab to enter delete mode"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DeleteMode" type="VBoxContainer" parent="." unique_id=2090914736]
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 262.0
+offset_bottom = 97.0
+alignment = 1
+
+[node name="stat" type="RichTextLabel" parent="DeleteMode" unique_id=1737719975]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "[wave]You are currently deleting objects"
 fit_content = true
 scroll_active = false
 vertical_alignment = 1

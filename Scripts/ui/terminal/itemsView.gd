@@ -90,9 +90,35 @@ func _generate_buttons() -> void:
 #exlclude any expie body parts
 #because im lame
 func getObject() -> Array:
-	var allTheObjects
+	var _allTheObjects: Array = get_tree().current_scene.find_children("*", "RigidBody2D", true, false)
+	var finalTable: Array[RigidBody2D] = []
+	for i in _allTheObjects:
+		#make all images red
+	#	var images: Array[Sprite2D] = i.find_children("*", "Sprite2D", true, false)
+	#	for s in images:
+	#		s.self_modulate.g = 0.7
+	#		s.self_modulate.b = 0.7
+		#check the following
+		# detector node
+		# 2 has dragging property
+		# 3 has a item metadata
 
-	return []
+		
+		#exclude expies automatically
+		if !GlobalVariable.isThisAnExpie(i):
+
+			print("not expie", i)
+			if i.get_node("Detector") and i.get_node("draggable"):
+					#this is 100% an object
+					#wait no, in case if a non rigidbody somhow got here
+					if (i is RigidBody2D):
+						#but is the mouse hovering over it?
+						if i.get_node("draggable")._hovering == true:
+							#at last, add it to finalTable 
+							finalTable.append(i)
+
+							
+	return finalTable
 
 
 func _on_item_button_press(item: ItemEntry) -> void:
@@ -213,6 +239,14 @@ func _on_item_button_press(item: ItemEntry) -> void:
 			if Input.is_action_just_pressed("click"):
 				spawnCopy(scene, item, image.global_position, image.rotation, sizeMult)
 		else:
+			var itemsHover: Array[RigidBody2D] = getObject()
+			
+			#literally just delete anything thats in here ^^
+			if Input.is_action_just_pressed("click"):
+				for i in itemsHover:
+					i.queue_free()
+
+			await get_tree().process_frame
 			#its time to BREAK stuff (deleteing items)
 			pass
 

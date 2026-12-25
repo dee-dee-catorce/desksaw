@@ -7,6 +7,8 @@ var pop = preload("res://scenes/ui/popup.tscn")
 var screenWidth: int = DisplayServer.screen_get_usable_rect().size.x
 var screenHeight: int = DisplayServer.screen_get_usable_rect().size.y
 
+#var excludeFromDeletion: Array[RigidBody2D] = []
+
 var taskbarPos: int = DisplayServer.screen_get_usable_rect().end.y
 
 var clickZoneSum: int = 0
@@ -96,15 +98,8 @@ func getUIElement(nodename: String) -> Node:
 	var currentScene = get_tree().current_scene
 	return currentScene.get_node("UIElements").get_node_or_null(nodename)
 
-func getAllOfType(type: String):
-	return find_children("*", type, true, false)
-
-func isThisAnExpie(object: Node) -> bool:
-	if object.get_tree().get_parent().get_meta("expie"):
-		return true
-	else:
-		return false
-	pass
+func isThisAnExpie(object: RigidBody2D) -> bool:
+		return object.get_parent().has_meta("ignoreThese") or object.name == "RigidBodies"
 
 #????????????????
 var userSkinPath = "user://skin/Body/"
