@@ -1540,5 +1540,6 @@ icon_alignment = 1
 expand_icon = true
 
 [connection signal="update" from="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer/Pixel" to="MarginContainer/ViewportPanel/SettingsView" method="_pixToggle"]
+[connection signal="sig" from="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/GeneralPanel/ScrollContainer/VBoxContainer/PixelSize" to="MarginContainer/ViewportPanel/SettingsView" method="_on_pixel_size_sig"]
 [connection signal="button_down" from="Resize" to="." method="_on_resize_button_down"]
 [connection signal="button_up" from="Resize" to="." method="_on_resize_button_up"]

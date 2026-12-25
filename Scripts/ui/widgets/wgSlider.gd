@@ -13,13 +13,15 @@ extends PanelContainer
 ## If the key hasn't been created before, which should be it's default value?
 @export var defaultValue: float
 
+
+signal sig(hi: int)
 @export_category("Slider Behavior")
 @export var sliderMinimum: float = 0.0
 @export var sliderMaximum: float = 1.0
 @export var sliderStep: float = 0.01
 
 @export_category("Value Behavior")
-@export_enum("float","int","percentage") var valueType = "float"
+@export_enum("float", "int", "percentage") var valueType = "float"
 
 @export_category("Hardcoded")
 ## Value change triggers an update in volume.
@@ -97,7 +99,7 @@ func _read_refresh() -> void:
 
 func _on_slider_changed(v) -> void:
 	_update_value()
-
+	sig.emit(_slider.value)
 	if _ignore_next_change:
 		_ignore_next_change = false
 		return

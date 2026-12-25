@@ -44,3 +44,8 @@ func _tab_btn_pressed(idx: int):
 func _pixToggle(upd: bool) -> void:
 	GlobalVariable.pixtoggle.emit(upd)
 	pass # Replace with function body.
+
+
+func _on_pixel_size_sig(hi: int) -> void:
+	GlobalVariable.pixtoggleSize.emit(hi)
+	pass # Replace with function body.

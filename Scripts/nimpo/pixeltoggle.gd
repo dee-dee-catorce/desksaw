@@ -11,10 +11,15 @@ func _ready() -> void:
 	$ColorRect.visible = settings.get("pixel")
 		
 	GlobalVariable.pixtoggle.connect(toggle)
+	GlobalVariable.pixtoggleSize.connect(change)
 	pass # Replace with function body.
 
 
 func toggle(v: bool):
 	$ColorRect.visible = v
+
+func change(v: int):
+	$ColorRect.material.set_shader_parameter("pixelSize", v)
+	pass
 
 #disabled temporarily

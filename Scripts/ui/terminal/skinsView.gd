@@ -37,6 +37,7 @@ func _ready() -> void:
 	visibility_changed.connect(_update)
 	scan_for_skins()
 
+
 func _update() -> void:
 	if !visible:
 		return
@@ -120,6 +121,9 @@ func _on_skin_button_press(skinEntry = null) -> void:
 		addDialogue.text = tr("TERMINAL_EDIT_CUSTOM_DIALOGUE_BTN_TEXT")
 	else:
 		addDialogue.text = tr("TERMINAL_CUSTOM_DIALOGUE_BTN_TEXT")
+
+	
+	addDialogue.visible = !(get_skin_name() == "Experiment")
 
 	_update()
 
@@ -268,8 +272,6 @@ func newDialogue(skin_dir: String) -> void:
 	#remove add custom dialogue button if the skin is the default one
 
 	#temoirary fix until further
-	if get_skin_name() == "Experiment":
-		return
 		pass
 	if !FileAccess.file_exists(dialoguepath):
 		var text = gbData.loadjson(defaultTrans).duplicate(true)
