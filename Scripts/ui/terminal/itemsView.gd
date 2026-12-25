@@ -88,36 +88,40 @@ func _generate_buttons() -> void:
 ## find physics objects that the mouse is hovering over
 ## return them in an array
 #exlclude any expie body parts
-#because im lame
+#because im lame	
+
+#	var images: Array[Sprite2D] = i.find_children("*", "Sprite2D", true, false)
+
 func getObject() -> Array:
-	var _allTheObjects: Array = get_tree().current_scene.find_children("*", "RigidBody2D", true, false)
-	var finalTable: Array[RigidBody2D] = []
+	var _allTheObjects: Array = get_tree().current_scene.find_children("*", "PhysicsBody2D", true, false)
+	var finalTable: Array[PhysicsBody2D] = []
 	for i in _allTheObjects:
 		#make all images red
-	#	var images: Array[Sprite2D] = i.find_children("*", "Sprite2D", true, false)
-	#	for s in images:
-	#		s.self_modulate.g = 0.7
-	#		s.self_modulate.b = 0.7
 		#check the following
 		# detector node
 		# 2 has dragging property
 		# 3 has a item metadata
-
-		
+		#but is it a border object?
+		if not GlobalVariable.exclude.has(i.name):
 		#exclude expies automatically
-		if !GlobalVariable.isThisAnExpie(i):
+			if !GlobalVariable.isThisAnExpie(i):
+				if i.get_node("Detector"):
+						#this is 100% an object
+						if (i is PhysicsBody2D):
+								#but is the mouse hovering over it?
+								#because im stupid and had 2 different methods of diffrentiating static and rigid bodies
+								#drag system and i hate myself, we have to check if they are being hovered over in their
+								#respective ways
+								if i is RigidBody2D:
+									if i.get_node("draggable")._hovering:
+										#at last, add it to finalTable 
+										finalTable.append(i)
+								elif i is StaticBody2D:
+									print(i)
+									if i.dragging:
+										finalTable.append(i)
 
-			print("not expie", i)
-			if i.get_node("Detector") and i.get_node("draggable"):
-					#this is 100% an object
-					#wait no, in case if a non rigidbody somhow got here
-					if (i is RigidBody2D):
-						#but is the mouse hovering over it?
-						if i.get_node("draggable")._hovering == true:
-							#at last, add it to finalTable 
-							finalTable.append(i)
 
-							
 	return finalTable
 
 
@@ -209,6 +213,10 @@ func _on_item_button_press(item: ItemEntry) -> void:
 		_setHover(placemode)
 		image.rotation += rotateInput / 15
 
+		#indickationgs for deletion
+		instruct.get_node("Instructions").visible = !delete
+		image.visible = !delete
+		instruct.get_node("DeleteMode").visible = delete
 		#check if deleting
 		if !delete:
 			###we are not deleting 
@@ -239,13 +247,14 @@ func _on_item_button_press(item: ItemEntry) -> void:
 			if Input.is_action_just_pressed("click"):
 				spawnCopy(scene, item, image.global_position, image.rotation, sizeMult)
 		else:
-			var itemsHover: Array[RigidBody2D] = getObject()
+			var itemsHover: Array[PhysicsBody2D] = getObject()
 			
 			#literally just delete anything thats in here ^^
-			if Input.is_action_just_pressed("click"):
+			if Input.is_action_pressed("click"):
 				for i in itemsHover:
 					i.queue_free()
-
+			
+			instruct.global_position = mousePos
 			await get_tree().process_frame
 			#its time to BREAK stuff (deleteing items)
 			pass

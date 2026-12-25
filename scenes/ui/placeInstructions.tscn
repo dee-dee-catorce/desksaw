@@ -87,13 +87,11 @@ vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="DeleteMode" type="VBoxContainer" parent="." unique_id=2090914736]
-visible = false
 layout_mode = 0
 offset_left = 12.0
 offset_top = 8.0
 offset_right = 262.0
 offset_bottom = 97.0
-alignment = 1
 
 [node name="stat" type="RichTextLabel" parent="DeleteMode" unique_id=1737719975]
 layout_mode = 2

@@ -8,7 +8,14 @@ var screenWidth: int = DisplayServer.screen_get_usable_rect().size.x
 var screenHeight: int = DisplayServer.screen_get_usable_rect().size.y
 
 #var excludeFromDeletion: Array[RigidBody2D] = []
-
+const exclude = [
+		"Floor",
+		"SideR",
+		"SideL",
+		"CanvasLayer",
+		"UIElements"
+	]
+	
 var taskbarPos: int = DisplayServer.screen_get_usable_rect().end.y
 
 var clickZoneSum: int = 0
@@ -98,7 +105,7 @@ func getUIElement(nodename: String) -> Node:
 	var currentScene = get_tree().current_scene
 	return currentScene.get_node("UIElements").get_node_or_null(nodename)
 
-func isThisAnExpie(object: RigidBody2D) -> bool:
+func isThisAnExpie(object: PhysicsBody2D) -> bool:
 		return object.get_parent().has_meta("ignoreThese") or object.name == "RigidBodies"
 
 #????????????????

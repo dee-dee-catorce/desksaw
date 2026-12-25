@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://bv2bc4lt5v7hu" path="res://addons/godot-rapier2d/custom_nodes/rapier_pin_joint_2d.gd" id="5_hwpld"]
 [ext_resource type="Texture2D" uid="uid://sv2nnos8dguk" path="res://assets/objectSpr/Sawblade.png" id="5_wwl8o"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yourn"]
+size = Vector2(252, 254)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xu5n6"]
 shader = ExtResource("1_u1oa1")
 shader_parameter/thickness = 0.0
@@ -34,12 +37,15 @@ shader_parameter/max_or_add = false
 [sub_resource type="CircleShape2D" id="CircleShape2D_u148y"]
 radius = 131.52946
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yourn"]
-size = Vector2(252, 254)
-
 [node name="Body" type="StaticBody2D" unique_id=1554075459]
 script = ExtResource("1_u148y")
 metadata/Category = "object"
+
+[node name="Detector" type="Area2D" parent="." unique_id=1744262923]
+scale = Vector2(0.5, 0.5)
+
+[node name="Yeah" type="CollisionShape2D" parent="Detector" unique_id=90646060]
+shape = SubResource("RectangleShape2D_yourn")
 
 [node name="Sprite2" type="Sprite2D" parent="." unique_id=1824666379]
 visible = false
@@ -85,9 +91,3 @@ motor_enabled = true
 motor_target_velocity = 69.81317
 script = ExtResource("5_hwpld")
 metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
-
-[node name="Detector" type="Area2D" parent="RigidBody2D" unique_id=1744262923]
-scale = Vector2(0.5, 0.5)
-
-[node name="Yeah" type="CollisionShape2D" parent="RigidBody2D/Detector" unique_id=90646060]
-shape = SubResource("RectangleShape2D_yourn")
