@@ -310,7 +310,6 @@ layout_mode = 2
 label = "TERMINAL_LOBOTOMY_TITLE"
 key = "lobotomize"
 flipValue = true
-defaultValue = true
 
 [node name="Hungry" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/BehaviorPanel/ScrollContainer/VBoxContainer" unique_id=1390057350 instance=ExtResource("5_hils5")]
 layout_mode = 2

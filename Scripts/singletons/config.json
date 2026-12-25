@@ -16,7 +16,7 @@
 	"invincible": false,
 	"deathEnabled": false,
 	"pixel": true,
-	"lobotomize": true,
+	"lobotomize": false,
 	"yapEnabled": true,
 	"expiePersistence": false,
 	"mute": false,
@@ -35,7 +35,6 @@
 	"soundVolume": 0.75,
 	"defaultSkin": "Body",
 	"defaultMonitor": 0,
-	"useVulkan": false,
 	"noPersPopup": false,
 	"language": "en",
 	"legacyObjectDragging": false

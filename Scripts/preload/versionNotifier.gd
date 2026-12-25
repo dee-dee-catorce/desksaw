@@ -1,6 +1,6 @@
 extends Node
 @onready
-var VERSION = "0.0.0"
+var VERSION = "0.4.0"
 const RELEASES = "https://api.github.com/repos/dee-dee-catorce/deskpublic/releases"
 
 var http: HTTPRequest
