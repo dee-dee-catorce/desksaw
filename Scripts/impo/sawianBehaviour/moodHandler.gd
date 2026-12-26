@@ -37,12 +37,13 @@ class Factor:
 	var amount: float # how much it is trying to offset by
 	var strength: float # how strong it actually is compared to other factors
 	var duration: float # how long its influence lasts
-
+	var startDuration: float
 	#constructor
 	func _init(amt: float, strg: float, dur: float) -> void:
 		amount = amt
 		strength = strg
 		duration = dur
+		startDuration = dur
 
 
 var factors: Array[Factor] = [] # store them
@@ -55,8 +56,6 @@ var naturalCorrection: float
 var positiveFactors: float
 
 ### probably have some variation of these in every behavior node
-
-
 func loadFromSave(id: String) -> void:
 	#ripped
 	petId = id
@@ -77,17 +76,35 @@ func syncMood() -> void:
 
 ###
 
+# the calcs (calculator)
 
 
+func calcMoodTotal() -> float:
+	mood = mood + (naturalCorrection * 0.05 * get_process_delta_time())
+	mood = clampf(mood, minmood, maxmood)
+	var newTotal: float = mood + calcPositiveFeedBackLoop()
+	newTotal = snappedf(newTotal, 0.1)
+	return clampf(newTotal, minmood, maxmood)
 
 #calculate naturalCorrection
 func calcNaturalCorrection() -> void:
 	#done in desmos
 	var normalizationFactor = 1
-	var unclamped = (2 * (0.35 * (1 - getTiredness() / 100.0) + 0.65 * ((getHunger() + 35) / 135.0)) - 1) # f(x)=2(0.35(1-t/100)+0.65((h+35)/135))-1
-	var clamped = clamp(unclamped, -normalizationFactor, normalizationFactor)
+	var outsideVariableCalc = (2 *
+	(0.35 * (1 - getTiredness() / 100.0) +0.65 * 
+	#hunger
+	((getHunger() + 35) / 135.0)) 
+	
+	- 1)
+	# f(x)=2(0.35(1-t/100)+0.65((h+35)/135))-1
 
-	naturalCorrection = clamped
+
+	outsideVariableCalc = clamp(outsideVariableCalc, -normalizationFactor, normalizationFactor)
+	
+
+	#so it doesnt return a stupidly specific value
+	outsideVariableCalc = snapped(outsideVariableCalc, 0.1)
+	naturalCorrection = outsideVariableCalc
 
 func calcPositiveFeedBackLoop() -> float:
 	#get all factors and then calculate
@@ -100,11 +117,16 @@ func calcPositiveFeedBackLoop() -> float:
 
 	for i in activeFactors:
 		#calc
-		var safeStrength: float = maxf(i.strength, 0.0)
+		#var safeStrength: float = maxf(i.strength, 0.0)
+		var fade: float = i.duration / maxf(i.startDuration, 0.001)
+		var fadedAmount: float = i.amount * fade
+		var fadedStrength: float = maxf(i.strength, 0.0) * fade
 
-		var push: float = i.amount * safeStrength
-		weightedTotal = weightedTotal + push
-		strengthTotal = strengthTotal + safeStrength
+		#var push: float = i.amount * safeStrength
+		weightedTotal = weightedTotal + (fadedAmount * fadedStrength)
+		strengthTotal = strengthTotal + fadedStrength
+		#i was toying around with this and it felt ehhh so decrease influence as duration gets lower
+
 
 	var pos: float = 0.0
 
@@ -113,10 +135,13 @@ func calcPositiveFeedBackLoop() -> float:
 		#divide so ten tiny factors cant stack up into something huge
 		pos = weightedTotal / strengthTotal
 
-
 	positiveFactors = pos
 	return pos
 
+
+###
+
+### helpers
 
 func createFactor(amt: float, strg: float, dur: float) -> void:
 	#create a new factor object and store it in factos
@@ -132,8 +157,6 @@ func factorDecay(factorArray: Array[Factor]) -> Array[Factor]:
 	for i in factorArray:
 		#remove any with invalid duration
 		i.duration = i.duration - get_process_delta_time()
-
-		#zero still counts so a duration of 3 really do get 3 ticks
 		if i.duration >= 0.0:
 			# add everything else so it gets returned properly
 			updatedFactors.append(i)
@@ -155,4 +178,4 @@ func getHunger() -> float:
 	return hunger.hungry
 
 
-#mood = clamp(mood, minmood, maxmood)
+#

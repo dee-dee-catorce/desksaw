@@ -9,25 +9,27 @@ recoding rn nvm
 #referebces for systems to be used by this script
 
 
-@onready var faceSys = $faceHandler
+@onready var faceSys = $faceHandler #probably doesnt need recoding. works fine
 
-@onready var moodSys = $moodHandler
+@onready var moodSys = $moodHandler #RECODED 
 
-@onready var moveSys = $movementHandler
+@onready var moveSys = $movementHandler # a few tweaks
 
-@onready var sleepHandler = $sleepManager
+@onready var sleepHandler = $sleepManager #RECODE
 
-@onready var hungerHandler = $hungerHandler
+@onready var hungerHandler = $hungerHandler #RECODE
 
-@onready var dialogueSys = $dialogue
+@onready var dialogueSys = $dialogue #Tweak
 
-@onready var detectRange = $detRadius
+@onready var detectRange = $detRadius #fine
 
-@onready var statUpd = $statWatcher
+@onready var statUpd = $statWatcher #fine
 
 @onready var settings = gbData.settings
 
-@onready var pet_timer: Timer = $petTimer
+#@onready var pet_timer: Timer = $petTimer #probably a better way to do this... vilebeggar...
+
+@onready var
 
 @export var sleepParticle: CPUParticles2D
 
@@ -44,6 +46,8 @@ var sleepTick: float
 var fuckYou
 var petId
 
+
+
 #ripped from old script
 func _ready() -> void:
 	if petId == "":
@@ -53,17 +57,21 @@ func _ready() -> void:
 
 		petId = gbData.addPet(skinName)
 
-	get_parent().get_parent().set_meta("itemName", petId)
+	.set_meta("itemName", petId)
 	_initalSpawn()
 
 func _initalSpawn() -> void:
-	#teag you can like guess what this does
+
 	faceSys.setEmotion("default")
 	moodSys.loadFromSave(petId)
 	hungerHandler.loadFromSave(petId)
 	sleepHandler.loadFromSave(petId)
 
-	#initialize while loops here.
+func _process(delta: float) -> void:
+
+
+	pass
+
 
 func getMood() -> float:
 	return 0.0

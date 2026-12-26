@@ -49,7 +49,7 @@ display_server/driver.linuxbsd="x11"
 
 [dotnet]
 
-project/assembly_name="deskSaw"
+project/assembly_name="StartingOver"
 
 [editor]
 
