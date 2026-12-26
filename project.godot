@@ -14,7 +14,7 @@ config/name="deskSaw"
 config/version="0.4.0"
 run/main_scene="uid://nbfrphs14wxt"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="deedee14/desksawTestBranch"
+config/custom_user_dir_name="deedee14/desksaw"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 run/low_processor_mode=true
 boot_splash/bg_color=Color(0, 0, 0, 0)
@@ -49,7 +49,7 @@ display_server/driver.linuxbsd="x11"
 
 [dotnet]
 
-project/assembly_name="StartingOver"
+project/assembly_name="deskSaw"
 
 [editor]
 
@@ -62,6 +62,7 @@ enabled=PackedStringArray("res://addons/godot-console/plugin.cfg", "res://addons
 [global]
 
 k=false
+devPrints=true
 
 [gui]
 

@@ -105,6 +105,8 @@ var petO15Flag = false
 
 #ricktate in seconds for updating status
 
+
+
 var tick: float = 3.5
 
 # statnuode
@@ -112,13 +114,24 @@ var uiNode: Node
 # table for every emotion avaibalekl to them
 
 
+#stuff for hunger and mood stuff
+#on a side note i do need to recode most of this script.
 
+#this is extremely finnicky and was pre cert 
+
+enum base {
+	experiment,
+	milky,
+	dune
+}
 
 enum emotionz {
 
 	normal, sad, sleep, tired, scared, panic, happy
 
 }
+
+
 
 var currentEmotion = emotionz.normal
 
@@ -231,6 +244,8 @@ func sleep():
 			await get_tree().create_timer(tick / 7).timeout
 
 	pass
+
+#its mainly this one i have a problem with. i kinda... fucking hate it....
 
 func checker() -> void:
 	while is_inside_tree():

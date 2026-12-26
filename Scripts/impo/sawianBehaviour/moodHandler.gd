@@ -1,11 +1,158 @@
 extends Node
+#mood system but WAY BETTER
+# the original was written in like may if i remember correctly. lets see how much better i am.
+
+@onready
+var minmood = gbData.settings.get("minMood", -100)
+@onready
+var maxmood = gbData.settings.get("maxMood", 100)
+
+var mood: float
+var petId: String = ""
+var pet
+
+### Other Node Access. This will be pasted among every behavior node
+
+#we waiting for ready because the parent do not have these set up any sooner
+@onready
+var sleepHandler = get_parent().sleepHandler # look for "tiredness"
+@onready
+var hunger = get_parent().hungerHandler # look for "hungry"
+#theoretical limb handler here
+#theoretical trust handler here.
+
+"""
+notes:
+    negative feedback loop
+        day to day stuff, 
+    positive feedback loop
+        fast shit
+
+    calc is short for calculator
+"""
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+#these are for positive feedback loop events
+class Factor:
+	var amount: float # how much it is trying to offset by
+	var strength: float # how strong it actually is compared to other factors
+	var duration: float # how long its influence lasts
+
+	#constructor
+	func _init(amt: float, strg: float, dur: float) -> void:
+		amount = amt
+		strength = strg
+		duration = dur
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+var factors: Array[Factor] = [] # store them
+var factorDecayAmount: float = 1.0 # just incase i want to
+
+# this should always be in -1 to 1. this should also be calculated from other stats. (hunger, tiredness).
+var naturalCorrection: float
+
+# calculated from factors
+var positiveFactors: float
+
+### probably have some variation of these in every behavior node
+
+
+func loadFromSave(id: String) -> void:
+	#ripped
+	petId = id
+	pet = gbData.data["saw"][petId]
+	mood = pet.get("mood", mood)
+
+
+func syncMood() -> void:
+	#ripped
+	#make sure things are updated   
+	minmood = gbData.settings.get("minMood", -100)
+	maxmood = gbData.settings.get("maxMood", 100)
+
+	pet["mood"] = mood
+	gbData.data["saw"][petId]["mood"] = mood
+
+	gbData.savetodisk("user://SAVE.json", gbData.data)
+
+###
+
+
+
+
+#calculate naturalCorrection
+func calcNaturalCorrection() -> void:
+	#done in desmos
+	var normalizationFactor = 1
+	var unclamped = (2 * (0.35 * (1 - getTiredness() / 100.0) + 0.65 * ((getHunger() + 35) / 135.0)) - 1) # f(x)=2(0.35(1-t/100)+0.65((h+35)/135))-1
+	var clamped = clamp(unclamped, -normalizationFactor, normalizationFactor)
+
+	naturalCorrection = clamped
+
+func calcPositiveFeedBackLoop() -> float:
+	#get all factors and then calculate
+	#age them first so the dead ones dont get a vote
+	var activeFactors: Array[Factor] = factorDecay(factors)
+	factors = activeFactors
+
+	var weightedTotal: float = 0.0
+	var strengthTotal: float = 0.0
+
+	for i in activeFactors:
+		#calc
+		var safeStrength: float = maxf(i.strength, 0.0)
+
+		var push: float = i.amount * safeStrength
+		weightedTotal = weightedTotal + push
+		strengthTotal = strengthTotal + safeStrength
+
+	var pos: float = 0.0
+
+
+	if strengthTotal > 0.0:
+		#divide so ten tiny factors cant stack up into something huge
+		pos = weightedTotal / strengthTotal
+
+
+	positiveFactors = pos
+	return pos
+
+
+func createFactor(amt: float, strg: float, dur: float) -> void:
+	#create a new factor object and store it in factos
+	var influence: Factor = Factor.new(amt, strg, dur)
+	factors.append(influence)
+
+
+func factorDecay(factorArray: Array[Factor]) -> Array[Factor]:
+	#apply a tick via to every factor and then return that one
+	#activeFactors = factorDecay(factors)?
+	var updatedFactors: Array[Factor] = []
+
+	for i in factorArray:
+		#remove any with invalid duration
+		i.duration = i.duration - get_process_delta_time()
+
+		#zero still counts so a duration of 3 really do get 3 ticks
+		if i.duration >= 0.0:
+			# add everything else so it gets returned properly
+			updatedFactors.append(i)
+
+	return updatedFactors
+
+
+func getTiredness() -> float:
+	#assuming the node heirarchy stays the same through this recode.
+	#if this is higher it will negatively impact mood
+	#maximum, 100
+	return sleepHandler.tiredness
+
+
+func getHunger() -> float:
+	#assuming the node heirarchy stays the same through this recode.
+	#if this is lower it will negatively impact mood
+	# minimum, -35, maximum 100
+	return hunger.hungry
+
+
+#mood = clamp(mood, minmood, maxmood)
