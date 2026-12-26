@@ -29,7 +29,7 @@ recoding rn nvm
 
 #@onready var pet_timer: Timer = $petTimer #probably a better way to do this... vilebeggar...
 
-@onready var
+@onready var wrapper = self.get_parent().get_parent()
 
 @export var sleepParticle: CPUParticles2D
 
@@ -57,7 +57,7 @@ func _ready() -> void:
 
 		petId = gbData.addPet(skinName)
 
-	.set_meta("itemName", petId)
+	wrapper.set_meta("itemName", petId)
 	_initalSpawn()
 
 func _initalSpawn() -> void:
