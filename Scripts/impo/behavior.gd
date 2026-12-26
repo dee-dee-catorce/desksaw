@@ -111,6 +111,9 @@ var tick: float = 3.5
 var uiNode: Node
 # table for every emotion avaibalekl to them
 
+
+
+
 enum emotionz {
 
 	normal, sad, sleep, tired, scared, panic, happy
@@ -132,7 +135,6 @@ func _ready() -> void:
 	#im very sorry that i had to comment this out i have no idea what its supposed to do and it was throwing an error
 
 
-	
 	"""
 
 	# Set debug text to Node's ID:
@@ -261,7 +263,7 @@ func checker() -> void:
 				if sleepN > 95.0:
 					isSleeping = true
 					moveSys.rigidtorso.linear_velocity = Vector2.ZERO
-					print("sleeping")
+					#"sleeping")
 					sleep()
 			else:
 				isTired = false
@@ -442,9 +444,9 @@ func passivetalk() -> void:
 
 			var diaTimerMaximum = float(GlobalVariable.getNumFromString(str(gbData.settings["maxDialogueTime"])))
 
-			print(diaTimerMinimum, "max")
+		#	print(diaTimerMinimum, "max")
 
-			print(diaTimerMaximum, "min")
+			#print(diaTimerMaximum, "min")
 
 			await get_tree().create_timer(randf_range(float(diaTimerMinimum), float(diaTimerMaximum))).timeout
 
@@ -517,16 +519,28 @@ func petReject() -> void:
 
 	pass
 
-"""
+func explode():
+	var particle = load("res://scenes/bloodExplosion.tscn")
 
-green because i need a reminder to implement different reactions based on mood
 
-"""
+	var instance = particle.instantiate()
+	get_tree().current_scene.add_child(instance)
+	instance.global_position = moveSys.rigidtorso.global_position
+	instance.owner = get_tree().current_scene
+
+	instance.emitting = true
+		
+	AudioManager.play_sfx(load("res://assets/sounds/effects/gore5.ogg"))
+
+	CommandsGlobal.clearObj(petId)
+
 
 func petLimb(limb: RigidBody2D) -> void:
 	if not is_instance_valid(limb):
 		return
-
+	if GlobalVariable.deleting:
+		explode()
+		return
 	AudioManager.play_sfx(AudioManager.thudwoosh)
 	if randf() < 0.5:
 		AudioManager.play_random(AudioManager.expie_bark, 0.25, 0, 1, true, 0.5, 'exp_pet')

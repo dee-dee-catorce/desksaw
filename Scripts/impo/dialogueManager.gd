@@ -81,7 +81,7 @@ func send(cooldown: float = 0.0, ignoreCooldown: bool = true) -> void:
 		#print("THE EXPIE IS OVERSTIMULATED HE WON'T TALK")
 		return
 	if self.get_parent().isSleeping:
-		print("sleeping")
+	#	print("sleeping")
 		return
 	if pool.size() > 0:
 		var text: String = pool.pick_random()

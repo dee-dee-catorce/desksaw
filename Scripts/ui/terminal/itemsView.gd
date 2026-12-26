@@ -122,6 +122,9 @@ func getObject() -> Array:
 										finalTable.append(i)
 
 
+
+
+
 	return finalTable
 
 
@@ -214,6 +217,7 @@ func _on_item_button_press(item: ItemEntry) -> void:
 		image.rotation += rotateInput / 15
 
 		#indickationgs for deletion
+		GlobalVariable.deleting = delete
 		instruct.get_node("Instructions").visible = !delete
 		image.visible = !delete
 		instruct.get_node("DeleteMode").visible = delete
@@ -255,6 +259,8 @@ func _on_item_button_press(item: ItemEntry) -> void:
 					i.queue_free()
 			
 			instruct.global_position = mousePos
+
+			
 			await get_tree().process_frame
 			#its time to BREAK stuff (deleteing items)
 			pass

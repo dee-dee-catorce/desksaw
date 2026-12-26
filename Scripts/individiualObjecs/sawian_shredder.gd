@@ -5,8 +5,6 @@ extends RigidBody2D
 @export var particle: CPUParticles2D
 var shredded := false
 
-func checkSaw() -> bool:
-	return false
 
 
 func shred(sawian: Node) -> void:

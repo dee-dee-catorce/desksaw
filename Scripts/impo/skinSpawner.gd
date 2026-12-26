@@ -1,11 +1,7 @@
 #OLD. DO NOT USE
 
 
-
-
 #THIS isnt used ANYWHERE!!!!
-
-
 
 
 extends Container
@@ -31,12 +27,6 @@ func skinFolderScan():
 			if dir.current_is_dir():
 				SkinFolders.append(file_name)
 			file_name = dir.get_next()
-	else:
-		print("You don't got any skins buddy")
-	if len(SkinFolders) == 1:
-		print("Looked for skin folders. Found None.")
-	else:
-		print("Looked for skin folders. Found: ", SkinFolders.slice(1))
 
 func refreshDisplayExpie():
 	if skinIndx == 0:
@@ -93,7 +83,7 @@ func reloadDisplayExpie():
 	var wrapper = Control.new()
 	wrapper.set_meta("display", false)
 	wrapper.add_child(instance)
-	wrapper.position = Vector2(80,160)
+	wrapper.position = Vector2(80, 160)
 	add_child(wrapper)
 	instance.ApplyTextures(GlobalVariable.userSkinPath)
 

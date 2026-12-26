@@ -20,6 +20,7 @@ offset_top = -118.0
 offset_right = 271.0
 offset_bottom = 4.0
 pivot_offset = Vector2(0.5, 0.5)
+mouse_filter = 2
 theme = ExtResource("1_f6vnw")
 script = ExtResource("2_in6jt")
 yesButton = NodePath("MarginContainer/YesButton")
@@ -98,6 +99,16 @@ layout_mode = 2
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
 text = "[wave]You are currently deleting objects"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="stat2" type="RichTextLabel" parent="DeleteMode" unique_id=589472411]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "[color=red]THIS INCLUDES SAWIANS"
 fit_content = true
 scroll_active = false
 vertical_alignment = 1

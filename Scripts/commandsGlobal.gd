@@ -100,8 +100,12 @@ func _additem(item: String = "containercrate"):
 	get_tree().current_scene.add_child(instance)
 	instance.global_position = instance.get_global_mouse_position()
 	instance.owner = get_tree().current_scene
-	instance.set_meta("itemName", item)
 
+
+
+func killExpie(sawian:Node):
+
+	pass
 
 func clearObj(category: String = "object"):
 	#DO NOT EDIT THIS DO NOT EDIT THIS DO NOT EDIT THIS DO NOT EDIT THIS
@@ -207,49 +211,3 @@ func _do_i_cmds():
 	Console.execute("help")
 	Console.print(tr("CONSOLE_DISCLAIMER_MESSAGE"))
 
-
-"""	
-	# if any of these flags are true, cancel function
-var x = false
-var y = false
-var z = false
-func checkthingbad();
-
-	#this is fine but its hard to read
-
-    if x:
-        if y:
-            if z:
-                return
-                print("z is true, cancel function")
-		else:
-			return
-			print("y is true, cancel function")
-	else:
-		return
-		print("x is true, cancel function")
-
-	# do thing here
-
-func checkthing();
-
-	## i like this better
-
-	if (x):
-		print("x is true, cancel function")
-		return
-	if (y):
-		print("y is true, cancel function")
-		return
-	if (z):
-		print("z is true, cancel function")
-		return
-
-		## logic here
-
-
-		lmao
-
-	if (x or y or z);
-		return
-"""

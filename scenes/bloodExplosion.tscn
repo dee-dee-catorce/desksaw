@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cl5xrocvf8pe8"]
+
+[ext_resource type="Texture2D" uid="uid://baups1vmb5573" path="res://assets/wallblood.png" id="1_ppr4q"]
+
+[node name="Blood" type="CPUParticles2D" unique_id=337935843]
+position = Vector2(1, -2)
+emitting = false
+amount = 30
+texture = ExtResource("1_ppr4q")
+one_shot = true
+explosiveness = 0.84
+randomness = 0.31
+emission_shape = 6
+emission_ring_inner_radius = 0.8
+emission_ring_radius = 1.0
+spread = 180.0
+initial_velocity_min = 128.01
+initial_velocity_max = 553.3
+angular_velocity_min = -303.57
+angular_velocity_max = 408.99
+angle_min = -302.5
+angle_max = 132.1
+scale_amount_min = 5.91
+scale_amount_max = 14.0

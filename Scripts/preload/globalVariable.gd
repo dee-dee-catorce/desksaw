@@ -6,7 +6,7 @@ var pop = preload("res://scenes/ui/popup.tscn")
 #ill fix the scripts that redefine these when it bothers me enough
 var screenWidth: int = DisplayServer.screen_get_usable_rect().size.x
 var screenHeight: int = DisplayServer.screen_get_usable_rect().size.y
-
+var deleting: bool
 #var excludeFromDeletion: Array[RigidBody2D] = []
 const exclude = [
 		"Floor",

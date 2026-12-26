@@ -254,7 +254,7 @@ func initswithc(state: states):
 			for i in range(resttime, 0, -1):
 				await get_tree().create_timer(1).timeout
 				get_parent().bored = checkIfBored()
-				print(uninterestedTime)
+			#	print(uninterestedTime)
 				#print(get_parent().bored)
 
 				pass
