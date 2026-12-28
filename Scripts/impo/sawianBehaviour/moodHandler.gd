@@ -7,33 +7,41 @@ var minmood = gbData.settings.get("minMood", -100)
 @onready
 var maxmood = gbData.settings.get("maxMood", 100)
 
-
-
-
 ### Other Node Access. This will be pasted among every behavior node
 
-#we waiting for ready because the parent do not have these set up any sooner
 @onready
-var sleepHandler = get_parent().sleepHandler # look for "tiredness"
+var sleepHandler = $"../sleepManager" # look for "tiredness"
 @onready
-var hunger = get_parent().hungerHandler # look for "hungry"
+var hunger = $"../hungerHandler" # look for "hungry"
 #theoretical limb handler here
 #theoretical trust handler here.
 
-
-
-
 var mood: float
+var moodTotal: float
 var petId: String = ""
 var pet
 """
 notes:
-    negative feedback loop
-        day to day stuff, 
-    positive feedback loop
-        fast shit
+	negative feedback loop
+		day to day stuff, 
+	positive feedback loop
+		fast shit
 
-    calc is short for calculator
+	calc is short for calculator
+
+var statusQuo = {
+	75: "Gleeful",
+	50: "Happy",
+	30: "Excited",
+	10: "Satisfied",
+	#uh oh
+	-10: "Feeling down",
+	-30: "Gloomy",
+	-50: "Depressed",
+	-75: "Miserable"
+}
+
+
 """
 
 
@@ -50,10 +58,20 @@ class Factor:
 		duration = dur
 		startDuration = dur
 
+enum moodleThing {
+	Gleeful,
+	Happy,
+	Excited,
+	Satisfied,
+	Neutral,
+	FeelingDown,
+	Gloomy,
+	Depressed,
+	Miserable
+}
+
 
 var factors: Array[Factor] = [] # store them
-
-
 
 # this should aways be in -1 to 1. this should also be calculated from other stats. (hunger, tiredness).
 var naturalCorrection: float
@@ -61,18 +79,17 @@ var naturalCorrection: float
 # calculated from factors
 var positiveFactors: float
 
-
-
-
 ### probably have some variation of these in every behavior node
 func loadFromSave(id: String) -> void:
 	#ripped
 	petId = id
 	pet = gbData.data["saw"][petId]
 	mood = pet.get("mood", mood)
+	#so anyone asking before the first tick dont get a fake zero
+	moodTotal = mood
 
 
-func syncMood() -> void:
+func syncNode() -> void:
 	#ripped
 	#make sure things are updated   
 	minmood = gbData.settings.get("minMood", -100)
@@ -87,47 +104,56 @@ func syncMood() -> void:
 
 # the calcs (calculator)
 
-
-func calcMoodTotal(mult:float) -> float:
+func calcMoodTotal(delta: float, mult: float):
 	if !isAlive():
 		return 0.0
-
-	mood = mood + (naturalCorrection * 0.05 * get_process_delta_time())
+	mood = mood + (naturalCorrection * 0.05 * mult * delta)
 	mood = clampf(mood, minmood, maxmood)
-	var newTotal: float = mood + calcPositiveFeedBackLoop()
-	newTotal = snappedf(newTotal, 0.1)
-	return clampf(newTotal, minmood, maxmood) * mult
+	var eventPush: float = calcPositiveFeedBackLoop(delta) * mult
+	var newTotal: float = snappedf(mood + eventPush, 0.1)
+	moodTotal = clampf(newTotal, minmood, maxmood)
+
+
+
+func getStatusQuo() -> moodleThing:
+	if mood >= 75: return moodleThing.Gleeful
+	if mood >= 50: return moodleThing.Happy
+	if mood >= 30: return moodleThing.Excited
+	if mood >= 10: return moodleThing.Satisfied
+	if mood <= -75: return moodleThing.Miserable
+	if mood <= -50: return moodleThing.Depressed
+	if mood <= -30: return moodleThing.Gloomy
+	if mood <= -10: return moodleThing.FeelingDown
+	return moodleThing.Neutral
 
 #calculate naturalCorrection
 func calcNaturalCorrection() -> void:
-
 	#done in desmos
 	if !isAlive():
 		return
 
 	var normalizationFactor = 1
 	var outsideVariableCalc = (2 *
-	(0.35 * (1 - getTiredness() / 100.0) +0.65 * 
+	(0.35 * (1 - getTiredness() / 100.0) + 0.65 *
 	#hunger
-	((getHunger() + 35) / 135.0)) 
-	
-	- 1)
+	((getHunger() + 35) / 125.0)) *
+	#trauma
+
+	-1)
 	# f(x)=2(0.35(1-t/100)+0.65((h+35)/135))-1
 
-
 	outsideVariableCalc = clamp(outsideVariableCalc, -normalizationFactor, normalizationFactor)
-	
 
 	#so it doesnt return a stupidly specific value
 	outsideVariableCalc = snapped(outsideVariableCalc, 0.1)
 	naturalCorrection = outsideVariableCalc
 
-func calcPositiveFeedBackLoop() -> float:
+func calcPositiveFeedBackLoop(delta: float) -> float:
 	#get all factors and then calculate
 	#age them first so the dead ones dont get a vote
 	if !isAlive():
 		return 0.0
-	var activeFactors: Array[Factor] = factorDecay(factors)
+	var activeFactors: Array[Factor] = factorDecay(factors, delta)
 	factors = activeFactors
 
 	var weightedTotal: float = 0.0
@@ -143,9 +169,7 @@ func calcPositiveFeedBackLoop() -> float:
 		weightedTotal = weightedTotal + (fadedAmount * fadedStrength)
 		strengthTotal = strengthTotal + fadedStrength
 
-
 	var pos: float = 0.0
-
 
 	if strengthTotal > 0.0:
 		#divide so ten tiny factors cant stack up into something huge
@@ -154,7 +178,20 @@ func calcPositiveFeedBackLoop() -> float:
 	positiveFactors = pos
 	return pos
 
-###
+### very influential mood stuff. (amputation, injuries, drugs idfk you name it)
+
+func clearAllPosFactor():
+	#nullify all positive factos
+	for i in factors:
+		if i.amount >= 0.0:
+			factors.erase(i)
+
+func clearAllNegativeFactor():
+	#nullify all negative factos
+	for i in factors:
+		if i.amount <= 0.0:
+			factors.erase(i)
+
 
 ### helpers
 
@@ -164,14 +201,14 @@ func createFactor(amt: float, strg: float, dur: float) -> void:
 	factors.append(influence)
 
 
-func factorDecay(factorArray: Array[Factor]) -> Array[Factor]:
+func factorDecay(factorArray: Array[Factor], delta: float) -> Array[Factor]:
 	#apply a tick via to every factor and then return that one
 	#activeFactors = factorDecay(factors)?
 	var updatedFactors: Array[Factor] = []
 
 	for i in factorArray:
 		#remove any with invalid duration
-		i.duration = i.duration - get_process_delta_time()
+		i.duration = i.duration - delta
 		if i.duration >= 0.0:
 			# add everything else so it gets returned properly
 			updatedFactors.append(i)
@@ -185,6 +222,12 @@ func getTiredness() -> float:
 	#maximum, 100
 	return sleepHandler.tiredness
 
+
+func getTrauma() -> float:
+	#assuming the node heirarchy stays the same through this recode.
+	#if this is higher it will negatively impact mood
+	#maximum, 100
+	return sleepHandler.tiredness
 
 func getHunger() -> float:
 	#assuming the node heirarchy stays the same through this recode.

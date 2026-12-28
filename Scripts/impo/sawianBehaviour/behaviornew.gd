@@ -11,7 +11,7 @@ recoding rn nvm
 
 @onready var faceSys = $faceHandler # probably doesnt need recoding. works fine
 
-@onready var moodSys = $moodHandler # RECODED
+@onready var moodSys = $moodHandler # done recoding
 
 @onready var moveSys = $movementHandler # a few tweaks
 
@@ -21,10 +21,11 @@ recoding rn nvm
 
 @onready var dialogueSys = $dialogue # Tweak
 
-@onready var detectRange = $detRadius # fine
+@onready var detectRange = $detRadius # been working since the start
 
 @onready var statUpd = $statWatcher # fine
 
+@onready var traumaHandler = $traumaHandler # new
 @onready var settings = gbData.settings
 
 #@onready var pet_timer: Timer = $petTimer #probably a better way to do this... vilebeggar...
@@ -41,7 +42,6 @@ enum Base {
 	}
 
 var type: Base = Base.experiment
-	
 var sleepTick: float
 var hungerTick: float
 var moodSensitivity: float
@@ -49,6 +49,9 @@ var moodSensitivity: float
 
 var fuckYou
 var petId
+
+var syncTimer: float = 5.0 #just in case if it caused any significant
+#performance problems, it shouldnt but IF it does
 
 
 #big one
@@ -65,26 +68,29 @@ func _ready() -> void:
 
 	wrapper.set_meta("itemName", petId)
 
-	setUpType()
+	#set up type
 	_initalSpawn()
 
 
 func setUpType() -> void:
-		if type == Base.experiment:
-			sleepTick = 1
-			hungerTick = 1
-			moodSensitivity = 1
-		elif type == Base.milky:
-			sleepTick = 4
-			hungerTick = 1.5
-			moodSensitivity = 0.5
-		elif type == Base.dune:
-			sleepTick = 1
-			hungerTick = 1
-			moodSensitivity = 0.66
+	if type == Base.experiment:
+		sleepTick = 1
+		hungerTick = 1
+		moodSensitivity = 1
+	elif type == Base.milky:
+		sleepTick = 4
+		hungerTick = 1.5
+		moodSensitivity = 0.5
+	elif type == Base.dune:
+		sleepTick = 1
+		hungerTick = 1
+		moodSensitivity = 0.66
 
 #give birth to the expie.
 func _initalSpawn() -> void:
+
+	setUpType()
+
 	faceSys.setEmotion("default")
 	moodSys.loadFromSave(petId)
 	hungerHandler.loadFromSave(petId)
@@ -92,20 +98,30 @@ func _initalSpawn() -> void:
 	#load limbs
 	#we are ready
 	isAlive = true
-	
+
 
 func _process(delta: float) -> void:
 	if isAlive:
-		moodSys.calcNaturalCorrection(moodSensitivity) #effected by type
-		moodSys.calcMoodTotal(moodSensitivity) #effected by type
+		#body stats go first so the total dont use old numbers
+		moodSys.calcNaturalCorrection()
+		moodSys.calcMoodTotal(delta, moodSensitivity) #effected by type
+		traumaHandler.calcTraumaTotal(delta, moodSensitivity)
 
 
-	pass
+func syncNodes() -> void:
+	while get_tree() and isAlive:
+
+		moodSys.syncNode()
+
+		await get_tree().create_timer(syncTimer).timeout
 
 
 #these serve no real purpose other than for easy access from other nodes
 func getMood() -> float:
-	return moodSys.mood
-	
+	return moodSys.moodTotal
+
+func getTrauma() -> float:
+	return traumaHandler.traumaTotal
+
 func getHunger() -> float:
 	return hungerHandler.hungry

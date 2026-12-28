@@ -666,8 +666,6 @@ func limbsToVisual():
 	return true
 
 
-#
-func undoFlipAll(s: Array[Sprite2D]):
 
 func _setJointsMirrored(isMirror: bool) -> void:
 	for e in jointsArr:

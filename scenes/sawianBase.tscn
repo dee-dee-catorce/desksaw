@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://dnk6vcggbqmhu" path="res://Scripts/impo/det_radius.gd" id="30_873iu"]
 [ext_resource type="Script" uid="uid://bmc5ssn6i83yj" path="res://Scripts/impo/stat_watcher.gd" id="31_873iu"]
 [ext_resource type="Script" uid="uid://yi34xjk1bc2h" path="res://Scripts/impo/yap_handler.gd" id="34_9p4qw"]
+[ext_resource type="Script" path="res://Scripts/nimpo/trauma_handler.gd" id="34_hhi1k"]
 
 [sub_resource type="Animation" id="Animation_d7061"]
 length = 0.001
@@ -3143,6 +3144,9 @@ script = ExtResource("30_873iu")
 
 [node name="statWatcher" type="Node" parent="behavior" unique_id=464220213]
 script = ExtResource("31_873iu")
+
+[node name="traumaHandler" type="Node" parent="behavior" unique_id=359554613]
+script = ExtResource("34_hhi1k")
 
 [connection signal="body_entered" from="RigidBodies/Head/Dect" to="behavior/detRadius" method="_on_dect_body_entered"]
 [connection signal="body_exited" from="RigidBodies/Head/Dect" to="behavior/detRadius" method="_on_dect_body_exited"]
