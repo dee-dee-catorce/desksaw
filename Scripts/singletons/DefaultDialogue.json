@@ -74,7 +74,6 @@
 			"[shake]I want my parent...",
 			"[shake]No, no no no NO!",
 			"[shake]I hate you!",
-
 			"[shake]Please!",
 			"[shake]I want to leave!",
 			"[shake]I- I don't want to be here!"
@@ -95,8 +94,6 @@
 		"beingDragged": [
 			"[shake]Put me down! Please...",
 			"I don't like this...",
-			"Can you put me down? Please?!",
-			"[shake]I can walk on my own!"
 		],
 		"getUp": [
 			"[wave]Ugh... no more please!",
@@ -108,13 +105,9 @@
 			"[wave]Mmmmghmmm...",
 			"[wave]Uuuooogh...",
 			"[wave]Back to business...",
-
 			"[wave]Here we go again...",
-
 			"[wave]Okay... I'm getting up.",
 			"[wave]Phew. Alive."
-
-
 		],
 		"getUpPet": [
 			"[wave]That was a bit too much... but I liked it.",
@@ -137,12 +130,6 @@
 		"start": [
 			"... Hello?",
 			"Uhhhhh....."
-		],
-		"lastmoments": [
-			"[stupid][shake]Ghh... ugh...",
-			"[stupid][shake]HHHHHhp... AAAAAcca...",
-			"[stupid][shake]K-kff... hh..",
-			"[stupid][shake]M... n-nh..."
 		],
 		"sleepy": [
 			"[wave]Nap time....",
@@ -214,11 +201,10 @@
 			"Huh? Did you call me?",
 			"...Did we met before?"
 		],
-		"wakeUpSudden":[
+		"wakeUpSudden": [
 			"5 more minutes....",
 			"What gives?...",
 			"Why?.."
-
 		],
 		"yapEnd": [
 			"[wave]See you later!",
@@ -249,6 +235,32 @@
 		"yapInterruptHard": [
 			"Oh!",
 			"Woah!"
+		],
+		"dragslowNoTrust": [
+			"Can you put me down? Please?!",
+			"[shake]I can walk on my own!",
+			"NO, NO!"
+		],
+		"dragslowTrust": [
+			"Oh! Ok...",
+			"Where are you taking me?.",
+			"Ok... sure...",
+			"Oh! Why?...",
+			"May I help you?...",
+			"I was doing something..."
+		],
+		"draggingHighSpeed": [
+			"[shake]Agh!",
+			"[shake]Careful!",
+			"[shake]HEY!!",
+			"[wave]Ouhhhugh.. This is making me dizzy..."
+		],
+		"hitLow": [
+			"Watch it!.",
+			"Ouch!"
+		],
+		"hitHard": [
+			"AAAHH!"
 		]
 	}
 }

@@ -13,9 +13,11 @@ recoding rn nvm
 
 @onready var moodSys = $moodHandler # done recoding
 
-@onready var moveSys = $movementHandler # a few tweaks
+@onready var moveSys = $movementHandler # done
 
-@onready var sleepHandler = $sleepManager # RECODE
+@onready var ragdollHandler = $ragdollHandler # done
+
+@onready var sleepHandler = $sleepManager # RECODE ###### 
 
 @onready var hungerHandler = $hungerHandler # RECODE
 
@@ -61,7 +63,9 @@ var syncTimer: float = 5.0 #just in case if it caused any significant
 
 ### bullshit
 var isTired: bool= false
-var beingDragged: bool = false
+var isbeingDragged: bool = false
+var isRagdollInProgress: bool = false
+
 
 var wander: bool = true
 var attention: Node2D = null
@@ -70,6 +74,7 @@ var attention: Node2D = null
 var isRagdolled: bool = false
 var isBored: bool = false
 var isSleep: bool = false
+var trust: float = 0
 #big one
 var isAlive: bool = false  #this can be ticked back off at any time to stop all body processes
 
@@ -142,6 +147,15 @@ func syncNodes() -> void:
 		traumaHandler.syncNode()
 		gbData.savetodisk("user://SAVE.json", gbData.data)
 
+		
+
+		#trust parameters 
+
+		# trust < 25 = scared when petting, panic when dragging
+		# trust < 50 = indifferent to petting, indifferent to dragging
+		#else happy for pettying and fine with dragging
+		#trust can be decreased by not feeding them or hurting your expie
+		#but can be increased by feeding them and not hurting them
 		await get_tree().create_timer(syncTimer).timeout
 
 
@@ -156,8 +170,11 @@ func getTrauma() -> float:
 func getHunger() -> float:
 	return hungerHandler.hunger
 
+func getTrust() -> float:
+	return trust
 
 ### for when we want to load a data that doesnt have its own node
 func loadFromSaveL(dataName: String, defaultValue: Variant = null) -> Variant:
 	var t: Dictionary = gbData.data["saw"].get(petId, {})
 	return t.get(dataName, defaultValue)
+

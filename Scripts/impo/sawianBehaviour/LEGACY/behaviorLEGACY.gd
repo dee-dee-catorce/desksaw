@@ -401,7 +401,7 @@ func _handleRagdoll(fromPet: bool) -> void:
 
 	while is_inside_tree():
 		await get_tree().create_timer(getUpTimer + randf_range(0.0, 5.0)).timeout
-		if not is_inside_tree():
+		if not is_inside_tree():ra
 			return
 
 		if beingDragged:
@@ -455,6 +455,8 @@ func _handleRagdoll(fromPet: bool) -> void:
 	petO15Flag = false
 	pet_timer.stop()
 
+#dialogue
+
 func passivetalk() -> void:
 	while true:
 		if !gbData.settings.get("mutePassive", false):
@@ -493,6 +495,9 @@ func passivetalk() -> void:
 		else:
 			await get_tree().create_timer(5.0).timeout
 
+
+#movement probably
+
 func wandering() -> void:
 	while get_tree():
 		if wander:
@@ -526,16 +531,7 @@ func wandering() -> void:
 		else:
 			await get_tree().create_timer(randi_range(4, 8)).timeout
 
-func petReject() -> void:
-	dialogueSys.pool = dialogueSys.data.petReject
-
-	dialogueSys.speedMod = 1.2
-
-	dialogueSys.send(2, false)
-
-	AudioManager.play_random(AudioManager.expie_bark, 0.25, 0, 1, true, 0.5, 'exp_pet')
-
-	pass
+#i dont know
 
 func explode():
 	var particle = load("res://scenes/bloodExplosion.tscn")
@@ -551,6 +547,20 @@ func explode():
 	AudioManager.play_sfx(load("res://assets/sounds/effects/gore5.ogg"))
 
 	CommandsGlobal.clearObj(petId)
+
+#probably bodyhandler if not its own node
+
+func petReject() -> void:
+	dialogueSys.pool = dialogueSys.data.petReject
+
+	dialogueSys.speedMod = 1.2
+
+	dialogueSys.send(2, false)
+
+	AudioManager.play_random(AudioManager.expie_bark, 0.25, 0, 1, true, 0.5, 'exp_pet')
+
+	pass
+
 
 
 func petLimb(limb: RigidBody2D) -> void:
@@ -636,6 +646,8 @@ func _on_debugToggle_signal():
 # unused and also this is recycled from my game "Fishy" go play it! It's really good!
 
 # its not and i barely placed top 500 in gmtk with it
+
+#probably bodyhandler
 
 func struggle():
 	while get_tree():

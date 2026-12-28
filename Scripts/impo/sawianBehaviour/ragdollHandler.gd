@@ -7,6 +7,7 @@ extends Node
 
 #pinjoins
 
+var behavior = self.get_parent()
 
 var jointsArr: Array = []
 var jointMirror = false
@@ -14,7 +15,7 @@ var jointMirror = false
 #tje actual limbs
 var limbsFlipped = false
 var limbs: Array = []
-
+var getUpThreshhold: float = 7.5
 @export var moveSys: Node
 @export var skeleton: Skeleton2D
 @export var rigid: RigidBody2D
@@ -232,3 +233,95 @@ func _getupPosition(torso_position: Vector2) -> Vector2:
 	if hit.is_empty():
 		return torso_position
 	return Vector2(torso_position.x, float(hit["position"].y) - bottom_offset - 1.0)
+
+
+	###rewritten functions from old behavior.gd
+"""
+### bullshit
+var isTired: bool= false
+var isbeingDragged: bool = false
+var isRagdollInProgress: bool = false
+
+
+var wander: bool = true
+var attention: Node2D = null
+
+###  stuff to be loaded by the save file.
+var isRagdolled: bool = false
+var isBored: bool = false
+var isSleep: bool = false
+#big one
+
+
+	if mood >= 75: return moodleThing.Gleeful
+	if mood >= 50: return moodleThing.Happy
+	if mood >= 30: return moodleThing.Excited
+	if mood >= 10: return moodleThing.Satisfied
+	if mood <= -75: return moodleThing.Miserable
+	if mood <= -50: return moodleThing.Depressed
+	if mood <= -30: return moodleThing.Gloomy
+	if mood <= -10: return moodleThing.FeelingDown
+
+(amt: float, strg: float, dur: float)
+"""
+
+func _handleRagdoll() -> void:
+	#avoid calling it twice
+	if behavior.isRagdollInProgress:
+		return
+
+	behavior.isRagdollInProgress = true
+	behavior.isRagdolled = behavior.isRagdollInProgress
+	#trigger the ragdoll
+	ragdoll(false)
+
+
+	#if being dragged, add a factor based on the mood conditions
+	var isBeingDraggedAndNotConfortable
+
+	if behavior.isBeingDragged:
+		#we meet the requirements for this and the Sawian is indifferent
+		if behavior.getTrust() >= 50 and behavior.getTrauma() <= 50:
+			# indifferent
+			pass
+		# the flag check is so one drag only upset them one time
+		elif behavior.getTrust() >= 25 and behavior.getTrauma() >= 50 and not isBeingDraggedAndNotConfortable:
+			isBeingDraggedAndNotConfortable = true #for mood stuff regarding dragging
+
+			#decrease mood by 5, with 2 strength, 60 seconds
+			behavior.moodSys.createFactor(-5,2,60)
+	else:
+		# letting go reset it or the next drag would get ignored forever
+		isBeingDraggedAndNotConfortable = false
+
+	
+	#the main body doesnt have collision and cant move 
+	toggleMainCollision(false)
+
+
+	#the loop. it remains true while the body is moving and checks every 10 seconds
+	while ((moveSys.rigidtorso.linear_velocity.length() > 10.0) and get_tree()):
+		if behavior.isBeingDragged:
+
+			behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowTrust
+			#we dont meet the preconditions\
+			if behavior.isBeingDraggedAndNotConfortable:
+				#bitch
+				AudioManager.play_random(AudioManager.expie_whine)
+				behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowNoTrust
+				
+			#finally send
+			behavior.dialogueSys.send(10, false)
+		await get_tree().create_timer(getUpThreshhold).timeout
+		#in theory we exit this loop if at the end of the check it is still
+
+	if not is_inside_tree():
+		return
+
+	#
+
+#halper
+func toggleMainCollision(b: bool) -> void:
+	rigid.collision_layer = 0 if b else 2
+	rigid.collision_mask = 0 if b else 1
+	rigid.freeze = b
