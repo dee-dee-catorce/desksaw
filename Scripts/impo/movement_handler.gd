@@ -659,7 +659,7 @@ func limbsToVisual():
 	if not limbsFlipped:
 		return false
 	for b in limbs:
-		if not isInstanceValidMid(b): # more sever stuff that will serve ZEROOOOOOOO purpose until i implement hurting the guys
+		if not GlobalVariable.isInstanceValidMid(b): # more sever stuff that will serve ZEROOOOOOOO purpose until i implement hurting the guys
 			continue
 		metaFlip(b, b.global_transform)
 	limbsFlipped = false
@@ -667,20 +667,12 @@ func limbsToVisual():
 
 
 #
-func isInstanceValidMid(thing: Variant) -> bool:
-	if thing == null:
-		return false
-	if not is_instance_valid(thing):
-		return false
-
-	if thing is Node and thing.is_queued_for_deletion():
-		return false
-	return true
+func undoFlipAll(s: Array[Sprite2D]):
 
 func _setJointsMirrored(isMirror: bool) -> void:
 	for e in jointsArr:
 		var j = e.joint
-		if not isInstanceValidMid(j) or not isInstanceValidMid(e.a):
+		if not GlobalVariable.isInstanceValidMid(j) or not GlobalVariable.isInstanceValidMid(e.a):
 			continue
 
 		#joint go where a is

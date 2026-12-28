@@ -7,9 +7,8 @@ var minmood = gbData.settings.get("minMood", -100)
 @onready
 var maxmood = gbData.settings.get("maxMood", 100)
 
-var mood: float
-var petId: String = ""
-var pet
+
+
 
 ### Other Node Access. This will be pasted among every behavior node
 
@@ -21,6 +20,12 @@ var hunger = get_parent().hungerHandler # look for "hungry"
 #theoretical limb handler here
 #theoretical trust handler here.
 
+
+
+
+var mood: float
+var petId: String = ""
+var pet
 """
 notes:
     negative feedback loop
@@ -47,13 +52,17 @@ class Factor:
 
 
 var factors: Array[Factor] = [] # store them
-var factorDecayAmount: float = 1.0 # just incase i want to
 
-# this should always be in -1 to 1. this should also be calculated from other stats. (hunger, tiredness).
+
+
+# this should aways be in -1 to 1. this should also be calculated from other stats. (hunger, tiredness).
 var naturalCorrection: float
 
 # calculated from factors
 var positiveFactors: float
+
+
+
 
 ### probably have some variation of these in every behavior node
 func loadFromSave(id: String) -> void:
@@ -79,16 +88,23 @@ func syncMood() -> void:
 # the calcs (calculator)
 
 
-func calcMoodTotal() -> float:
+func calcMoodTotal(mult:float) -> float:
+	if !isAlive():
+		return 0.0
+
 	mood = mood + (naturalCorrection * 0.05 * get_process_delta_time())
 	mood = clampf(mood, minmood, maxmood)
 	var newTotal: float = mood + calcPositiveFeedBackLoop()
 	newTotal = snappedf(newTotal, 0.1)
-	return clampf(newTotal, minmood, maxmood)
+	return clampf(newTotal, minmood, maxmood) * mult
 
 #calculate naturalCorrection
 func calcNaturalCorrection() -> void:
+
 	#done in desmos
+	if !isAlive():
+		return
+
 	var normalizationFactor = 1
 	var outsideVariableCalc = (2 *
 	(0.35 * (1 - getTiredness() / 100.0) +0.65 * 
@@ -109,6 +125,8 @@ func calcNaturalCorrection() -> void:
 func calcPositiveFeedBackLoop() -> float:
 	#get all factors and then calculate
 	#age them first so the dead ones dont get a vote
+	if !isAlive():
+		return 0.0
 	var activeFactors: Array[Factor] = factorDecay(factors)
 	factors = activeFactors
 
@@ -117,15 +135,13 @@ func calcPositiveFeedBackLoop() -> float:
 
 	for i in activeFactors:
 		#calc
-		#var safeStrength: float = maxf(i.strength, 0.0)
 		var fade: float = i.duration / maxf(i.startDuration, 0.001)
 		var fadedAmount: float = i.amount * fade
 		var fadedStrength: float = maxf(i.strength, 0.0) * fade
+		#i was toying around with this and it felt ehhh so decrease influence as duration gets lower over the previous way it work
 
-		#var push: float = i.amount * safeStrength
 		weightedTotal = weightedTotal + (fadedAmount * fadedStrength)
 		strengthTotal = strengthTotal + fadedStrength
-		#i was toying around with this and it felt ehhh so decrease influence as duration gets lower
 
 
 	var pos: float = 0.0
@@ -137,7 +153,6 @@ func calcPositiveFeedBackLoop() -> float:
 
 	positiveFactors = pos
 	return pos
-
 
 ###
 
@@ -177,5 +192,5 @@ func getHunger() -> float:
 	# minimum, -35, maximum 100
 	return hunger.hungry
 
-
-#
+func isAlive() -> bool:
+	return self.get_parent().isAlive

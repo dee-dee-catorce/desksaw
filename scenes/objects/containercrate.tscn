@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://byi06muelj7dr" path="res://Scripts/nimpo/properties.gd" id="4_2l4mf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yourn"]
-size = Vector2(192, 196)
+size = Vector2(192, 194)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xu5n6"]
 shader = ExtResource("1_ftr1d")
@@ -28,16 +28,13 @@ metadata/Category = "object"
 scale = Vector2(0.5, 0.5)
 
 [node name="Yeah" type="CollisionShape2D" parent="Detector" unique_id=273356045]
+scale = Vector2(1, 0.99)
 shape = SubResource("RectangleShape2D_yourn")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=673930975]
 material = SubResource("ShaderMaterial_xu5n6")
 scale = Vector2(4, 4)
 texture = ExtResource("2_ftr1d")
-
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=123731701]
-scale = Vector2(0.5, 0.5)
-shape = SubResource("RectangleShape2D_yourn")
 
 [node name="draggable" type="Node" parent="." unique_id=786882799 node_paths=PackedStringArray("sprite")]
 script = ExtResource("3_1vmdq")
@@ -53,3 +50,7 @@ propertyTable = {
 "object": true,
 "replenishIfConsumable": 0.0
 }
+
+[node name="Yeah" type="CollisionShape2D" parent="." unique_id=1968648462]
+scale = Vector2(0.495, 0.495)
+shape = SubResource("RectangleShape2D_yourn")

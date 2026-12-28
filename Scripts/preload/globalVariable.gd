@@ -149,3 +149,15 @@ func pickFolder(filter: String = "*.JSON"):
 func _process(_d: float) -> void:
 	if Input.is_action_just_pressed("Open Terminal"):
 		TerminalOpenPressed.emit(true)
+
+
+
+func isInstanceValidMid(thing: Variant) -> bool:
+	if thing == null:
+		return false
+	if not is_instance_valid(thing):
+		return false
+
+	if thing is Node and thing.is_queued_for_deletion():
+		return false
+	return true

@@ -3,12 +3,14 @@
 	"sawTemplate": {
 		"skin": "Default",
 		"nickname": "",
+		"trauma": 5.0,
 		"mood": 20.0,
 		"hunger": 90.0,
-		"health": 100.0,
-		"trust": 10.0,
+		"BrainHealth": 100.0,
+		"trust": 0.0,
 		"tired": 0.0,
 		"bodyCondition": {
+			"disfigured": false,
 			"head": {
 				"condition": 100,
 				"isBroken": false,
@@ -71,6 +73,7 @@
 		"isDead": false,
 		"dangerVal": {},
 		"expieSpawnSize": 1.0
+		
 	},
 	"nextPetId": 1.0,
 	"firstLaunch": true,
