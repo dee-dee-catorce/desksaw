@@ -34,6 +34,7 @@
 [ext_resource type="Script" uid="uid://bmc5ssn6i83yj" path="res://Scripts/impo/stat_watcher.gd" id="31_873iu"]
 [ext_resource type="Script" uid="uid://yi34xjk1bc2h" path="res://Scripts/impo/yap_handler.gd" id="34_9p4qw"]
 [ext_resource type="Script" path="res://Scripts/nimpo/trauma_handler.gd" id="34_hhi1k"]
+[ext_resource type="Script" uid="uid://i407oia0omvs" path="res://Scripts/impo/sawianBehaviour/ragdollHandler.gd" id="35_v3kb4"]
 
 [sub_resource type="Animation" id="Animation_d7061"]
 length = 0.001
@@ -3089,27 +3090,6 @@ bodyRoot = NodePath("../../RigidBodies")
 [node name="sleepManager" type="Node" parent="behavior" unique_id=1541872715]
 script = ExtResource("22_dvaus")
 
-[node name="movementHandler" type="Node" parent="behavior" unique_id=1365880428 node_paths=PackedStringArray("skeleton", "rigid", "rigidtorso", "animplay", "eyes", "tail", "skelparent", "headIk", "headIkControl", "normal", "sitting", "layingdown", "floorRay", "wallDetect", "heightDetect", "defheadnose", "pinNode")]
-script = ExtResource("18_ry0af")
-skeleton = NodePath("../../RigidBodies/skeleton/Skeleton2D")
-rigid = NodePath("../../RigidBodies")
-rigidtorso = NodePath("../../RigidBodies/LowTorso")
-animplay = NodePath("../../AnimationPlayer")
-eyes = NodePath("../../RigidBodies/Head/EyeSprite")
-tail = NodePath("../../RigidBodies/skeleton/Skeleton2D/hip/Tail")
-skelparent = NodePath("../../RigidBodies/skeleton")
-headIk = NodePath("../../RigidBodies/skeleton/Skeleton2D/hip/IKNodes/IKHead")
-headIkControl = NodePath("../../RigidBodies/skeleton/Skeleton2D/SoupMod/UpperBody/SoupLookAt")
-normal = NodePath("../../RigidBodies/normal")
-sitting = NodePath("../../RigidBodies/sit")
-layingdown = NodePath("../../RigidBodies/laydown")
-floorRay = NodePath("../../RigidBodies/skeleton/Skeleton2D/FloorDetect")
-wallDetect = NodePath("../../RigidBodies/skeleton/Skeleton2D/WallDetect")
-heightDetect = NodePath("../../RigidBodies/skeleton/Skeleton2D/HeightDetect")
-defheadnose = NodePath("../../RigidBodies/skeleton/Skeleton2D/defaultheadpos")
-ragdollspeed = 900.0
-pinNode = NodePath("../../RigidBodies/PinJoints")
-
 [node name="faceHandler" type="Node" parent="behavior" unique_id=1808963628 node_paths=PackedStringArray("eyeNode", "headNode", "loadedspritesData", "dialogue", "backtoggle")]
 script = ExtResource("20_l2ler")
 eyeNode = NodePath("../../RigidBodies/Head/EyeSprite")
@@ -3147,6 +3127,38 @@ script = ExtResource("31_873iu")
 
 [node name="traumaHandler" type="Node" parent="behavior" unique_id=359554613]
 script = ExtResource("34_hhi1k")
+
+[node name="ragdollHandler" type="Node" parent="behavior" unique_id=617660538 node_paths=PackedStringArray("pinNode", "moveSys", "skeleton", "rigid", "rigidtorso", "animplay", "skelparent", "normal")]
+script = ExtResource("35_v3kb4")
+pinNode = NodePath("../../RigidBodies/PinJoints")
+moveSys = NodePath("../movementHandler")
+skeleton = NodePath("../../RigidBodies/skeleton/Skeleton2D")
+rigid = NodePath("../../RigidBodies")
+rigidtorso = NodePath("../../RigidBodies/LowTorso")
+animplay = NodePath("../../AnimationPlayer")
+skelparent = NodePath("../../RigidBodies/skeleton")
+normal = NodePath("../../RigidBodies/normal")
+
+[node name="movementHandler" type="Node" parent="behavior" unique_id=1365880428 node_paths=PackedStringArray("skeleton", "rigid", "rigidtorso", "animplay", "eyes", "tail", "skelparent", "headIk", "headIkControl", "normal", "sitting", "layingdown", "floorRay", "wallDetect", "heightDetect", "defheadnose", "pinNode")]
+script = ExtResource("18_ry0af")
+skeleton = NodePath("../../RigidBodies/skeleton/Skeleton2D")
+rigid = NodePath("../../RigidBodies")
+rigidtorso = NodePath("../../RigidBodies/LowTorso")
+animplay = NodePath("../../AnimationPlayer")
+eyes = NodePath("../../RigidBodies/Head/EyeSprite")
+tail = NodePath("../../RigidBodies/skeleton/Skeleton2D/hip/Tail")
+skelparent = NodePath("../../RigidBodies/skeleton")
+headIk = NodePath("../../RigidBodies/skeleton/Skeleton2D/hip/IKNodes/IKHead")
+headIkControl = NodePath("../../RigidBodies/skeleton/Skeleton2D/SoupMod/UpperBody/SoupLookAt")
+normal = NodePath("../../RigidBodies/normal")
+sitting = NodePath("../../RigidBodies/sit")
+layingdown = NodePath("../../RigidBodies/laydown")
+floorRay = NodePath("../../RigidBodies/skeleton/Skeleton2D/FloorDetect")
+wallDetect = NodePath("../../RigidBodies/skeleton/Skeleton2D/WallDetect")
+heightDetect = NodePath("../../RigidBodies/skeleton/Skeleton2D/HeightDetect")
+defheadnose = NodePath("../../RigidBodies/skeleton/Skeleton2D/defaultheadpos")
+ragdollspeed = 900.0
+pinNode = NodePath("../../RigidBodies/PinJoints")
 
 [connection signal="body_entered" from="RigidBodies/Head/Dect" to="behavior/detRadius" method="_on_dect_body_entered"]
 [connection signal="body_exited" from="RigidBodies/Head/Dect" to="behavior/detRadius" method="_on_dect_body_exited"]

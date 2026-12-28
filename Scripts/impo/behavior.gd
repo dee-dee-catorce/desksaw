@@ -341,6 +341,8 @@ PLEASE FUCKING RECODE BOTH OF THESE
 
 """
 
+
+#deprecate
 func shock() -> void:
 	if shocked:
 		return

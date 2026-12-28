@@ -28,6 +28,9 @@ recoding rn nvm
 @onready var traumaHandler = $traumaHandler # new
 @onready var settings = gbData.settings
 
+
+
+
 #@onready var pet_timer: Timer = $petTimer #probably a better way to do this... vilebeggar...
 
 @onready var wrapper = self.get_parent().get_parent()
