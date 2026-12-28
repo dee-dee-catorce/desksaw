@@ -98,13 +98,17 @@ func syncNode() -> void:
 	pet["mood"] = mood
 	gbData.data["saw"][petId]["mood"] = mood
 
-	gbData.savetodisk("user://SAVE.json", gbData.data)
-
 ###
 
 # the calcs (calculator)
 
-func calcMoodTotal(delta: float, mult: float):
+func fullCalcTrauma(delta: float, mult: float) -> float:
+	if gbData.settings.get("lobotomize", true) or !isAlive():
+		return 0.0
+	else:
+		return calcMoodTotal(delta, mult)
+
+func calcMoodTotal(delta: float, mult: float) -> float:
 	if !isAlive():
 		return 0.0
 	mood = mood + (naturalCorrection * 0.05 * mult * delta)
@@ -112,6 +116,7 @@ func calcMoodTotal(delta: float, mult: float):
 	var eventPush: float = calcPositiveFeedBackLoop(delta) * mult
 	var newTotal: float = snappedf(mood + eventPush, 0.1)
 	moodTotal = clampf(newTotal, minmood, maxmood)
+	return moodTotal
 
 
 
@@ -136,10 +141,7 @@ func calcNaturalCorrection() -> void:
 	var outsideVariableCalc = (2 *
 	(0.35 * (1 - getTiredness() / 100.0) + 0.65 *
 	#hunger
-	((getHunger() + 35) / 125.0)) *
-	#trauma
-
-	-1)
+	((getHunger() + 35) / 145.0))-1)
 	# f(x)=2(0.35(1-t/100)+0.65((h+35)/135))-1
 
 	outsideVariableCalc = clamp(outsideVariableCalc, -normalizationFactor, normalizationFactor)
@@ -182,15 +184,11 @@ func calcPositiveFeedBackLoop(delta: float) -> float:
 
 func clearAllPosFactor():
 	#nullify all positive factos
-	for i in factors:
-		if i.amount >= 0.0:
-			factors.erase(i)
+	factors.assign(factors.filter(func(i): return i.amount < 0.0))
 
 func clearAllNegativeFactor():
 	#nullify all negative factos
-	for i in factors:
-		if i.amount <= 0.0:
-			factors.erase(i)
+	factors.assign(factors.filter(func(i): return i.amount > 0.0))
 
 
 ### helpers
@@ -227,13 +225,13 @@ func getTrauma() -> float:
 	#assuming the node heirarchy stays the same through this recode.
 	#if this is higher it will negatively impact mood
 	#maximum, 100
-	return sleepHandler.tiredness
+	return $"../traumaHandler".traumaTotal
 
 func getHunger() -> float:
 	#assuming the node heirarchy stays the same through this recode.
 	#if this is lower it will negatively impact mood
 	# minimum, -35, maximum 100
-	return hunger.hungry
+	return hunger.hunger
 
 func isAlive() -> bool:
 	return self.get_parent().isAlive

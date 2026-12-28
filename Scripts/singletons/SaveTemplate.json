@@ -6,10 +6,14 @@
 		"trauma": 5.0,
 		"mood": 20.0,
 		"hunger": 90.0,
-		"BrainHealth": 100.0,
+		"brainHealth": 100.0,
+		"pain": 0.0,
 		"trust": 0.0,
 		"tired": 0.0,
+
+		
 		"bodyCondition": {
+			"sleeping": false,
 			"disfigured": false,
 			"head": {
 				"condition": 100,
@@ -70,7 +74,9 @@
 		"item": "",
 		"firstime": 0.0,
 		"interactions": false,
-		"isDead": false,
+		"isAlive": true,
+		"isSleep": false,
+		"isRagdolled": false,
 		"dangerVal": {},
 		"expieSpawnSize": 1.0
 		

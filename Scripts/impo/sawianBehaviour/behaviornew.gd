@@ -49,11 +49,24 @@ var moodSensitivity: float
 
 var fuckYou
 var petId
+var pet
+
 
 var syncTimer: float = 5.0 #just in case if it caused any significant
 #performance problems, it shouldnt but IF it does
 
 
+### bullshit
+var isTired: bool= false
+var beingDragged: bool = false
+
+var wander: bool = true
+var attention: Node2D = null
+
+###  stuff to be loaded by the save file.
+var isRagdolled: bool = false
+var isBored: bool = false
+var isSleep: bool = false
 #big one
 var isAlive: bool = false  #this can be ticked back off at any time to stop all body processes
 
@@ -96,27 +109,41 @@ func _initalSpawn() -> void:
 	hungerHandler.loadFromSave(petId)
 	sleepHandler.loadFromSave(petId)
 	#load limbs
-	#we are ready
-	isAlive = true
+
+	#ex
+	isSleep = loadFromSaveL("isSleep", true)
+	isRagdolled = loadFromSaveL("isRagdolled", true)
+
+	#load body state
+
+	#await something
+	#check if we are alive we are ready
+	isAlive = loadFromSaveL("isAlive", true)
+	syncNodes()
+
 
 
 func _process(delta: float) -> void:
 	if isAlive:
 		#body stats go first so the total dont use old numbers
 		moodSys.calcNaturalCorrection()
-		moodSys.calcMoodTotal(delta, moodSensitivity) #effected by type
-		traumaHandler.calcTraumaTotal(delta, moodSensitivity)
-
+		moodSys.fullCalcTrauma(delta, moodSensitivity) #effected by type
+		traumaHandler.fullCalcTrauma(delta, moodSensitivity)
+		hungerHandler.hunger = hungerHandler.fullCalcHunger(delta, hungerTick)
 
 func syncNodes() -> void:
 	while get_tree() and isAlive:
 
 		moodSys.syncNode()
+		hungerHandler.syncNode()
+		traumaHandler.syncNode()
+		gbData.savetodisk("user://SAVE.json", gbData.data)
 
 		await get_tree().create_timer(syncTimer).timeout
 
 
-#these serve no real purpose other than for easy access from other nodes
+### these serve no real purpose other than for easy access from other nodes
+#accesors
 func getMood() -> float:
 	return moodSys.moodTotal
 
@@ -124,4 +151,10 @@ func getTrauma() -> float:
 	return traumaHandler.traumaTotal
 
 func getHunger() -> float:
-	return hungerHandler.hungry
+	return hungerHandler.hunger
+
+
+### for when we want to load a data that doesnt have its own node
+func loadFromSaveL(dataName: String, defaultValue: Variant = null) -> Variant:
+	var t: Dictionary = gbData.data["saw"].get(petId, {})
+	return t.get(dataName, defaultValue)

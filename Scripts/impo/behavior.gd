@@ -93,6 +93,7 @@ var isDead := false
 
 var getUpTimer := 5.0
 
+
 ##How long does it take for the sawian to send dialogue after getting up.
 
 var getUpTimerMsg := 1.5

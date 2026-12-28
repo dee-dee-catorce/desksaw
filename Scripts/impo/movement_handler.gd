@@ -1,5 +1,6 @@
-#looks like SOMEONE messed up while resolving merging conflicts
+#BIG. FAT, AND UGLY!
 
+#I NEVER WANT TO TOUCH IT AGAIN!!!!!
 extends Node
 @export var skeleton: Skeleton2D
 @export var rigid: RigidBody2D

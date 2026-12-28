@@ -7,7 +7,9 @@ var traumaTotal: float
 var petId: String = ""
 var pet
 
-var tDecayTime = 50 # 50 seconds = - 1 trauma line
+var minTrauma: = 0.0
+var maxTrauma: = 100.0
+var tDecayTime: = 50.0 # 50 seconds = - 1 trauma line
 ### probably have some variation of these in every behavior node
 func loadFromSave(id: String) -> void:
 	petId = id
@@ -16,19 +18,21 @@ func loadFromSave(id: String) -> void:
 
 func syncNode() -> void:
 	pet["trauma"] = traumaTotal
-
 	gbData.data["saw"][petId]["trauma"] = traumaTotal
-	gbData.savetodisk("user://SAVE.json", gbData.data)
 
-func calcTraumaTotal(delta: float, mult: float) -> void:
-	if !isAlive():
-		return
-
+func calcTraumaTotal(delta: float, mult: float) -> float:
 	var t: float = tDecayTime
 	if traumaTotal >= 90.0:
 		t = tDecayTime * 2.5 # really traumatized expies are harder to console
-	traumaTotal = maxf(traumaTotal - (delta * mult / t), 0.0)
 
+	traumaTotal = clampf(traumaTotal - (delta * mult / t), minTrauma, maxTrauma)
+	return traumaTotal
+
+func fullCalcTrauma(delta: float, mult: float) -> float:
+	if gbData.settings.get("lobotomize", true) or !isAlive():
+		return 0.0
+	else:
+		return calcTraumaTotal(delta, mult)
 
 func isAlive() -> bool:
 	return self.get_parent().isAlive
