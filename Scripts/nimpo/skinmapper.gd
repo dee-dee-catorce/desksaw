@@ -7,7 +7,8 @@ var currtextures: Array = []
 @export
 var alltextures: Array = []
 #paths
-signal mappe(currtextures: Dictionary)
+
+signal mappe(currtextures: Array)
 var resPath = "res://assets/Body/"
 var userSkinPath = GlobalVariable.userSkinPath
 #furry girlfirend 
@@ -26,11 +27,11 @@ func mapSkin():
 	var dir = DirAccess.open(userSkinPath)
 	if dir:
 		dir.list_dir_begin()
-		var file_name = dir.get_next()
-		while file_name != "":
-			if not dir.current_is_dir() and file_name.get_extension().to_lower() == "png":
-				skinFileNames[file_name] = true
-			file_name = dir.get_next()
+		var fileName = dir.get_next()
+		while fileName != "":
+			if not dir.current_is_dir() and fileName.get_extension().to_lower() == "png":
+				skinFileNames[fileName] = true
+			fileName = dir.get_next()
 		dir.list_dir_end()
 
 	if skinFileNames.size() == 0:
@@ -40,6 +41,8 @@ func mapSkin():
 		sprite.flip_v = false
 		var appliedTex = swapTex(sprite, skinFileNames)
 		if appliedTex:
+			# remembering owner because two limbs can shares one picture file
+			appliedTex["bodyPart"] = String(sprite.get_parent().name)
 			currtextures.append(appliedTex)
 
 	mappe.emit(currtextures)
@@ -50,26 +53,26 @@ func swapTex(sprite: Sprite2D, skinFileNames: Dictionary):
 	if tex == null:
 		return null
 
-	var file_name = tex.resource_path.get_file()
+	var fileName = tex.resource_path.get_file()
 
-	if not skinFileNames.has(file_name):
+	if not skinFileNames.has(fileName):
 		return {
-			"name": file_name,
+			"name": fileName,
 			"texture": tex
 		}
 
-	var new_path = userSkinPath + file_name
-	var new_tex = loadUserTex(new_path)
+	var newPath = userSkinPath + fileName
+	var newTex = loadUserTex(newPath)
 
-	if new_tex:
-		sprite.texture = new_tex
+	if newTex:
+		sprite.texture = newTex
 		return {
-			"name": file_name,
-			"texture": new_tex
+			"name": fileName,
+			"texture": newTex
 		}
 
 	return {
-		"name": file_name,
+		"name": fileName,
 		"texture": tex
 	}
 var textureCache:Dictionary[String, Texture2D]
@@ -133,10 +136,10 @@ func loadAllTextures():
 		if entry.ends_with(".JSON"):
 			continue
 		var tex: Resource
-		var user_tex = loadUserTex(userSkinPath + file)
+		var userTex = loadUserTex(userSkinPath + file)
 
-		if user_tex is Texture2D:
-			tex = user_tex
+		if userTex is Texture2D:
+			tex = userTex
 		else:
 			tex = load(resPath + file)
 

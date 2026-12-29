@@ -28,6 +28,8 @@ recoding rn nvm
 @onready var statUpd = $statWatcher # fine
 
 @onready var traumaHandler = $traumaHandler # new
+
+@onready var bodyIntegrityHandler = $bodyIntegrityHandler # new
 @onready var settings = gbData.settings
 
 
@@ -75,6 +77,7 @@ var isRagdolled: bool = false
 var isBored: bool = false
 var isSleep: bool = false
 var trust: float = 0
+var brainHealth: float = 0
 #big one
 var isAlive: bool = false  #this can be ticked back off at any time to stop all body processes
 
@@ -116,6 +119,7 @@ func _initalSpawn() -> void:
 	moodSys.loadFromSave(petId)
 	hungerHandler.loadFromSave(petId)
 	sleepHandler.loadFromSave(petId)
+	bodyIntegrityHandler.loadFromSave(petId)
 	#load limbs
 
 	#ex
@@ -145,6 +149,7 @@ func syncNodes() -> void:
 		moodSys.syncNode()
 		hungerHandler.syncNode()
 		traumaHandler.syncNode()
+		bodyIntegrityHandler.syncNode()
 		gbData.savetodisk("user://SAVE.json", gbData.data)
 
 		
@@ -172,6 +177,14 @@ func getHunger() -> float:
 
 func getTrust() -> float:
 	return trust
+
+
+#if "Head" is broken or brainhealth is < 90
+func isAbleToSpeakProperly() -> bool:
+	var speak: bool
+	var head = bodyIntegrityHandler.getPart("head")
+	if !head or head.isBroken or 
+	return 
 
 ### for when we want to load a data that doesnt have its own node
 func loadFromSaveL(dataName: String, defaultValue: Variant = null) -> Variant:

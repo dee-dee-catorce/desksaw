@@ -299,13 +299,13 @@ func _handleRagdoll() -> void:
 	toggleMainCollision(false)
 
 
-	#the loop. it remains true while the body is moving and checks every 10 seconds
+	#the loop. it remains true while the body is moving and checks every x seconds
 	while ((moveSys.rigidtorso.linear_velocity.length() > 10.0) and get_tree()):
 		if behavior.isBeingDragged:
 
 			behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowTrust
 			#we dont meet the preconditions\
-			if behavior.isBeingDraggedAndNotConfortable:
+			if isBeingDraggedAndNotConfortable:
 				#bitch
 				AudioManager.play_random(AudioManager.expie_whine)
 				behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowNoTrust
@@ -317,8 +317,18 @@ func _handleRagdoll() -> void:
 
 	if not is_inside_tree():
 		return
+	#enable collisions
+	toggleMainCollision(true)
 
-	#
+	if not moveSys.smoothGetup:
+		moveSys.rigid.global_position = moveSys.rigidtorso.global_position
+	#reenable ragdoll
+
+	behavior.isRagdolled = false
+	#final check 
+	if isBeingDraggedAndNotConfortable:
+		AudioManager.play_random(AudioManager.expie_whine)
+		behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowNoTrust
 
 #halper
 func toggleMainCollision(b: bool) -> void:
