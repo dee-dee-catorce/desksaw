@@ -18,12 +18,12 @@
 [ext_resource type="Script" uid="uid://b4u1tvhlw4d2g" path="res://addons/soupik/modifications/soup_look_at.gd" id="16_u43ru"]
 [ext_resource type="Script" uid="uid://c7ow8pxs33wgv" path="res://Scripts/impo/dragExp.gd" id="17_hjajk"]
 [ext_resource type="Theme" uid="uid://byc077a5abgew" path="res://assets/themes/dialogue.tres" id="18_towtu"]
-[ext_resource type="Script" uid="uid://bwycbhxscshio" path="res://Scripts/impo/behavior.gd" id="19_m86ms"]
+[ext_resource type="Script" path="res://Scripts/impo/behavior.gd" id="19_m86ms"]
 [ext_resource type="Script" uid="uid://cu82jmt2fea41" path="res://Scripts/nimpo/skinmapper.gd" id="20_q1c0u"]
-[ext_resource type="Script" uid="uid://7c5ffi5w6il5" path="res://Scripts/impo/sawianBehaviour/movement_handler.gd" id="21_phgrp"]
+[ext_resource type="Script" uid="uid://7c5ffi5w6il5" path="res://Scripts/impo/sawianBehaviour/LEGACY/movement_handler.gd" id="21_phgrp"]
 [ext_resource type="Script" uid="uid://pg0ohwt8ba8h" path="res://Scripts/impo/faceSys.gd" id="22_xyjwt"]
-[ext_resource type="Script" uid="uid://bhc642h64r7ev" path="res://Scripts/impo/moodSys.gd" id="23_pup0s"]
-[ext_resource type="Script" uid="uid://da7sjmfsmufll" path="res://Scripts/impo/dialogueManager.gd" id="24_xjam3"]
+[ext_resource type="Script" uid="uid://bhc642h64r7ev" path="res://Scripts/impo/sawianBehaviour/LEGACY/moodSys.gd" id="23_pup0s"]
+[ext_resource type="Script" uid="uid://da7sjmfsmufll" path="res://Scripts/impo/sawianBehaviour/LEGACY/dialogueManager.gd" id="24_xjam3"]
 
 [sub_resource type="Animation" id="Animation_d7061"]
 length = 0.001

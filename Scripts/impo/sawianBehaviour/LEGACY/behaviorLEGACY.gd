@@ -69,7 +69,7 @@ var sleepFlag := false
 var ragdollInProgress := false
 var petEmotionToken := 0
 
-var isSleeping := false
+var isSleep := false
 
 var isHungry := false
 
@@ -107,7 +107,6 @@ var petO15Flag = false
 #ricktate in seconds for updating status
 
 
-
 var tick: float = 3.5
 
 # statnuode
@@ -131,7 +130,6 @@ enum emotionz {
 	normal, sad, sleep, tired, scared, panic, happy
 
 }
-
 
 
 var currentEmotion = emotionz.normal
@@ -219,7 +217,7 @@ func sleep():
 
 				moveSys.rigid.freeze = false
 
-				isSleeping = false
+				isSleep = false
 
 				moveSys.ragdoll(true)
 
@@ -256,7 +254,7 @@ func checker() -> void:
 		var sleepN = sleepHandler.sleepCheck()
 		var moodN = moodSys.moodCheck(0.5)
 
-		if not shocked and not isSleeping:
+		if not shocked and not isSleep:
 			currentEmotion = emotionz.normal
 
 			#sleep stuff
@@ -277,7 +275,7 @@ func checker() -> void:
 							dialogueSys.send()
 
 				if sleepN > 95.0:
-					isSleeping = true
+					isSleep = true
 					moveSys.rigidtorso.linear_velocity = Vector2.ZERO
 					#"sleeping")
 					sleep()
@@ -312,7 +310,7 @@ func checker() -> void:
 				isHungry = false
 
 		#update
-		if isSleeping:
+		if isSleep:
 			currentEmotion = emotionz.sleep
 		faceSys.setEmotion(emotionz.keys()[currentEmotion])
 		statUpd.stat.friendliness = $yapHandler.friendliness
@@ -377,13 +375,13 @@ func shock() -> void:
 		shocked = false
 
 func tempRagdoll() -> void:
-	if ragdollInProgress or isSleeping:
+	if ragdollInProgress or isSleep:
 		return
 	await _handleRagdoll(false)
 
 
 func petRagdoll() -> void:
-	if ragdollInProgress or isSleeping:
+	if ragdollInProgress or isSleep:
 		return
 	await _handleRagdoll(true)
 
@@ -401,7 +399,7 @@ func _handleRagdoll(fromPet: bool) -> void:
 
 	while is_inside_tree():
 		await get_tree().create_timer(getUpTimer + randf_range(0.0, 5.0)).timeout
-		if not is_inside_tree():ra
+		if not is_inside_tree(): ra
 			return
 
 		if beingDragged:
@@ -470,7 +468,7 @@ func passivetalk() -> void:
 
 			await get_tree().create_timer(randf_range(float(diaTimerMinimum), float(diaTimerMaximum))).timeout
 
-			if not beingDragged and not isSleeping and not shocked and not $yapHandler.isInteracting() and not dialogueSys.is_dialogue_playing():
+			if not beingDragged and not isSleep and not shocked and not $yapHandler.isInteracting() and not dialogueSys.is_dialogue_playing():
 				dialogueSys.pool = dialogueSys.data.Passive
 
 				match currentEmotion:
@@ -498,38 +496,6 @@ func passivetalk() -> void:
 
 #movement probably
 
-func wandering() -> void:
-	while get_tree():
-		if wander:
-			var restChance = randi_range(1, 7)
-			await get_tree().create_timer(1).timeout
-			if restChance == 1: moveSys.initswithc(moveSys.states.resting)
-
-			await get_tree().create_timer(randi_range(4, 8)).timeout
-
-			var center = GlobalVariable.screenWidth / 2.0
-
-			var ex = moveSys.rigid.global_position.x
-
-			var offset = ex - center
-
-			var th = GlobalVariable.screenWidth * 0.25
-
-			if offset > th:
-				moveSys.dir = -1
-
-			elif offset < -th:
-				moveSys.dir = 1
-
-			else:
-				moveSys.dir = randi_range(-1, 1)
-
-			await get_tree().create_timer(randf_range(.5, 2.0)).timeout
-
-			moveSys.dir = 0
-
-		else:
-			await get_tree().create_timer(randi_range(4, 8)).timeout
 
 #i dont know
 
@@ -562,7 +528,6 @@ func petReject() -> void:
 	pass
 
 
-
 func petLimb(limb: RigidBody2D) -> void:
 	if not is_instance_valid(limb):
 		return
@@ -575,7 +540,7 @@ func petLimb(limb: RigidBody2D) -> void:
 	else:
 		AudioManager.play_random(AudioManager.expie_whine, 0.25, 0, 1, true, 1, 'exp_pet')
 
-	if isSleeping or ragdolled or beingDragged:
+	if isSleep or ragdolled or beingDragged:
 		return
 
 	if moodSys.mood < -50.0:
@@ -632,7 +597,7 @@ func petLimb(limb: RigidBody2D) -> void:
 	petEmotionToken += 1
 	var token := petEmotionToken
 	await get_tree().create_timer(5.0).timeout
-	if is_inside_tree() and token == petEmotionToken and not shocked and not isSleeping:
+	if is_inside_tree() and token == petEmotionToken and not shocked and not isSleep:
 		currentEmotion = emotionz.normal
 		faceSys.setEmotion("normal")
 

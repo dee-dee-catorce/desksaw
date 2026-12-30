@@ -112,6 +112,7 @@
 		"STATS_HUNGER_TEXT": "Hunger",
 		"STATS_SLEEP_TEXT": "Tiredness",
 		"STATS_FRIENDLINESS_TEXT": "Friendliness",
+		"STATS_DECEASED_TEXT": "DECEASED",
 		"PLACEMODE_SPAWN": "LMB to spawn object",
 		"PLACEMODE_EXIT": "RMB to exit build mode",
 		"PLACEMODE_ROTATE": "Q/E to rotate object",

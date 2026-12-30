@@ -3,7 +3,7 @@ extends Node
 var hunger: float = 0.0
 @export var mouth: RapierArea2D
 
-@onready var dialogue = self.get_parent().dialogueSys
+@export var dialogue: Node
 var maxhunger := 110.0
 var minhunger := -35.0
 #@onready var trust: float = gbData.data.save.trust
@@ -27,7 +27,7 @@ func syncNode() -> void:
 
 
 func calcHunger(delta: float, mult: float) -> float:
-	hunger = clampf(hunger - (delta / 1000.0) * mult, minhunger, maxhunger)
+	hunger = clampf(hunger - (delta / 100.0) * mult, minhunger, maxhunger)
 	return hunger
 
 
@@ -35,7 +35,7 @@ func fullCalcHunger(delta: float, mult: float) -> float:
 	if gbData.settings.get("lobotomize", true) or !isAlive():
 		return maxhunger
 	else:
-		return calcHunger(delta, mult)
+		return snappedf(calcHunger(delta, mult), 0.1)
 
 #not good exactly but they are fine and work good
 
@@ -50,7 +50,7 @@ func _onItemEnter(body: Node2D) -> void:
 		return
 	if foodDb == true:
 		return
-	if get_parent().isSleeping or get_parent().shocked or get_parent().ragdolled:
+	if get_parent().isSleep or get_parent().isShocked or get_parent().isRagdolled:
 		return
 	if not body.has_node("properties"):
 		return

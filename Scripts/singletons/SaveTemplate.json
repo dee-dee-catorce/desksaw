@@ -11,24 +11,7 @@
         "tired": 0.0,
         "sleeping": false,
         "disfigured": false,
-        "pain": 0.0,
-        "bodyCondition": {
-            "head": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "thorax": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "abdomen": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "backUpperArm": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "backForearm": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "backHand": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "frontUpperArm": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "frontForearm": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "frontHand": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "backThigh": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "backCrus": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "backFoot": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "frontThigh": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "frontCrus": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false },
-            "frontFoot": { "skinHealth": 100, "muscleHealth": 100, "isBroken": false, "isAmputated": false }
-        },
+        "pain": 0.0,        
         "item": "",
         "firstime": 0.0,
         "interactions": false,
@@ -36,7 +19,101 @@
         "isSleep": false,
         "isRagdolled": false,
         "dangerVal": {},
-        "expieSpawnSize": 1.0
+        "expieSpawnSize": 1.0,
+
+        "bodyCondition": {
+            "head": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "thorax": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "abdomen": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "backUpperArm": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "backForearm": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "backHand": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "frontUpperArm": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "frontForearm": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "frontHand": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "backThigh": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "backCrus": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": true
+            },
+            "backFoot": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "frontThigh": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "frontCrus": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            },
+            "frontFoot": {
+                "skinHealth": 100,
+                "muscleHealth": 100,
+                "isBroken": false,
+                "isAmputated": false
+            }
+        }
+
     },
     "nextPetId": 1.0,
     "firstLaunch": true,

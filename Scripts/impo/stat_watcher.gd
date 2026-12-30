@@ -44,5 +44,20 @@ func _get_translation(key: String) -> String:
 			return key
 
 
-func _process(_delta: float) -> void:
+func diedofdeath() -> void:
+	stat = {}
+	var ilist = window.statList
+	var textTemplate = window.statTextNode
+
+	for child in ilist.get_children():
+		if child != textTemplate:
+			child.queue_free()
+	
+
+	var new_stat = textTemplate.duplicate()
+		
+
+	new_stat.show()
+	new_stat.text = tr("STATS_DECEASED_TEXT")
+	ilist.add_child(new_stat)
 	pass

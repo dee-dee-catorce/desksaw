@@ -57,7 +57,7 @@ var dir: float = 0.0
 var wander = true
 var friction: float = 1.0
 var speedacc: float = 20.0
-var maxspeed: float = 240.0 # you will understand what the one is for later
+@export var maxspeed: float = 240.0 # you will understand what the one is for later
 var maxspeedMult: float = 10.0
 #i literally forgot what the one was for
 var jumpPowCap: float = -600.0
@@ -74,7 +74,7 @@ const ACCEL := 2600.0 # px/s^2 on the ground: ~90 % of the walking speed in ~0.2
 const AIR_ACCEL := 900.0 # px/s^2 in the air: weaker control, like in CU
 const SLOWDOWN := 0.18 # share of the speed lost every physics step when not walking or turning around (half of it in the air)
 const JUMP_MULT := 1.22 # jump velocity x1.22 = jump height x1.5
-const ANIM_MULT := 0.945 # steps a bit slower, so the feet don't look faster than the body
+const ANIM_MULT := 1 # steps a bit slower, so the feet don't look faster than the body
 const COYOTE_TIME := 0.11 # s - a jump still works this long after walking off an edge (CU uses the same)
 var _sinceGrounded := 0.0 # s since the floor ray last touched the floor
 
@@ -220,7 +220,7 @@ func initswithc(state: states):
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
 			
-			self.get_parent().bored = false
+			self.get_parent().isBored = false
 			animplay.play_eased("idleagain")
 		#	print("idle")
 			pass
@@ -244,8 +244,6 @@ func initswithc(state: states):
 		states.resting:
 			#yeah so i gotta rewrite this fuck my life fuck casualties unknown i cant wait to add health systems so i can kill these fucks
 			#print("resting")
-			if get_parent().moodSys.mood < get_parent().moodSys.verySad:
-				return
 			self.get_parent().wander = false
 			
 			
@@ -254,7 +252,7 @@ func initswithc(state: states):
 
 			for i in range(resttime, 0, -1):
 				await get_tree().create_timer(1).timeout
-				get_parent().bored = checkIfBored()
+				get_parent().isBored = checkIfBored()
 			#	print(uninterestedTime)
 				#print(get_parent().bored)
 
@@ -665,7 +663,6 @@ func limbsToVisual():
 		metaFlip(b, b.global_transform)
 	limbsFlipped = false
 	return true
-
 
 
 func _setJointsMirrored(isMirror: bool) -> void:

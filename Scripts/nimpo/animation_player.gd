@@ -1,7 +1,7 @@
 class_name EasedAnimationPlayer
 
 #FUCK YOU
-extends AnimationPlayer#
+extends AnimationPlayer #
 
 #nvm
 
@@ -84,7 +84,6 @@ func play_eased(anim, customBlend = -1.0, customSpeed = 1.0, fromEnd = false):
 		EaseType EASE_OUT_IN = 3
 
 		A combination of EASE_IN and EASE_OUT. The interpolation is fastest at both ends.
-
 
 
 	"""

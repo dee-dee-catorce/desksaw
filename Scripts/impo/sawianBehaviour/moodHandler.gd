@@ -106,7 +106,7 @@ func fullCalcTrauma(delta: float, mult: float) -> float:
 	if gbData.settings.get("lobotomize", true) or !isAlive():
 		return 0.0
 	else:
-		return calcMoodTotal(delta, mult)
+		return snappedf(calcMoodTotal(delta, mult), .1)
 
 func calcMoodTotal(delta: float, mult: float) -> float:
 	if !isAlive():
@@ -117,7 +117,6 @@ func calcMoodTotal(delta: float, mult: float) -> float:
 	var newTotal: float = snappedf(mood + eventPush, 0.1)
 	moodTotal = clampf(newTotal, minmood, maxmood)
 	return moodTotal
-
 
 
 func getStatusQuo() -> moodleThing:
@@ -141,7 +140,7 @@ func calcNaturalCorrection() -> void:
 	var outsideVariableCalc = (2 *
 	(0.35 * (1 - getTiredness() / 100.0) + 0.65 *
 	#hunger
-	((getHunger() + 35) / 145.0))-1)
+	((getHunger() + 35) / 145.0)) - 1)
 	# f(x)=2(0.35(1-t/100)+0.65((h+35)/135))-1
 
 	outsideVariableCalc = clamp(outsideVariableCalc, -normalizationFactor, normalizationFactor)
@@ -218,7 +217,7 @@ func getTiredness() -> float:
 	#assuming the node heirarchy stays the same through this recode.
 	#if this is higher it will negatively impact mood
 	#maximum, 100
-	return sleepHandler.tiredness
+	return sleepHandler.tired
 
 
 func getTrauma() -> float:

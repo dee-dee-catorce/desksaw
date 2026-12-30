@@ -255,7 +255,7 @@ func _on_body_part_input(_viewport: Node, event: InputEvent, _shape_idx: int, bo
 			var yap = behaviornode.get_node_or_null("yapHandler")
 			if yap != null and yap.isInteracting():
 				return
-			behaviornode.petLimb(body)
+			behaviornode.petHandler.petLimb(body)
 
 
 func _updateHoverState() -> void:
@@ -298,7 +298,7 @@ func _startDrag(body: RigidBody2D, mouse_pos: Vector2) -> void:
 	get_tree().current_scene.add_child(_dragger)
 
 	if behaviornode:
-		behaviornode.beingDragged = true
+		behaviornode.isBeingDragged = true
 
 	await get_tree().process_frame
 
@@ -319,7 +319,7 @@ func _stopDrag() -> void:
 	_dragged_body = null
 
 	if behaviornode:
-		behaviornode.beingDragged = false
+		behaviornode.isBeingDragged = false
 
 	if is_instance_valid(_dragger):
 		_dragger.queue_free()

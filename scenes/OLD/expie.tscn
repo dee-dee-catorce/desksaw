@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bv2bc4lt5v7hu" path="res://addons/godot-rapier2d/custom_nodes/rapier_pin_joint_2d.gd" id="2_ujaji"]
 [ext_resource type="Texture2D" uid="uid://npkviyjb3h34" path="res://scenes/OLD/Limblets/shin.png" id="3_6xt63"]
 [ext_resource type="Script" uid="uid://unwhnooi7g2c" path="res://addons/godot-rapier2d/custom_nodes/rapier_rigid_body_2d.gd" id="3_qcy87"]
-[ext_resource type="Script" uid="uid://bywm70l38861" path="res://Scripts/impo/otherManager.gd" id="4_5udqb"]
+[ext_resource type="Script" uid="uid://bywm70l38861" path="res://Scripts/impo/sawianBehaviour/LEGACY/otherManager.gd" id="4_5udqb"]
 [ext_resource type="Texture2D" uid="uid://r38d8wb5mgc5" path="res://scenes/OLD/Limblets/thighUPD.png" id="4_nio1u"]
 [ext_resource type="Script" uid="uid://qkv62uqdall2" path="res://Scripts/nimpo/consoleinstancer.gd" id="5_2fa61"]
 [ext_resource type="Texture2D" uid="uid://kuqu4noi17mv" path="res://scenes/OLD/Limblets/Calf.png" id="5_xtemb"]
@@ -17,9 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://c2gk0qhmg7k52" path="res://scenes/OLD/Limblets/FaceStuff/Heads.png" id="12_n43ul"]
 [ext_resource type="Texture2D" uid="uid://cwoted7wdudvw" path="res://scenes/OLD/Limblets/FaceStuff/Eyes.png" id="13_ascuj"]
 [ext_resource type="Texture2D" uid="uid://bu4f1rxb3rmc4" path="res://scenes/OLD/Limblets/Hands-Sheet.png" id="14_awfpc"]
-[ext_resource type="Script" uid="uid://da7sjmfsmufll" path="res://Scripts/impo/dialogueManager.gd" id="15_1v1w3"]
+[ext_resource type="Script" uid="uid://da7sjmfsmufll" path="res://Scripts/impo/sawianBehaviour/LEGACY/dialogueManager.gd" id="15_1v1w3"]
 [ext_resource type="Script" uid="uid://cburu6b4ckehs" path="res://addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd" id="15_qcy87"]
-[ext_resource type="Script" uid="uid://bhc642h64r7ev" path="res://Scripts/impo/moodSys.gd" id="16_1v1w3"]
+[ext_resource type="Script" uid="uid://bhc642h64r7ev" path="res://Scripts/impo/sawianBehaviour/LEGACY/moodSys.gd" id="16_1v1w3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qcy87"]
 

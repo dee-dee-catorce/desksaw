@@ -22,7 +22,7 @@ func sleepCheck():
 			tiredness = clamp(tiredness, mintired, maxtired)
 			pet.tired = tiredness
 
-			if !self.get_parent().isSleeping:
+			if !self.get_parent().isSleep:
 				tiredness += 0.15
 			gbData.savetodisk("user://SAVE.json", gbData.data)
 			pass

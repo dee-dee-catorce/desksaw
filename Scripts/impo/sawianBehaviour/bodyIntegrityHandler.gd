@@ -11,7 +11,7 @@ class BodyPart:
 	var skinHealth: int = 100
 	var muscleHealth: int = 100
 	var isBroken: bool = false
-
+	var isAmputated: bool = false
 
 var bodyParts: Dictionary = {
 	"head": BodyPart.new(),

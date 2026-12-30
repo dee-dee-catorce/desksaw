@@ -78,20 +78,19 @@ func typeOut(string: String, speed_multiplier: float = 1.0):
 
 func send(cooldown: float = 0.0, ignoreCooldown: bool = true) -> void:
 	if (not dialogueTimer.is_stopped() or isTyping) and not ignoreCooldown:
-		#print("THE EXPIE IS OVERSTIMULATED HE WON'T TALK")
 		return
-	if self.get_parent().isSleeping:
-	#	print("sleeping")
+	if self.get_parent().isSleep:
 		return
 	if pool.size() > 0:
 		var text: String = pool.pick_random()
 		var effectiveSpeed = speedMod
-
+		if !self.get_parent().isAbleToSpeakProperly():
+			text = TextWarper.manualTransform(text, "disfigure")
 
 		var res = TextWarper.checkTag(text, effectiveSpeed)
 
 		text = res[0]
-		effectiveSpeed= res[1]
+		effectiveSpeed = res[1]
 
 		typeOut(text, effectiveSpeed)
 

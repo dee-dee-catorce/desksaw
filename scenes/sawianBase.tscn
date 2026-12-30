@@ -22,20 +22,21 @@
 [ext_resource type="Script" uid="uid://b4u1tvhlw4d2g" path="res://addons/soupik/modifications/soup_look_at.gd" id="16_r1kx6"]
 [ext_resource type="Script" uid="uid://c7ow8pxs33wgv" path="res://Scripts/impo/dragExp.gd" id="17_6mwry"]
 [ext_resource type="Script" uid="uid://cu82jmt2fea41" path="res://Scripts/nimpo/skinmapper.gd" id="17_67p0r"]
-[ext_resource type="Script" uid="uid://7c5ffi5w6il5" path="res://Scripts/impo/movement_handler.gd" id="18_ry0af"]
-[ext_resource type="Script" uid="uid://da7sjmfsmufll" path="res://Scripts/impo/dialogueManager.gd" id="19_xvb24"]
+[ext_resource type="Script" uid="uid://da7sjmfsmufll" path="res://Scripts/impo/sawianBehaviour/LEGACY/dialogueManager.gd" id="19_xvb24"]
 [ext_resource type="Script" uid="uid://pg0ohwt8ba8h" path="res://Scripts/impo/faceSys.gd" id="20_l2ler"]
-[ext_resource type="Script" uid="uid://jnsq0pscs6et" path="res://Scripts/impo/sleep_manager.gd" id="22_dvaus"]
 [ext_resource type="Script" uid="uid://dyolr118cub1u" path="res://Scripts/impo/sawianBehaviour/behaviornew.gd" id="22_hhi1k"]
-[ext_resource type="Script" uid="uid://bhc642h64r7ev" path="res://Scripts/impo/moodSys.gd" id="22_un334"]
-[ext_resource type="Script" uid="uid://cmppv0optma7o" path="res://Scripts/impo/damageHandler.gd" id="25_3pkli"]
-[ext_resource type="Script" uid="uid://bvssnx7cofbpp" path="res://Scripts/impo/hunger_handler.gd" id="26_84wtd"]
+[ext_resource type="Script" uid="uid://cmppv0optma7o" path="res://Scripts/impo/sawianBehaviour/LEGACY/damageHandler.gd" id="25_3pkli"]
+[ext_resource type="Script" uid="uid://bguwyisvdap42" path="res://Scripts/impo/sawianBehaviour/sleepHandler.gd" id="25_8g0m8"]
+[ext_resource type="Script" uid="uid://bfm17158p0d0d" path="res://Scripts/impo/sawianBehaviour/moodHandler.gd" id="27_8g0m8"]
+[ext_resource type="Script" uid="uid://mjy8sbxfw46y" path="res://Scripts/impo/sawianBehaviour/hungerHandler.gd" id="29_8g0m8"]
 [ext_resource type="Script" uid="uid://dnk6vcggbqmhu" path="res://Scripts/impo/det_radius.gd" id="30_873iu"]
 [ext_resource type="Script" uid="uid://bmc5ssn6i83yj" path="res://Scripts/impo/stat_watcher.gd" id="31_873iu"]
 [ext_resource type="Script" uid="uid://yi34xjk1bc2h" path="res://Scripts/impo/yap_handler.gd" id="34_9p4qw"]
-[ext_resource type="Script" path="res://Scripts/nimpo/trauma_handler.gd" id="34_hhi1k"]
+[ext_resource type="Script" uid="uid://bqvmtgpqtkibc" path="res://Scripts/nimpo/trauma_handler.gd" id="34_hhi1k"]
+[ext_resource type="Script" uid="uid://bk2ld3hsnm568" path="res://Scripts/impo/sawianBehaviour/movementHandler.gd" id="35_8g0m8"]
 [ext_resource type="Script" uid="uid://i407oia0omvs" path="res://Scripts/impo/sawianBehaviour/ragdollHandler.gd" id="35_v3kb4"]
 [ext_resource type="Script" uid="uid://bu73px0bygfaa" path="res://Scripts/impo/sawianBehaviour/bodyIntegrityHandler.gd" id="36_8g0m8"]
+[ext_resource type="Script" uid="uid://dgomjdwc88wck" path="res://Scripts/impo/sawianBehaviour/petHandler.gd" id="37_w10rh"]
 
 [sub_resource type="Animation" id="Animation_d7061"]
 length = 0.001
@@ -2111,9 +2112,7 @@ metadata/expie = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=250617225]
 libraries/ = SubResource("AnimationLibrary_rri6f")
-playback_auto_capture_transition_type = 4
 playback_auto_capture_ease_type = 1
-playback_default_blend_time = 0.4
 blend_times = [&"fall", &"fall", 0.3, &"fall", &"idleagain", 0.4, &"fall", &"jump", 0.3, &"fall", &"moveB", 0.4, &"fall", &"moveF", 0.4, &"idleagain", &"fall", 0.3, &"idleagain", &"idleagain", 0.3, &"idleagain", &"jump", 0.3, &"idleagain", &"laydown1", 1.6, &"idleagain", &"laydown2", 1.6, &"idleagain", &"moveB", 0.3, &"idleagain", &"moveF", 0.3, &"idleagain", &"sit1", 1.2, &"idleagain", &"sit2", 1.2, &"jump", &"fall", 0.4, &"jump", &"idleagain", 0.5, &"jump", &"jump", 0.3, &"jump", &"moveB", 0.4, &"jump", &"moveF", 0.4, &"laydown1", &"idleagain", 2.0, &"laydown1", &"laydown2", 1.2, &"laydown1", &"sit1", 1.8, &"laydown1", &"sit2", 1.8, &"laydown2", &"idleagain", 2.0, &"laydown2", &"laydown1", 1.2, &"laydown2", &"sit1", 1.8, &"laydown2", &"sit2", 1.8, &"moveB", &"fall", 0.3, &"moveB", &"idleagain", 0.4, &"moveB", &"jump", 0.3, &"moveB", &"moveB", 0.3, &"moveB", &"moveF", 0.3, &"moveF", &"fall", 0.3, &"moveF", &"idleagain", 0.4, &"moveF", &"jump", 0.3, &"moveF", &"moveB", 0.3, &"moveF", &"moveF", 0.3, &"sit1", &"idleagain", 1.4, &"sit1", &"laydown1", 1.8, &"sit1", &"laydown2", 1.8, &"sit1", &"sit2", 1.2, &"sit2", &"idleagain", 1.4, &"sit2", &"laydown1", 1.8, &"sit2", &"laydown2", 1.8, &"sit2", &"sit1", 1.2]
 script = ExtResource("1_lxv65")
 
@@ -2517,7 +2516,6 @@ rotation = 2.88852
 shape = SubResource("CapsuleShape2D_y6net")
 
 [node name="frontHand" type="RigidBody2D" parent="RigidBodies" unique_id=712634110]
-visible = false
 position = Vector2(-3.9999766, -48.347145)
 rotation = -1.1533658e-05
 scale = Vector2(0.9999862, 0.9999862)
@@ -2703,6 +2701,7 @@ script = ExtResource("13_re48v")
 metadata/_custom_type_script = "uid://bv2bc4lt5v7hu"
 
 [node name="normal" type="CollisionShape2D" parent="RigidBodies" unique_id=1971455457]
+visible = false
 position = Vector2(-2, -89)
 rotation = -0.0006966683
 scale = Vector2(0.29, 1)
@@ -3045,27 +3044,23 @@ target_node = NodePath("../../../hip/IKNodes/IKHead")
 metadata/_custom_type_script = "uid://b4u1tvhlw4d2g"
 
 [node name="WallDetect" type="RayCast2D" parent="RigidBodies/skeleton/Skeleton2D" unique_id=819016048]
-visible = false
 position = Vector2(0.0003774, -32)
 rotation = -1.5707964
 target_position = Vector2(-0.0022697, 192)
 hit_from_inside = true
 
 [node name="ShortDetect" type="RayCast2D" parent="RigidBodies/skeleton/Skeleton2D" unique_id=1638720038]
-visible = false
 position = Vector2(0.0003774, -32)
 rotation = -1.5707964
 target_position = Vector2(-0.0007572, 64)
 hit_from_inside = true
 
 [node name="FloorDetect" type="RayCast2D" parent="RigidBodies/skeleton/Skeleton2D" unique_id=1091475787]
-visible = false
 position = Vector2(9.42e-05, -8)
-target_position = Vector2(-0.0001885, 16)
+target_position = Vector2(0, 68.94)
 hit_from_inside = true
 
 [node name="HeightDetect" type="RayCast2D" parent="RigidBodies/skeleton/Skeleton2D" unique_id=487396343]
-visible = false
 position = Vector2(0.0018847, -160)
 rotation = -1.5707964
 target_position = Vector2(-0.0022736, 192)
@@ -3089,7 +3084,7 @@ script = ExtResource("17_67p0r")
 bodyRoot = NodePath("../../RigidBodies")
 
 [node name="sleepManager" type="Node" parent="behavior" unique_id=1541872715]
-script = ExtResource("22_dvaus")
+script = ExtResource("25_8g0m8")
 
 [node name="faceHandler" type="Node" parent="behavior" unique_id=1808963628 node_paths=PackedStringArray("eyeNode", "headNode", "loadedspritesData", "dialogue", "backtoggle")]
 script = ExtResource("20_l2ler")
@@ -3100,7 +3095,7 @@ dialogue = NodePath("../dialogue")
 backtoggle = NodePath("../movementHandler")
 
 [node name="moodHandler" type="Node" parent="behavior" unique_id=980164633]
-script = ExtResource("22_un334")
+script = ExtResource("27_8g0m8")
 
 [node name="dialogue" type="Node" parent="behavior" unique_id=1705693237 node_paths=PackedStringArray("fasdfasdfasddfas")]
 script = ExtResource("19_xvb24")
@@ -3110,7 +3105,7 @@ fasdfasdfasddfas = NodePath("../movementHandler")
 one_shot = true
 
 [node name="hungerHandler" type="Node" parent="behavior" unique_id=2070105680 node_paths=PackedStringArray("mouth", "dialogue")]
-script = ExtResource("26_84wtd")
+script = ExtResource("29_8g0m8")
 mouth = NodePath("../../RigidBodies/head/Mouth")
 dialogue = NodePath("../dialogue")
 
@@ -3129,9 +3124,10 @@ script = ExtResource("31_873iu")
 [node name="traumaHandler" type="Node" parent="behavior" unique_id=359554613]
 script = ExtResource("34_hhi1k")
 
-[node name="ragdollHandler" type="Node" parent="behavior" unique_id=617660538 node_paths=PackedStringArray("pinNode", "moveSys", "skeleton", "rigid", "rigidtorso", "animplay", "skelparent", "normal")]
+[node name="ragdollHandler" type="Node" parent="behavior" unique_id=617660538 node_paths=PackedStringArray("pinNode", "behavior", "moveSys", "skeleton", "rigid", "rigidtorso", "animplay", "skelparent", "normal")]
 script = ExtResource("35_v3kb4")
 pinNode = NodePath("../../RigidBodies/PinJoints")
+behavior = NodePath("..")
 moveSys = NodePath("../movementHandler")
 skeleton = NodePath("../../RigidBodies/skeleton/Skeleton2D")
 rigid = NodePath("../../RigidBodies")
@@ -3140,8 +3136,8 @@ animplay = NodePath("../../AnimationPlayer")
 skelparent = NodePath("../../RigidBodies/skeleton")
 normal = NodePath("../../RigidBodies/normal")
 
-[node name="movementHandler" type="Node" parent="behavior" unique_id=1365880428 node_paths=PackedStringArray("skeleton", "rigid", "rigidtorso", "animplay", "eyes", "tail", "skelparent", "headIk", "headIkControl", "normal", "sitting", "layingdown", "floorRay", "wallDetect", "heightDetect", "defheadnose", "pinNode")]
-script = ExtResource("18_ry0af")
+[node name="movementHandler" type="Node" parent="behavior" unique_id=1365880428 node_paths=PackedStringArray("skeleton", "rigid", "rigidtorso", "animplay", "eyes", "tail", "skelparent", "headIk", "headIkControl", "normal", "sitting", "layingdown", "floorRay", "wallDetect", "heightDetect", "defheadnose")]
+script = ExtResource("35_8g0m8")
 skeleton = NodePath("../../RigidBodies/skeleton/Skeleton2D")
 rigid = NodePath("../../RigidBodies")
 rigidtorso = NodePath("../../RigidBodies/abdomen")
@@ -3158,11 +3154,17 @@ floorRay = NodePath("../../RigidBodies/skeleton/Skeleton2D/FloorDetect")
 wallDetect = NodePath("../../RigidBodies/skeleton/Skeleton2D/WallDetect")
 heightDetect = NodePath("../../RigidBodies/skeleton/Skeleton2D/HeightDetect")
 defheadnose = NodePath("../../RigidBodies/skeleton/Skeleton2D/defaultheadpos")
-ragdollspeed = 900.0
-pinNode = NodePath("../../RigidBodies/PinJoints")
+ragdollspeed = 3000.0
+maxspeed = 600.0
+jumpPower = -900.0
+livePhysicsStrength = 2.8
 
-[node name="bodyIntegrityHandler" type="Node" parent="behavior" unique_id=171657575]
+[node name="bodyIntegrityHandler" type="Node" parent="behavior" unique_id=171657575 node_paths=PackedStringArray("bodyRoot")]
 script = ExtResource("36_8g0m8")
+bodyRoot = NodePath("../../RigidBodies")
+
+[node name="petHandler" type="Node" parent="behavior" unique_id=1887842666]
+script = ExtResource("37_w10rh")
 
 [connection signal="body_entered" from="RigidBodies/head/Dect" to="behavior/detRadius" method="_on_dect_body_entered"]
 [connection signal="body_exited" from="RigidBodies/head/Dect" to="behavior/detRadius" method="_on_dect_body_exited"]

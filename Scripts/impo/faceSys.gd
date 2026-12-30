@@ -99,7 +99,7 @@ func updateEyes() -> void:
 		return
 
 	var texture
-	if get_parent().bored:
+	if get_parent().isBored:
 		texture = eyes[currentEmotion]["closed"]
 	elif backtoggle.lookback:
 		texture = eyes[currentEmotion]["back"]
@@ -110,7 +110,7 @@ func updateEyes() -> void:
 
 
 func blink():
-	if blinking or get_parent().bored:
+	if blinking or get_parent().isBored:
 		return
 
 	blinking = true

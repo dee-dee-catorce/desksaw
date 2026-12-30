@@ -17,7 +17,7 @@ recoding rn nvm
 
 @onready var ragdollHandler = $ragdollHandler # done
 
-@onready var sleepHandler = $sleepManager # RECODE ###### 
+@onready var sleepHandler = $sleepManager # RECODE ######
 
 @onready var hungerHandler = $hungerHandler # RECODE
 
@@ -29,13 +29,11 @@ recoding rn nvm
 
 @onready var traumaHandler = $traumaHandler # new
 
+
+@onready var petHandler = $petHandler # new and temporary
 @onready var bodyIntegrityHandler = $bodyIntegrityHandler # new
 @onready var settings = gbData.settings
 
-
-
-
-#@onready var pet_timer: Timer = $petTimer #probably a better way to do this... vilebeggar...
 
 @onready var wrapper = self.get_parent().get_parent()
 
@@ -48,7 +46,12 @@ enum Base {
 		dune
 	}
 
+enum emotionz {
+	normal, sad, sleep, tired, scared, panic, happy
+}
 var type: Base = Base.experiment
+var currentEmotion = emotionz.normal
+
 var sleepTick: float
 var hungerTick: float
 var moodSensitivity: float
@@ -59,27 +62,29 @@ var petId
 var pet
 
 
-var syncTimer: float = 5.0 #just in case if it caused any significant
+var syncTimer: float = 5.0 # just in case if it caused any significant
 #performance problems, it shouldnt but IF it does
 
 
 ### bullshit
-var isTired: bool= false
-var isbeingDragged: bool = false
+var isTired: bool = false
+var isBeingDragged: bool = false
 var isRagdollInProgress: bool = false
 
 
 var wander: bool = true
 var attention: Node2D = null
 
+
+var isShocked: bool = false
 ###  stuff to be loaded by the save file.
 var isRagdolled: bool = false
 var isBored: bool = false
 var isSleep: bool = false
 var trust: float = 0
-var brainHealth: float = 0
+var brainHealth: int = 0
 #big one
-var isAlive: bool = false  #this can be ticked back off at any time to stop all body processes
+var isAlive: bool = false # this can be ticked back off at any time to stop all body processes
 
 #ripped from old script
 func _ready() -> void:
@@ -108,11 +113,10 @@ func setUpType() -> void:
 	elif type == Base.dune:
 		sleepTick = 1
 		hungerTick = 1
-		moodSensitivity = 0.66
+		moodSensitivity = 0.2
 
 #give birth to the expie.
 func _initalSpawn() -> void:
-
 	setUpType()
 
 	faceSys.setEmotion("default")
@@ -120,40 +124,66 @@ func _initalSpawn() -> void:
 	hungerHandler.loadFromSave(petId)
 	sleepHandler.loadFromSave(petId)
 	bodyIntegrityHandler.loadFromSave(petId)
+
+	traumaHandler.loadFromSave(petId)
 	#load limbs
 
 	#ex
-	isSleep = loadFromSaveL("isSleep", true)
-	isRagdolled = loadFromSaveL("isRagdolled", true)
+	isSleep = loadFromSaveL("isSleep", isSleep)
+	isRagdolled = loadFromSaveL("isRagdolled", isRagdolled)
+	brainHealth = loadFromSaveL("brainHealth", brainHealth)
 
+	
 	#load body state
 
 	#await something
 	#check if we are alive we are ready
 	isAlive = loadFromSaveL("isAlive", true)
 	syncNodes()
-
+	syncStatNode()
+	moveSys.wandering()
 
 
 func _process(delta: float) -> void:
 	if isAlive:
 		#body stats go first so the total dont use old numbers
 		moodSys.calcNaturalCorrection()
-		moodSys.fullCalcTrauma(delta, moodSensitivity) #effected by type
+		moodSys.fullCalcTrauma(delta, moodSensitivity) # effected by type
 		traumaHandler.fullCalcTrauma(delta, moodSensitivity)
-		hungerHandler.hunger = hungerHandler.fullCalcHunger(delta, hungerTick)
+		hungerHandler.fullCalcHunger(delta, hungerTick)
+		sleepHandler.fullCalcSleep(delta, sleepTick)
+
+
+func syncStatNode() -> void:
+	while get_tree():
+		statUpd.stat.friendliness = $yapHandler.friendliness
+		statUpd.stat.id = ("#" + GlobalVariable.getNumFromString(petId))
+		statUpd.stat.mood = snapped(getMood(), 0.1)
+		statUpd.stat.hunger = snapped(getHunger(), 0.1)
+		statUpd.stat.sleep = snapped(getSleep(), 0.1) # ???? why was it like that before?
+		statUpd.upd(statUpd.stat)
+		await get_tree().create_timer(syncTimer / 10).timeout
+
+		if not isAlive:
+			statUpd.diedofdeath()
+			break
 
 func syncNodes() -> void:
 	while get_tree() and isAlive:
-
 		moodSys.syncNode()
 		hungerHandler.syncNode()
+		sleepHandler.syncNode()
 		traumaHandler.syncNode()
 		bodyIntegrityHandler.syncNode()
+
+
+		syncVal("isAlive", isAlive)
+		syncVal("isSleep", isSleep)
+		syncVal("isRagdolled", isRagdolled)
+		syncVal("brainHealth", 100)
 		gbData.savetodisk("user://SAVE.json", gbData.data)
 
 		
-
 		#trust parameters 
 
 		# trust < 25 = scared when petting, panic when dragging
@@ -161,6 +191,13 @@ func syncNodes() -> void:
 		#else happy for pettying and fine with dragging
 		#trust can be decreased by not feeding them or hurting your expie
 		#but can be increased by feeding them and not hurting them
+
+		statUpd.stat.friendliness = $yapHandler.friendliness
+		statUpd.stat.id = ("#" + GlobalVariable.getNumFromString(petId))
+		statUpd.stat.mood = snapped(getMood(), 0.1)
+		statUpd.stat.hunger = snapped(getHunger(), 0.1)
+		statUpd.stat.sleep = snapped(getSleep(), 0.1)
+		statUpd.upd(statUpd.stat)
 		await get_tree().create_timer(syncTimer).timeout
 
 
@@ -178,16 +215,28 @@ func getHunger() -> float:
 func getTrust() -> float:
 	return trust
 
+func getSleep() -> float:
+	return sleepHandler.tired
+
+###checkers
 
 #if "Head" is broken or brainhealth is < 90
 func isAbleToSpeakProperly() -> bool:
-	var speak: bool
 	var head = bodyIntegrityHandler.getPart("head")
-	if !head or head.isBroken or 
-	return 
+
+	if !head or head.isBroken or brainHealth <= 90:
+		return false
+	return true
+
 
 ### for when we want to load a data that doesnt have its own node
 func loadFromSaveL(dataName: String, defaultValue: Variant = null) -> Variant:
 	var t: Dictionary = gbData.data["saw"].get(petId, {})
 	return t.get(dataName, defaultValue)
 
+### for when we want to save data that doesnt have its own node
+func syncVal(dataName: String, value: Variant) -> void:
+	if not gbData.data["saw"].has(petId):
+		gbData.data["saw"][petId] = {}
+	
+	gbData.data["saw"][petId][dataName] = value

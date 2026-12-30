@@ -59,7 +59,7 @@ func spawnExpie(petId: String = ""):
 	instance.get_node("behavior").petId = petId
 	instance.get_node("behavior/dialogue").richtextlabel = statInstance.text
 	instance.get_node("behavior/statWatcher").window = statInstance.get_node("statMenu")
-	statInstance.parent = instance.get_node("RigidBodies/Head")
+	statInstance.parent = instance.get_node("RigidBodies/head")
 	var wrapper = Node2D.new()
 
 	#fuck you
@@ -210,4 +210,3 @@ func _do_i_cmds():
 	Console.execute("setMonitor {0}".format([int(gbData.settings.get("defaultMonitor", 0))]))
 	Console.execute("help")
 	Console.print(tr("CONSOLE_DISCLAIMER_MESSAGE"))
-

@@ -6,20 +6,6 @@
 #im under the sneaking suspicion that this was at the very least ai assisted.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 extends Node
 
 ## Living body (inspired by Casualties: Unknown - Body.HandleVisuals and TailScript).
@@ -86,7 +72,6 @@ const TAIL_STRENGTH_OFFSET := 1.5 # the tail lives only when the strength is abo
 const LEG_MIN_REACH := 0.45
 
 
-
 var moveSys = null
 var springs: Array = [] # {bone, k, c, max, gain, d, w, base, written, len, elbow, straight, flex, prevA}
 var _wasLive := false
@@ -151,7 +136,6 @@ func _k(st: float) -> float:
 	return st / 2.0 if st <= 2.0 else st - 1.0
 
 
-
 func setup(ms) -> void:
 	moveSys = ms
 	process_priority = 10 # after AnimationPlayer and IK (SoupMod) - otherwise they overwrite our changes
@@ -190,19 +174,19 @@ func setup(ms) -> void:
 
 		springs.append({
 			"bone": bone,
-			"k": w * w,                       #stiff
-			"c": 2.0 * float(spec[2]) * w,    #???????
-			"max": float(spec[3]),            #limit
-			"gain": float(spec[4]),           # velo gain
-			"d": 0.0,                         #displacement
-			"w": 0.0,                         
-			"base": bone.rotation,            # rotation
-			"written": INF,                   
+			"k": w * w, # stiff
+			"c": 2.0 * float(spec[2]) * w, # ???????
+			"max": float(spec[3]), # limit
+			"gain": float(spec[4]), # velo gain
+			"d": 0.0, # displacement
+			"w": 0.0,
+			"base": bone.rotation, # rotation
+			"written": INF,
 			"len": boneLen,
 			"elbow": elbow,
 			"straight": straight,
 			"flex": 0.0,
-			"prevA": INF,						#idfk
+			"prevA": INF, # idfk
 		})
 
 	# main bones
@@ -323,8 +307,6 @@ func _limitArms(delta: float) -> void:
 				a = pa + signf(da) * lim
 
 		s["prevA"] = a
-
-
 
 
 ## CU HandleVisuals: lean, crouch, picture lag, torso towards the look, hanging arms, head keeps the look.
@@ -480,7 +462,6 @@ func _applyBody(delta: float, st: float) -> void:
 	# 5) the head keeps its look
 	if _lookAt != null:
 		_lookAt._process_loop(0.0)
-
 
 
 ## Living physics switched off or the pet fell: hip, torso and tail back to the animation, everything living from zero.

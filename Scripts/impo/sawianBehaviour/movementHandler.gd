@@ -31,12 +31,12 @@ Let's get this show on the road!🚀
 
 @export var defheadnose: Node2D
 
-@export var ragdollspeed: float = 2075.0
+@export var ragdollspeed: float = 500
 
 signal sigragdoll()
 
 #debugging
-var isControlled = false
+var isControlled = true
 
 
 var uninterestedTime: float = 0.0
@@ -47,11 +47,11 @@ var dir: float = 0.0
 var wander = true
 var friction: float = 1.0
 var speedacc: float = 20.0
-var maxspeed: float = 240.0 # you will understand what the one is for later
+@export var maxspeed: float = 240.0 # you will understand what the one is for later
 var maxspeedMult: float = 10.0
 #i literally forgot what the one was for
-var jumpPowCap: float = -600.0
-var jumpPower: float = -600.0
+#var jumpPowCap: float = -600.0
+@export var jumpPower: float = -600.0
 #timers
 
 @export var jumpCoolDown: float = 4.0
@@ -60,27 +60,27 @@ var jumpTimer: float = 0.0
 
 @export var smoothMovement: bool = true
 const WALK_MULT := 1.6 # 240 * 1.6 = 384 px/s - about the average pace of the force-based walk (~390)
-const ACCEL := 2600.0 # px/s^2 on the ground: ~90 % of the walking speed in ~0.2 s
-const AIR_ACCEL := 900.0 # px/s^2 in the air: weaker control, like in CU
-const SLOWDOWN := 0.18 # share of the speed lost every physics step when not walking or turning around (half of it in the air)
+const ACCEL := 3600.0 # px/s^2 on the ground: ~90 % of the walking speed in ~0.2 s
+const AIR_ACCEL := 3600.0 # px/s^2 in the air: weaker control, like in CU
+const SLOWDOWN := 0.78 # share of the speed lost every physics step when not walking or turning around (half of it in the air)
 const JUMP_MULT := 1.22 # jump velocity x1.22 = jump height x1.5
-const ANIM_MULT := 0.945 # steps a bit slower, so the feet don't look faster than the body
+const ANIM_MULT := 1 # steps a bit slower, so the feet don't look faster than the body
 const COYOTE_TIME := 0.11 # s - a jump still works this long after walking off an edge (CU uses the same)
 var _sinceGrounded := 0.0 # s since the floor ray last touched the floor
 
 ## Living body (Scripts/impo/live_body.gd): springy arms and head, tail, leaning, crouching, stepping up.
 ## Here are only the numbers; the picture (lean, crouch, lag) is drawn by LiveBody on top of the animation.
 @export var livePhysics: bool = true
-@export_range(0.0, 3.0, 0.1) var livePhysicsStrength: float = 2.0 # 0 - off, 1 - half, 2 - as designed, 3 - twice as strong
-const LEAN_PER_DV := 0.30 # degrees of lean per 1 px/s of speed change in one physics step (~6 degrees when speeding up)
-const LEAN_RATE := 5.0 # CU: Lerp(accelRot, .., fixedDeltaTime * 5)
-const LEAN_MAX := 25.0 # degrees
+@export_range(0.0, 10.0, 0.1) var livePhysicsStrength: float = 2.0 # 0 - off, 1 - half, 2 - as designed, 3 - twice as strong
+const LEAN_PER_DV := 10 # degrees of lean per 1 px/s of speed change in one physics step (~6 degrees when speeding up)
+const LEAN_RATE := 2.0 # CU: Lerp(accelRot, .., fixedDeltaTime * 5)
+const LEAN_MAX := 20.0 # degrees
 const LAND_CROUCH := 0.05 # px of crouch per 1 px/s of falling speed (CU: crouchAmount -= vy * 0.03); a jump -> ~35 px
 const LAND_CROUCH_MAX := 55.0 # px - never deeper
 const LAND_MIN := 150.0 # px/s - softer landings are not counted
 const STEP_FRAC := 0.35 # step up onto things no higher than this share of the body height
 var lean := 0.0 # degrees, world: + is clockwise (top of the body to the right)
-var crouch := 0.0 # px, world: hip lower, feet stay (landing); faded out by LiveBody
+var crouch := 20.0 # px, world: hip lower, feet stay (landing); faded out by LiveBody
 var visualOffset := Vector2.ZERO # px, world: the picture lags behind the body after a step up and catches up (LiveBody)
 var liveBody = null
 ## Smooth visual recovery from a settled ragdoll. Off restores the old snap.
@@ -105,6 +105,8 @@ func _ready() -> void:
 	call_deferred("_attachLiveBody")
 	pass
 func _physics_process(delta: float) -> void:
+	if !get_parent().isAlive:
+		return
 	jumpTimer -= delta
 	if getupBlend != null and getupBlend.active:
 		dir = 0.0
@@ -143,6 +145,14 @@ func _physics_process(delta: float) -> void:
 		- maxspeed * maxspeedMult, -maxspeed * maxspeedMult), Vector2(maxspeed * maxspeedMult, maxspeed * maxspeedMult)
 		)
 
+	if not self.get_parent().isRagdolled and (abs(rigid.linear_velocity.length()) > ragdollspeed or self.get_parent().isBeingDragged):
+		self.get_parent().ragdollHandler._handleRagdoll()
+
+	if isControlled:
+		dir = Input.get_axis("testl", "testr")
+
+		if Input.is_action_just_pressed("space"):
+			jump()
 	pass
 
 #make them look at any object with a priority over 4
@@ -210,7 +220,7 @@ func initswithc(state: states):
 			self.get_parent().wander = true
 			animplay.speed_scale = 1
 			
-			self.get_parent().bored = false
+			self.get_parent().isBored = false
 			animplay.play_eased("idleagain")
 		#	print("idle")
 			pass
@@ -234,8 +244,6 @@ func initswithc(state: states):
 		states.resting:
 			#yeah so i gotta rewrite this fuck my life fuck casualties unknown i cant wait to add health systems so i can kill these fucks
 			#print("resting")
-			if get_parent().moodSys.mood < get_parent().moodSys.verySad:
-				return
 			self.get_parent().wander = false
 			
 			
@@ -244,9 +252,9 @@ func initswithc(state: states):
 
 			for i in range(resttime, 0, -1):
 				await get_tree().create_timer(1).timeout
-				get_parent().bored = checkIfBored()
+				get_parent().isBored = checkIfisBored()
 			#	print(uninterestedTime)
-				#print(get_parent().bored)
+				#print(get_parent().isBored)
 
 				pass
 			pass
@@ -296,7 +304,7 @@ func randomRest() -> void:
 	print(anima, " -> ", animplay.current_animation, " playing: ", animplay.is_playing())
 
 
-func checkIfBored() -> bool:
+func checkIfisBored() -> bool:
 	return uninterestedTime > 50.0
 
 func switch_hitbox(state: int):
@@ -377,14 +385,14 @@ func detFlip():
 
 
 func checkJump():
-	if wallDetect.is_colliding() and !heightDetect.is_colliding() and dir != 0.0 and !backwards:
+	if wallDetect.is_colliding() and !heightDetect.is_colliding() and dir != 0.0 and !backwards and !isControlled:
 		jump()
 	pass
 
 func jump():
 	# coyote time: with smooth movement the jump still works for a moment after leaving the floor
 	var onFloor: bool = floorRay.is_colliding() or (_smooth() and _sinceGrounded <= COYOTE_TIME)
-	if onFloor and jumpTimer <= 0.0:
+	if onFloor:
 		var vel = rigid.linear_velocity
 		vel.y = jumpPower * (JUMP_MULT * sqrt(_sizeK()) if _smooth() else 1.0) # sqrt: jump height grows with the size
 		rigid.linear_velocity = vel
@@ -496,3 +504,37 @@ func _stepUp() -> void:
 
 func ragdoll(val: bool):
 	ragdollSys.ragdoll(val)
+
+
+func wandering() -> void:
+	while get_tree():
+		if wander and !isControlled:
+			var restChance = randi_range(1, 7)
+			await get_tree().create_timer(1).timeout
+			if restChance == 1: initswithc(states.resting)
+
+			await get_tree().create_timer(randi_range(4, 8)).timeout
+
+			var center = GlobalVariable.screenWidth / 2.0
+
+			var ex = rigid.global_position.x
+
+			var offset = ex - center
+
+			var th = GlobalVariable.screenWidth * 0.25
+
+			if offset > th:
+				dir = -1
+
+			elif offset < -th:
+				dir = 1
+
+			else:
+				dir = randi_range(-1, 1)
+
+			await get_tree().create_timer(randf_range(.5, 2.0)).timeout
+
+			dir = 0
+
+		else:
+			await get_tree().create_timer(randi_range(4, 8)).timeout

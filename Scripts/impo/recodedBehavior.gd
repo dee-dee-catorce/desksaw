@@ -25,14 +25,13 @@ it IS mostly just behaviour.gd but still
 
 
 var attention: Node2D = null
-var isSleeping := false
+var isSleep := false
 var shocked := false
 
 var currentEmotion = emotionz.normal
 var petId := ""
 
 #yes. i finally made a variable for this it only took 4 months post release
-
 
 
 enum emotionz {
@@ -65,16 +64,12 @@ func _initalSpawn() -> void:
     """
 
 
-
-    
     moveSys.rigid.global_position.x = float(GlobalVariable.screenWidth) / 2
     moveSys.rigid.global_position.y = float(GlobalVariable.screenHeight) * 2
 
     moodSys.loadFromSave(petId)
     hungerHandler.loadFromSave(petId)
     sleepHandler.loadFromSave(petId)
-
-
 
 
 # ragdoll func

@@ -62,7 +62,7 @@ func tick():
 				_talktick()
 		yapstates.splitting:
 			timer -= tickTime
-			if timer <= 0.0 or get_parent().beingDragged:
+			if timer <= 0.0 or get_parent().isBeingDragged:
 				_clearState()
 		yapstates.idle:
 			_idletick()
@@ -80,7 +80,7 @@ func _idletick():
 		_startCall(cand)
 
 func _isAvailable(behavior) -> bool:
-	return not behavior.isSleeping and not behavior.shocked and not behavior.beingDragged and not behavior.ragdolled and not gbData.settings.get("mute", true)
+	return not behavior.isSleep and not behavior.isShocked and not behavior.isBeingDragged and not behavior.isRagdolled and not gbData.settings.get("mute", true)
 
 func _findCandidate():
 	var b = get_parent()

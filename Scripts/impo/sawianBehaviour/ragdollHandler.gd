@@ -7,7 +7,6 @@ extends Node
 
 #pinjoins
 
-var behavior = self.get_parent()
 
 var jointsArr: Array = []
 var jointMirror = false
@@ -16,6 +15,8 @@ var jointMirror = false
 var limbsFlipped = false
 var limbs: Array = []
 var getUpThreshhold: float = 7.5
+
+@export var behavior: Node
 @export var moveSys: Node
 @export var skeleton: Skeleton2D
 @export var rigid: RigidBody2D
@@ -239,7 +240,7 @@ func _getupPosition(torso_position: Vector2) -> Vector2:
 """
 ### bullshit
 var isTired: bool= false
-var isbeingDragged: bool = false
+var isBeingDragged: bool = false
 var isRagdollInProgress: bool = false
 
 
@@ -266,72 +267,94 @@ var isSleep: bool = false
 """
 
 func _handleRagdoll() -> void:
-	#avoid calling it twice
-	if behavior.isRagdollInProgress:
-		return
+		#avoid calling it twice
+		if behavior.isRagdollInProgress:
+			return
 
-	behavior.isRagdollInProgress = true
-	behavior.isRagdolled = behavior.isRagdollInProgress
-	#trigger the ragdoll
-	ragdoll(false)
-
-
-	#if being dragged, add a factor based on the mood conditions
-	var isBeingDraggedAndNotConfortable
-
-	if behavior.isBeingDragged:
-		#we meet the requirements for this and the Sawian is indifferent
-		if behavior.getTrust() >= 50 and behavior.getTrauma() <= 50:
-			# indifferent
-			pass
-		# the flag check is so one drag only upset them one time
-		elif behavior.getTrust() >= 25 and behavior.getTrauma() >= 50 and not isBeingDraggedAndNotConfortable:
-			isBeingDraggedAndNotConfortable = true #for mood stuff regarding dragging
-
-			#decrease mood by 5, with 2 strength, 60 seconds
-			behavior.moodSys.createFactor(-5,2,60)
-	else:
-		# letting go reset it or the next drag would get ignored forever
-		isBeingDraggedAndNotConfortable = false
-
-	
-	#the main body doesnt have collision and cant move 
-	toggleMainCollision(false)
+		behavior.isRagdollInProgress = true
+		behavior.isRagdolled = true
+		#trigger the ragdoll
+		ragdoll(false)
 
 
-	#the loop. it remains true while the body is moving and checks every x seconds
-	while ((moveSys.rigidtorso.linear_velocity.length() > 10.0) and get_tree()):
+		#if being dragged, add a factor based on the mood conditions
+		var isBeingDraggedAndNotConfortable: bool = false
+
 		if behavior.isBeingDragged:
+			#we meet the requirements for this and the Sawian is indifferent
+			if behavior.getTrust() >= 50 and behavior.getTrauma() <= 50:
+				# indifferent
+				pass
 
-			behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowTrust
-			#we dont meet the preconditions\
-			if isBeingDraggedAndNotConfortable:
-				#bitch
-				AudioManager.play_random(AudioManager.expie_whine)
-				behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowNoTrust
-				
-			#finally send
-			behavior.dialogueSys.send(10, false)
-		await get_tree().create_timer(getUpThreshhold).timeout
-		#in theory we exit this loop if at the end of the check it is still
+			#the flag check is so one drag only upset them one time
+			elif behavior.getTrust() >= 25 and behavior.getTrauma() >= 50 and not isBeingDraggedAndNotConfortable:
+				isBeingDraggedAndNotConfortable = true # for mood stuff regarding dragging
 
-	if not is_inside_tree():
-		return
-	#enable collisions
-	toggleMainCollision(true)
+				#decrease mood by 5, with 2 strength, 60 seconds
+				behavior.moodSys.createFactor(-5, 2, 60)
 
-	if not moveSys.smoothGetup:
-		moveSys.rigid.global_position = moveSys.rigidtorso.global_position
-	#reenable ragdoll
+		else:
+			# letting go reset it or the next drag would get ignored forever
+			isBeingDraggedAndNotConfortable = false
 
-	behavior.isRagdolled = false
-	#final check 
-	if isBeingDraggedAndNotConfortable:
-		AudioManager.play_random(AudioManager.expie_whine)
-		behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowNoTrust
+
+		#the main body doesnt have collision and cant move
+		toggleMainCollision(false)
+
+
+		#the loop. it remains true while the body is moving and checks every x seconds
+		while is_inside_tree():
+			if behavior.isBeingDragged:
+				behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowTrust
+
+				#we dont meet the preconditions
+				if isBeingDraggedAndNotConfortable:
+					#bitch
+					AudioManager.play_random(AudioManager.expie_whine)
+					behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowNoTrust
+
+				#finally send
+				behavior.dialogueSys.send(10, false)
+
+
+			await get_tree().create_timer(getUpThreshhold).timeout
+
+			if not is_inside_tree():
+				return
+
+			#in theory we exit this loop if at the end of the check it is still
+			if moveSys.rigidtorso.linear_velocity.length() > 10.0:
+				continue
+
+			break
+
+
+		if not is_inside_tree():
+			return
+
+		#enable collisions
+		toggleMainCollision(true)
+
+
+		if not moveSys.smoothGetup:
+			moveSys.rigid.global_position = moveSys.rigidtorso.global_position
+
+		moveSys.rigid.linear_velocity = Vector2.ZERO
+
+		#reenable ragdoll
+		behavior.isRagdolled = false
+		behavior.isRagdollInProgress = false
+		ragdoll(true)
+
+
+		#final check
+		if isBeingDraggedAndNotConfortable:
+			AudioManager.play_random(AudioManager.expie_whine)
+			behavior.dialogueSys.pool = behavior.dialogueSys.data.dragslowNoTrust
+
 
 #halper
 func toggleMainCollision(b: bool) -> void:
-	rigid.collision_layer = 0 if b else 2
-	rigid.collision_mask = 0 if b else 1
-	rigid.freeze = b
+	rigid.collision_layer = 2 if b else 0
+	rigid.collision_mask = 1 if b else 0
+	rigid.freeze = !b
