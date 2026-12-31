@@ -110,7 +110,7 @@ var isBored: bool = false
 var isSleep: bool = false
 var trust: float = 0
 var brainHealth: int = 0
-
+var totalPain: int = 0
 
 #big one
 var isAlive: bool = true # this can be ticked back off at any time to stop all body processes
@@ -216,7 +216,7 @@ func syncNodes() -> void:
 		syncVal("brainHealth", 100)
 		gbData.savetodisk("user://SAVE.json", gbData.data)
 
-
+	
 		#trust parameters 
 
 		# trust < 25 = scared when petting, panic when dragging
@@ -277,3 +277,8 @@ func syncVal(dataName: String, value: Variant) -> void:
 		gbData.data["saw"][petId] = {}
 	
 	gbData.data["saw"][petId][dataName] = value
+
+
+func amputateSideEffects():
+	traumaHandler.traumaTotal += 60
+	moodSys.createFactor(-60, 5, 400)
