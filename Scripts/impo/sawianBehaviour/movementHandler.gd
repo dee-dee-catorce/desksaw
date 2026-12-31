@@ -36,7 +36,7 @@ Let's get this show on the road!🚀
 signal sigragdoll()
 
 #debugging
-var isControlled = true
+var isControlled = false
 
 
 var uninterestedTime: float = 0.0
@@ -194,7 +194,7 @@ func headIKf():
 	var mouse_pos: Vector2 = targetPos
 	var dist: float = rigidtorso.global_position.distance_to(targetPos)
 
-	if dist <= 300.0:
+	if dist <= 300.0 and dist >= 30.0:
 		uninterestedTime = 0.0
 		
 		lookback = dirx != facing

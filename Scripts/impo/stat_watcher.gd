@@ -34,6 +34,9 @@ func _get_translation(key: String) -> String:
 	match key:
 		"mood":
 			return tr("STATS_MOOD_TEXT")
+
+		"fear":
+			return "Fear"
 		"hunger":
 			return tr("STATS_HUNGER_TEXT")
 		"sleep":

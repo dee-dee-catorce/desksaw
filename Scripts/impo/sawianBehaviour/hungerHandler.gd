@@ -32,7 +32,7 @@ func calcHunger(delta: float, mult: float) -> float:
 
 
 func fullCalcHunger(delta: float, mult: float) -> float:
-	if gbData.settings.get("lobotomize", true) or !isAlive():
+	if gbData.settings.get("hungerEnabled", true) or !isAlive():
 		return maxhunger
 	else:
 		return snappedf(calcHunger(delta, mult), 0.1)

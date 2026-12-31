@@ -6,7 +6,7 @@ extends Node
 @export var dialogue: Node
 
 @export var backtoggle: Node
-
+@onready var behavior = self.get_parent()
 
 var currentEmotion := "sad"
 var talking := false
@@ -43,7 +43,7 @@ func setEmotion(emotion: String):
 		return
 
 	currentEmotion = emotion
-	updateEyes() 
+	updateEyes()
 
 
 func setHeadTexture(texture_name: String):
@@ -90,6 +90,21 @@ func talkLoop():
 func eyedir():
 	while get_tree():
 		await get_tree().create_timer(.2).timeout
+		var newEmo: String
+
+		if !behavior.isShocked and !behavior.isSleep:
+			if (behavior.getTrauma() > 80):
+				newEmo = "scared"
+			if behavior.getStatusQuo() == behavior.moodleThing.Miserable or behavior.getStatusQuo() == behavior.moodleThing.Depressed:
+				newEmo = "sad"
+			if behavior.getStatusQuo() == behavior.moodleThing.Happy or behavior.getStatusQuo() == behavior.moodleThing.Gleeful:
+				newEmo = "happy"
+#amputation or something
+
+			if (behavior.getTrauma() > 97):
+				newEmo = "panic"
+
+			setEmotion(newEmo)
 		updateEyes()
 
 

@@ -16,7 +16,7 @@
 	"invincible": false,
 	"deathEnabled": false,
 	"pixel": true,
-	"lobotomize": false,
+	"mood": true,
 	"yapEnabled": true,
 	"expiePersistence": false,
 	"mute": false,

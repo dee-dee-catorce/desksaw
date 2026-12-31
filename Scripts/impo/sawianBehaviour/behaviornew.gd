@@ -49,9 +49,36 @@ enum Base {
 enum emotionz {
 	normal, sad, sleep, tired, scared, panic, happy
 }
+
+
+enum moodleThing {
+	Gleeful,
+	Happy,
+	Excited,
+	Satisfied,
+	Neutral,
+	FeelingDown,
+	Gloomy,
+	Depressed,
+	Miserable
+}
+
+
+func getStatusQuo() -> moodleThing:
+	if getMood() >= 75: return moodleThing.Gleeful
+	if getMood() >= 50: return moodleThing.Happy
+	if getMood() >= 30: return moodleThing.Excited
+	if getMood() >= 10: return moodleThing.Satisfied
+	if getMood() <= -75: return moodleThing.Miserable
+	if getMood() <= -50: return moodleThing.Depressed
+	if getMood() <= -30: return moodleThing.Gloomy
+	if getMood() <= -10: return moodleThing.FeelingDown
+
+	return moodleThing.Neutral
+
 var type: Base = Base.experiment
 var currentEmotion = emotionz.normal
-
+var statusQuo = moodleThing.Neutral
 var sleepTick: float
 var hungerTick: float
 var moodSensitivity: float
@@ -83,8 +110,10 @@ var isBored: bool = false
 var isSleep: bool = false
 var trust: float = 0
 var brainHealth: int = 0
+
+
 #big one
-var isAlive: bool = false # this can be ticked back off at any time to stop all body processes
+var isAlive: bool = true # this can be ticked back off at any time to stop all body processes
 
 #ripped from old script
 func _ready() -> void:
@@ -143,12 +172,13 @@ func _initalSpawn() -> void:
 	syncStatNode()
 	moveSys.wandering()
 
+	ragdollHandler._handleRagdoll()
+
 
 func _process(delta: float) -> void:
 	if isAlive:
 		#body stats go first so the total dont use old numbers
-		moodSys.calcNaturalCorrection()
-		moodSys.fullCalcTrauma(delta, moodSensitivity) # effected by type
+		moodSys.fullMoodTrauma(delta, moodSensitivity) # effected by type
 		traumaHandler.fullCalcTrauma(delta, moodSensitivity)
 		hungerHandler.fullCalcHunger(delta, hungerTick)
 		sleepHandler.fullCalcSleep(delta, sleepTick)
@@ -159,9 +189,12 @@ func syncStatNode() -> void:
 		statUpd.stat.friendliness = $yapHandler.friendliness
 		statUpd.stat.id = ("#" + GlobalVariable.getNumFromString(petId))
 		statUpd.stat.mood = snapped(getMood(), 0.1)
+		statUpd.stat.fear = snapped(getTrauma(), 0.1)
 		statUpd.stat.hunger = snapped(getHunger(), 0.1)
 		statUpd.stat.sleep = snapped(getSleep(), 0.1) # ???? why was it like that before?
 		statUpd.upd(statUpd.stat)
+
+
 		await get_tree().create_timer(syncTimer / 10).timeout
 
 		if not isAlive:
@@ -183,7 +216,7 @@ func syncNodes() -> void:
 		syncVal("brainHealth", 100)
 		gbData.savetodisk("user://SAVE.json", gbData.data)
 
-		
+
 		#trust parameters 
 
 		# trust < 25 = scared when petting, panic when dragging
@@ -204,19 +237,23 @@ func syncNodes() -> void:
 ### these serve no real purpose other than for easy access from other nodes
 #accesors
 func getMood() -> float:
-	return moodSys.moodTotal
+	return moodSys.fullMoodTrauma(0, 0)
 
 func getTrauma() -> float:
-	return traumaHandler.traumaTotal
-
+	return 100.0
 func getHunger() -> float:
-	return hungerHandler.hunger
+	return hungerHandler.fullCalcHunger(0, 0)
 
 func getTrust() -> float:
 	return trust
 
 func getSleep() -> float:
-	return sleepHandler.tired
+	return sleepHandler.fullCalcSleep(0, 0)
+
+#ssdgdfgdfggfsd
+func isAbleToWalk() -> bool:
+	#if feet are goen
+	return bodyIntegrityHandler.isPartExist(bodyIntegrityHandler.getPart("frontFoot")) and bodyIntegrityHandler.isPartExist(bodyIntegrityHandler.getPart("backFoot"))
 
 ###checkers
 

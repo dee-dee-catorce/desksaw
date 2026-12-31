@@ -615,9 +615,6 @@ func _on_debugToggle_signal():
 #probably bodyhandler
 
 func struggle():
-	while get_tree():
-		await get_tree().create_timer(.1).timeout
-
 		if ragdolled or beingDragged:
 			var random_torque = randf_range(-1500.0, 1500.0)
 

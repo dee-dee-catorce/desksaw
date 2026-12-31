@@ -324,9 +324,9 @@ func _handleRagdoll() -> void:
 
 			#in theory we exit this loop if at the end of the check it is still
 			if moveSys.rigidtorso.linear_velocity.length() > 10.0:
-				continue
-
-			break
+					continue
+			if !behavior.isAbleToWalk():
+				break
 
 
 		if not is_inside_tree():
@@ -358,3 +358,7 @@ func toggleMainCollision(b: bool) -> void:
 	rigid.collision_layer = 2 if b else 0
 	rigid.collision_mask = 1 if b else 0
 	rigid.freeze = !b
+
+
+func permanantlyDisable():
+	pass

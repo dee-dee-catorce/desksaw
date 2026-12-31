@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://b4u1tvhlw4d2g" path="res://addons/soupik/modifications/soup_look_at.gd" id="16_r1kx6"]
 [ext_resource type="Script" uid="uid://c7ow8pxs33wgv" path="res://Scripts/impo/dragExp.gd" id="17_6mwry"]
 [ext_resource type="Script" uid="uid://cu82jmt2fea41" path="res://Scripts/nimpo/skinmapper.gd" id="17_67p0r"]
+[ext_resource type="Texture2D" uid="uid://b1sualgwsykbg" path="res://assets/limbBlood.png" id="17_qdo83"]
 [ext_resource type="Script" uid="uid://da7sjmfsmufll" path="res://Scripts/impo/sawianBehaviour/LEGACY/dialogueManager.gd" id="19_xvb24"]
 [ext_resource type="Script" uid="uid://pg0ohwt8ba8h" path="res://Scripts/impo/faceSys.gd" id="20_l2ler"]
 [ext_resource type="Script" uid="uid://dyolr118cub1u" path="res://Scripts/impo/sawianBehaviour/behaviornew.gd" id="22_hhi1k"]
@@ -2137,11 +2138,18 @@ metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FThighSprite" type="Sprite2D" parent="RigidBodies/backThigh" unique_id=926073898]
 modulate = Color(0.7666196, 0.76661956, 0.76661956, 1)
+clip_children = 2
 texture_filter = 1
-position = Vector2(0.0735698, -0.0769119)
+position = Vector2(0.07251162, -0.061230786)
 rotation = -0.19698195
 scale = Vector2(3.9999998, 3.9999998)
 texture = ExtResource("3_un334")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/backThigh/FThighSprite" unique_id=1547855752]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/backThigh" unique_id=1069267234]
 position = Vector2(0.0735693, -0.0769272)
@@ -2160,11 +2168,18 @@ metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FFootSprite" type="Sprite2D" parent="RigidBodies/backFoot" unique_id=1542914072]
 modulate = Color(0.7666196, 0.76661956, 0.76661956, 1)
+clip_children = 2
 texture_filter = 1
-position = Vector2(-1.7730865, 6.8334885)
+position = Vector2(-1.7656971, 6.84736)
 rotation = -0.7258136
 scale = Vector2(4, 4)
 texture = ExtResource("5_gcun1")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/backFoot/FFootSprite" unique_id=102765396]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/backFoot" unique_id=666641612]
 position = Vector2(-1.7730713, 2.8334885)
@@ -2183,11 +2198,18 @@ metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FCrusSprite" type="Sprite2D" parent="RigidBodies/backCrus" unique_id=1867546844]
 modulate = Color(0.7666196, 0.76661956, 0.76661956, 1)
+clip_children = 2
 texture_filter = 1
-position = Vector2(1.8885298, -1.6764183)
+position = Vector2(1.8892937, -1.66072)
 rotation = 1.1059602
 scale = Vector2(4, 4)
 texture = ExtResource("4_3jhho")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/backCrus/FCrusSprite" unique_id=1527892892]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/backCrus" unique_id=1383573481]
 position = Vector2(1.8885307, -1.6764259)
@@ -2206,10 +2228,17 @@ metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FDownArmSprite" type="Sprite2D" parent="RigidBodies/backForearm" unique_id=54800625]
 modulate = Color(0.70796657, 0.7079665, 0.7079665, 1)
+clip_children = 2
 texture_filter = 1
-position = Vector2(0.18, -1.016)
+position = Vector2(0.17996931, -1.0002832)
 scale = Vector2(4, 4)
 texture = ExtResource("7_2dgiw")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/backForearm/FDownArmSprite" unique_id=1690221760]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/backForearm" unique_id=1163460623]
 position = Vector2(0, -1.22)
@@ -2227,11 +2256,18 @@ metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FUpArmSprite" type="Sprite2D" parent="RigidBodies/backUpperArm" unique_id=231548901]
 modulate = Color(0.6706895, 0.6706895, 0.6706895, 1)
+clip_children = 2
 texture_filter = 1
-position = Vector2(-4.548, -39.076)
+position = Vector2(-4.551977, -39.091206)
 rotation = 2.88852
 scale = Vector2(4, 4)
 texture = ExtResource("6_gq855")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/backUpperArm/FUpArmSprite" unique_id=1265921868]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/backUpperArm" unique_id=560700254]
 position = Vector2(-4.548, -39.076)
@@ -2250,10 +2286,17 @@ metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="BHandSprite" type="Sprite2D" parent="RigidBodies/backHand" unique_id=952158193]
 modulate = Color(0.69135684, 0.6913568, 0.69135684, 1)
+clip_children = 2
 texture_filter = 1
-position = Vector2(-0.6, -7.56)
+position = Vector2(-0.6000307, -7.544283)
 scale = Vector2(4, 4)
 texture = ExtResource("9_oiscl")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/backHand/BHandSprite" unique_id=488820772]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/backHand" unique_id=2044733744]
 position = Vector2(-0.59991753, -14.560064)
@@ -2270,8 +2313,9 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="TailSprite" type="Sprite2D" parent="RigidBodies/Tail" unique_id=335242505]
+clip_children = 2
 texture_filter = 1
-position = Vector2(3.9999967, 3.9999542)
+position = Vector2(3.999966, 4.015671)
 scale = Vector2(4, 4)
 texture = ExtResource("2_8de8m")
 
@@ -2292,9 +2336,17 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="LowTorsoSprite" type="Sprite2D" parent="RigidBodies/abdomen" unique_id=1663844335]
+clip_children = 2
 texture_filter = 1
+position = Vector2(-3.0702853e-05, 0.015716625)
 scale = Vector2(4, 4)
 texture = ExtResource("9_rm4cm")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/abdomen/LowTorsoSprite" unique_id=774183172]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/abdomen" unique_id=1271222220]
 position = Vector2(-2, 0)
@@ -2311,10 +2363,17 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="UpTorsoSprite" type="Sprite2D" parent="RigidBodies/thorax" unique_id=1071795030]
+clip_children = 2
 texture_filter = 1
-position = Vector2(2, 0)
+position = Vector2(1.9999692, 0.015716642)
 scale = Vector2(4, 4)
 texture = ExtResource("10_7eycm")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/thorax/UpTorsoSprite" unique_id=1845312965]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/thorax" unique_id=218860512]
 shape = SubResource("CapsuleShape2D_7p3rp")
@@ -2330,11 +2389,18 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FThighSprite" type="Sprite2D" parent="RigidBodies/frontThigh" unique_id=1006657855]
+clip_children = 2
 texture_filter = 1
-position = Vector2(0.0735698, -0.0769119)
+position = Vector2(0.072537005, -0.06122913)
 rotation = -0.19698195
 scale = Vector2(3.9999998, 3.9999998)
 texture = ExtResource("3_un334")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/frontThigh/FThighSprite" unique_id=1095930834]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/frontThigh" unique_id=318377303]
 position = Vector2(0.0735693, -0.0769272)
@@ -2352,11 +2418,18 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FFootSprite" type="Sprite2D" parent="RigidBodies/frontFoot" unique_id=1394833687]
+clip_children = 2
 texture_filter = 1
-position = Vector2(-1.7777863, 6.8363113)
+position = Vector2(-1.7704412, 6.8502064)
 rotation = -0.7258136
 scale = Vector2(4, 4)
 texture = ExtResource("5_gcun1")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/frontFoot/FFootSprite" unique_id=1048355555]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/frontFoot" unique_id=465480471]
 position = Vector2(-1.6177902, 2.3203125)
@@ -2374,11 +2447,18 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FCrusSprite" type="Sprite2D" parent="RigidBodies/frontCrus" unique_id=1162403002]
+clip_children = 2
 texture_filter = 1
-position = Vector2(1.8885298, -1.6764183)
+position = Vector2(1.8892436, -1.6607176)
 rotation = 1.1059602
 scale = Vector2(4, 4)
 texture = ExtResource("4_3jhho")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/frontCrus/FCrusSprite" unique_id=1117593208]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="collision" type="CollisionShape2D" parent="RigidBodies/frontCrus" unique_id=1917023790]
 position = Vector2(1.8885307, -1.6764259)
@@ -2396,20 +2476,34 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="HeadSprite" type="Sprite2D" parent="RigidBodies/head" unique_id=305709920]
+clip_children = 2
 texture_filter = 1
-position = Vector2(1.6827873, 8.314696)
+position = Vector2(1.6832199, 8.330407)
 scale = Vector2(4, 4)
 texture = ExtResource("11_yydv3")
 
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/head/HeadSprite" unique_id=1473110049]
+position = Vector2(15.953695, -18.366842)
+rotation = -1.5707964
+scale = Vector2(0.4614803, 0.4614803)
+texture = ExtResource("17_qdo83")
+
 [node name="EyeSprite" type="Sprite2D" parent="RigidBodies/head" unique_id=1435153722]
+clip_children = 2
 texture_filter = 1
-position = Vector2(1.6827873, 8.314696)
+position = Vector2(1.6832199, 8.330407)
 scale = Vector2(4, 4)
 texture = ExtResource("12_li2bu")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="RigidBodies/head/EyeSprite" unique_id=1903130326]
 update_rotation = false
 update_scale = false
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/head/EyeSprite" unique_id=400440543]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="Blood" type="CPUParticles2D" parent="RigidBodies/head" unique_id=33384588]
 visible = false
@@ -2484,10 +2578,17 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FDownArmSprite" type="Sprite2D" parent="RigidBodies/frontForearm" unique_id=543136928]
+clip_children = 2
 texture_filter = 1
-position = Vector2(0.18, -1.016)
+position = Vector2(0.17996931, -1.0002832)
 scale = Vector2(4, 4)
 texture = ExtResource("7_2dgiw")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/frontForearm/FDownArmSprite" unique_id=415640967]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/frontForearm" unique_id=272051567]
 position = Vector2(0, -1.22)
@@ -2504,11 +2605,18 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FUpArmSprite" type="Sprite2D" parent="RigidBodies/frontUpperArm" unique_id=1365026526]
+clip_children = 2
 texture_filter = 1
-position = Vector2(-4.548, -39.076)
+position = Vector2(-4.5519576, -39.09121)
 rotation = 2.88852
 scale = Vector2(4, 4)
 texture = ExtResource("6_gq855")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/frontUpperArm/FUpArmSprite" unique_id=1866823660]
+position = Vector2(7.2468386, -0.50461537)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/frontUpperArm" unique_id=1023746096]
 position = Vector2(-4.548, -39.076)
@@ -2526,10 +2634,17 @@ script = ExtResource("1_6y4sq")
 metadata/_custom_type_script = "uid://unwhnooi7g2c"
 
 [node name="FHandSprite" type="Sprite2D" parent="RigidBodies/frontHand" unique_id=826345409]
+clip_children = 2
 texture_filter = 1
-position = Vector2(-0.6, -7.56)
+position = Vector2(-0.6000307, -7.5442834)
 scale = Vector2(4, 4)
 texture = ExtResource("8_garej")
+
+[node name="LimbBlood" type="Sprite2D" parent="RigidBodies/frontHand/FHandSprite" unique_id=1780761267]
+position = Vector2(7.150119, -0.52316666)
+rotation = -1.5707964
+scale = Vector2(0.18606895, 0.18606895)
+texture = ExtResource("17_qdo83")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBodies/frontHand" unique_id=390009097]
 position = Vector2(-0.59991753, -14.5600605)
@@ -3154,9 +3269,8 @@ floorRay = NodePath("../../RigidBodies/skeleton/Skeleton2D/FloorDetect")
 wallDetect = NodePath("../../RigidBodies/skeleton/Skeleton2D/WallDetect")
 heightDetect = NodePath("../../RigidBodies/skeleton/Skeleton2D/HeightDetect")
 defheadnose = NodePath("../../RigidBodies/skeleton/Skeleton2D/defaultheadpos")
-ragdollspeed = 3000.0
-maxspeed = 600.0
-jumpPower = -900.0
+ragdollspeed = 1000.0
+jumpCoolDown = 2.0
 livePhysicsStrength = 2.8
 
 [node name="bodyIntegrityHandler" type="Node" parent="behavior" unique_id=171657575 node_paths=PackedStringArray("bodyRoot")]

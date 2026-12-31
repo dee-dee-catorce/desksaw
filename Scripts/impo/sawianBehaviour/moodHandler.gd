@@ -58,18 +58,6 @@ class Factor:
 		duration = dur
 		startDuration = dur
 
-enum moodleThing {
-	Gleeful,
-	Happy,
-	Excited,
-	Satisfied,
-	Neutral,
-	FeelingDown,
-	Gloomy,
-	Depressed,
-	Miserable
-}
-
 
 var factors: Array[Factor] = [] # store them
 
@@ -102,10 +90,12 @@ func syncNode() -> void:
 
 # the calcs (calculator)
 
-func fullCalcTrauma(delta: float, mult: float) -> float:
-	if gbData.settings.get("lobotomize", true) or !isAlive():
+func fullMoodTrauma(delta: float, mult: float) -> float:
+	if gbData.settings.get("mood", true) or !isAlive():
+		print("FUCK YOU")
 		return 0.0
 	else:
+		calcNaturalCorrection()
 		return snappedf(calcMoodTotal(delta, mult), .1)
 
 func calcMoodTotal(delta: float, mult: float) -> float:
@@ -118,17 +108,6 @@ func calcMoodTotal(delta: float, mult: float) -> float:
 	moodTotal = clampf(newTotal, minmood, maxmood)
 	return moodTotal
 
-
-func getStatusQuo() -> moodleThing:
-	if mood >= 75: return moodleThing.Gleeful
-	if mood >= 50: return moodleThing.Happy
-	if mood >= 30: return moodleThing.Excited
-	if mood >= 10: return moodleThing.Satisfied
-	if mood <= -75: return moodleThing.Miserable
-	if mood <= -50: return moodleThing.Depressed
-	if mood <= -30: return moodleThing.Gloomy
-	if mood <= -10: return moodleThing.FeelingDown
-	return moodleThing.Neutral
 
 #calculate naturalCorrection
 func calcNaturalCorrection() -> void:

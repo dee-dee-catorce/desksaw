@@ -281,7 +281,6 @@ grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="BehaviorPanel" type="Panel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer" unique_id=1184851105]
-visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8hy2h")
 
@@ -308,13 +307,14 @@ key = "invincible"
 [node name="Lobotomy" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/BehaviorPanel/ScrollContainer/VBoxContainer" unique_id=1319685572 instance=ExtResource("5_hils5")]
 layout_mode = 2
 label = "TERMINAL_LOBOTOMY_TITLE"
-key = "lobotomize"
+key = "mood"
 flipValue = true
 
 [node name="Hungry" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/BehaviorPanel/ScrollContainer/VBoxContainer" unique_id=1390057350 instance=ExtResource("5_hils5")]
 layout_mode = 2
 label = "TERMINAL_HUNGRY_TITLE"
 key = "hungerEnabled"
+flipValue = true
 
 [node name="Yap" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer/BehaviorPanel/ScrollContainer/VBoxContainer" unique_id=1338715029 instance=ExtResource("5_hils5")]
 layout_mode = 2
@@ -652,6 +652,7 @@ label = "TERMINAL_USE_VULKAN_LABEL"
 key = "useVulkan"
 
 [node name="CreditsPanel" type="Panel" parent="MarginContainer/ViewportPanel/SettingsView/MarginContainer/VBoxContainer/SettingsPanel/MarginContainer" unique_id=1361458969]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8hy2h")
 

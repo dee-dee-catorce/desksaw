@@ -29,6 +29,6 @@ func calcSleep(delta: float, mult: float) -> float:
 
 func fullCalcSleep(delta: float, mult: float) -> float:
 	# missing setting now mean normal game instead of lobotomy
-	if gbData.settings.get("lobotomize", false):
+	if gbData.settings.get("sleepEnabled", false):
 		return mintired
 	return calcSleep(delta, mult)
