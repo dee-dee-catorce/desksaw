@@ -50,3 +50,11 @@ You successfully built DeskSaw!
 ## Contributing
 
 This project is in active development. Feel free to fork and contribute to it by making a pull request.
+
+
+
+## ALL CHARACTERS OR ASSETS (excluding the source code) IN THIS PROJECT ARE NOT UNDER THE MIT LICENSE. THEY ARE OWNED BY ORSONIKS AND ORO INTERACTIVE AND COME FROM THE GAME CASUALTIES UNKNOWN. 
+
+## YOU ARE NOT ALLOWED TO PROFIT OFF OF REDISTRIBUTIONS  OF THIS PROJECT
+
+
